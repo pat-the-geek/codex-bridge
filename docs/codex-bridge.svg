@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 404" width="1080" height="404" role="img" aria-labelledby="title desc">
+  <title id="title">Codex Bridge — dialogue et outils locaux</title>
+  <desc id="desc">La session locale ChatGPT envoie une question à Codex Bridge qui la transmet à Codex App Server. La réponse revient en sens inverse. La session peut aussi consulter séparément les autres serveurs MCP locaux.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#10273a"/><stop offset="1" stop-color="#0c1124"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#9ac6ec" opacity=".12"/>
+    </pattern>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f5f9ff }
+      .name { font-size: 26px; font-weight: 700 }
+      .sub { font-size: 19px; fill: #bed0e4 }
+      .label { font-size: 17px; font-weight: 600 }
+      .out { color: #57e3c3; fill: currentColor }
+      .back { color: #fabb70; fill: currentColor }
+      .tool { color: #b5a6ff; fill: currentColor }
+      .line, .pulse { fill: none; stroke: currentColor; stroke-linecap: round }
+      .line { stroke-width: 2.5; opacity: .6 }
+      .pulse { stroke-width: 7; stroke-dasharray: 1 110; animation: travel 6s linear infinite; opacity: 0 }
+      .second { animation-delay: 1.5s }
+      .third { animation-delay: 3s }
+      .fourth { animation-delay: 4.5s }
+      .branch { animation: other 5s linear infinite }
+      .return { animation-delay: 2.5s }
+      @keyframes travel {
+        0% { stroke-dashoffset: 0; opacity: 0 }
+        3%, 21% { opacity: 1 }
+        25%, 100% { stroke-dashoffset: -99; opacity: 0 }
+      }
+      @keyframes other {
+        0% { stroke-dashoffset: 0; opacity: 0 }
+        4%, 46% { opacity: 1 }
+        50%, 100% { stroke-dashoffset: -99; opacity: 0 }
+      }
+      @media (prefers-reduced-motion: reduce) { .pulse { animation: none } }
+    </style>
+  </defs>
+  <rect width="1080" height="404" rx="24" fill="url(#bg)"/>
+  <rect width="1080" height="404" rx="24" fill="url(#grid)"/>
+  <g text-anchor="middle">
+    <g transform="translate(35 34)">
+      <rect width="221" height="166" rx="18" fill="#172c42" stroke="#496681" stroke-width="1.6"/>
+      <g transform="translate(110.5 44)" fill="none" stroke="#72ebd1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-20-14h40v25H-5l-10 9v-9h-5z M-10-2h20"/></g>
+      <text class="name" x="110.5" y="101">ChatGPT</text>
+      <text class="sub" x="110.5" y="133">Session locale</text>
+    </g>
+    <g transform="translate(405 34)">
+      <rect width="270" height="166" rx="18" fill="#123839" stroke="#57e3c3" stroke-width="1.6"/>
+      <g transform="translate(135 44)" fill="none" stroke="#72ebd1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M-24 14h48M-21 14V-11M21 14V-11M-21-9Q0 21 21-9M0 6v8M-12 1v13M12 1v13"/></g>
+      <text class="name" x="135" y="101">Codex Bridge</text>
+      <text class="sub" x="135" y="133">Python · MCP</text>
+    </g>
+    <g transform="translate(824 34)">
+      <rect width="221" height="166" rx="18" fill="#172c42" stroke="#496681" stroke-width="1.6"/>
+      <g transform="translate(110.5 44)" fill="none" stroke="#72ebd1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-16" width="44" height="32" rx="5"/><path d="M-13-6l7 6-7 6M0 6h11"/></g>
+      <text class="name" x="110.5" y="101">Codex</text>
+      <text class="sub" x="110.5" y="133">App Server</text>
+    </g>
+    <g class="out">
+      <text class="label out" x="330.5" y="77">Question</text>
+      <path class="line" d="M256 94H397"/><path d="M405 94l-12-7v14z"/>
+      <path class="pulse " pathLength="100" d="M259 94H396"/>
+    </g>
+    <g class="back">
+      <text class="label back" x="330.5" y="172">Réponse</text>
+      <path class="line" d="M405 143H264"/><path d="M256 143l12-7v14z"/>
+      <path class="pulse fourth" pathLength="100" d="M402 143H265"/>
+    </g>
+    <g class="out">
+      <text class="label out" x="749.5" y="77">stdio</text>
+      <path class="line" d="M675 94H816"/><path d="M824 94l-12-7v14z"/>
+      <path class="pulse second" pathLength="100" d="M678 94H815"/>
+    </g>
+    <g class="back">
+      <text class="label back" x="749.5" y="172">stdio</text>
+      <path class="line" d="M824 143H683"/><path d="M675 143l12-7v14z"/>
+      <path class="pulse third" pathLength="100" d="M821 143H684"/>
+    </g>
+  </g>
+  <g class="tool">
+    <path class="line" d="M161 201V272Q161 295 184 295H396M396 326H156Q130 326 130 300V210"/>
+    <path d="M405 295l-12-7v14zM130 201l-7 12h14z"/>
+    <path class="pulse branch" pathLength="100" d="M161 203V272Q161 295 184 295H395"/>
+    <path class="pulse branch return" pathLength="100" d="M395 326H156Q130 326 130 300V212"/>
+    <text class="label tool" x="194" y="276">Appel direct</text>
+    <text class="label tool" x="194" y="357">Résultat</text>
+  </g>
+  <rect x="405" y="248" width="640" height="122" rx="18" fill="#242640" stroke="#897cc9" stroke-width="1.6"/>
+  <g transform="translate(450 283)" stroke="#c1b4ff" fill="none" stroke-width="3">
+    <rect width="48" height="21" rx="5"/><rect y="30" width="48" height="21" rx="5"/>
+    <path d="M9 11h6m-6 30h6" stroke-linecap="round"/>
+  </g>
+  <text class="name" x="531" y="303">Autres serveurs MCP locaux</text>
+  <text class="sub" x="531" y="336">Accès indépendant de Codex Bridge</text>
+</svg>

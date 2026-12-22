@@ -1,5 +1,7 @@
 # Codex Bridge
 
+![La session locale ChatGPT dialogue avec Codex via Codex Bridge et appelle séparément les autres serveurs MCP locaux.](docs/codex-bridge.svg)
+
 **Liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
 
 Codex Bridge permet à un script Python ou à une application compatible MCP de poser une question à Codex, de récupérer sa réponse et de poursuivre la discussion sans copier-coller les échanges entre deux fenêtres.
