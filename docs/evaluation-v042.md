@@ -41,7 +41,7 @@ Pour transférer 80 Mo à 8 Mbit/s, le débit constant était une hypothèse ét
 
 ## Recommandation pour la v0.4.3
 
-Conserver la v0.4.2 et tester trois appréciations distinctes pendant le même troisième tour. Seul `premise_status` existe actuellement.
+Conserver la v0.4.2 et tester trois appréciations distinctes pendant le même troisième tour. Au moment de cet essai, seul `premise_status` existait. Les trois champs sont désormais disponibles en [v0.4.3](debate.md).
 
 | Champ | Question à examiner | Application à la proposition de 10 secondes |
 |---|---|---|

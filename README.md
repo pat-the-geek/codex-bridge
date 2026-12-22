@@ -2,7 +2,7 @@
 
 ![La session locale ChatGPT dialogue avec Codex via Codex Bridge et appelle séparément les autres serveurs MCP locaux.](docs/codex-bridge.svg)
 
-**Débat v0.4.2 · liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
+**Débat v0.4.3 · liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
 
 Tout a commencé avec **Dot**. D’après le témoignage du créateur du projet, dans sa configuration initiale, Dot devait passer par Codex pour consulter md Viewer. Ce premier parcours **Dot → Codex → md Viewer** a inspiré Codex Bridge et l’idée de faire dialoguer ChatGPT et Codex sans transmettre manuellement chaque message.
 
@@ -18,7 +18,9 @@ Tout a commencé avec **Dot**. D’après le témoignage du créateur du projet,
 
 [Comparer ChatGPT Web, ChatGPT sur Mac et Codex CLI](docs/chatgpt-codex.md). Python pilote les tours de Codex et contrôle le moment où chaque avis est révélé. Au troisième tour, Codex recherche une hypothèse qui pourrait fausser les deux avis.
 
-## Tester le débat contradictoire v0.4.2
+## Tester le débat contradictoire v0.4.3
+
+Lancer `.venv/bin/python examples/debate_demo.py --dimensions` pour voir comment Codex distingue une prémisse étayée, un calcul invalide et une conclusion réfutée. [Interpréter les trois champs](docs/debate.md#interpréter-les-trois-champs-de-review).
 
 Pour reproduire une [erreur commune](docs/debate.md#détection-des-erreurs-corrélées), lancer `.venv/bin/python examples/debate_demo.py --check`. Les deux assistants simulés sous-estiment le volume de 200 photos. La relecture corrige le calcul sans quatrième appel.
 

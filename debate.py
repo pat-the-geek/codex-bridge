@@ -6,7 +6,7 @@ import secrets
 
 from dialogue import Session
 
-VERSION = "0.4.2"
+VERSION = "0.4.3"
 FACT_FIELDS = ("question", "domain", "objective", "constraints")
 FIELDS = {
     "prepare": set(FACT_FIELDS),
@@ -23,23 +23,62 @@ TASKS = {
                "position et cite les désaccords restants, ou confirme la fidélité du texte. "
                "Compare les deux avis initiaux, même si le brouillon les déforme. "
                "Quelle hypothèse commune, si elle était fausse, invaliderait nos deux raisonnements ? "
-               "Commence par une ligne contenant uniquement un marqueur exact parmi "
+               "Évalue séparément la prémisse commune, le raisonnement explicite du brouillon "
+               "et sa conclusion principale AVANT correction. Commence par trois lignes, "
+               "un marqueur exact par ligne, sans titre. Ligne 1, prémisse commune : "
                "[contradicted] si les données réfutent cette hypothèse, [supported] si elles "
                "l’étayent, [uncertain] si les preuves manquent, [none] si aucune hypothèse "
-               "commune décisive ne ressort. Puis justifie ce choix, indique si pertinent "
+               "commune décisive ne ressort. Ligne 2, raisonnement du brouillon : "
+               "[reasoning:valid] si la déduction tient, [reasoning:invalid] si une étape est "
+               "fausse, [reasoning:missing] si absent (ne l’invente pas), [reasoning:uncertain] "
+               "si indécidable. Ligne 3, conclusion du brouillon au regard des faits : "
+               "[conclusion:supported], [conclusion:contradicted] ou [conclusion:uncertain]. "
+               "Ne déduis aucun classement des deux autres. Puis justifie chacun, indique si pertinent "
                "une explication concurrente et une vérification concrète. Ne force pas une "
                "objection et ne prétends pas avoir vérifié des données externes."),
 }
 OUTPUTS = {"open": "codex_initial", "challenge": "codex_objection", "review": "codex_review"}
 
 
+ASSESSMENTS = {
+    "premise": {"contradicted", "supported", "uncertain", "none"},
+    "reasoning": {"valid", "invalid", "uncertain", "missing"},
+    "conclusion": {"supported", "contradicted", "uncertain"},
+}
+
+
+def review_statuses(text):
+    """Lire les marqueurs en tête uniquement. Une ambiguïté reste locale à son axe."""
+    result = {axis + "_status": "unassessed" for axis in ASSESSMENTS}
+    seen = {axis: [] for axis in ASSESSMENTS}
+    in_header = True
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if not (line.startswith("[") and line.endswith("]")):
+            in_header = False
+            continue
+        tag = line[1:-1]
+        if ":" not in tag:
+            axis, value = "premise", tag
+        else:
+            axis, _, value = tag.partition(":")
+            if axis not in ("reasoning", "conclusion"):
+                continue
+        # Un marqueur cité dans le texte ne fournit jamais un classement.
+        if in_header or seen[axis]:
+            seen[axis].append(value)
+    if not in_header:
+        for axis, values in seen.items():
+            if len(values) == 1 and values[0] in ASSESSMENTS[axis]:
+                result[axis + "_status"] = values[0]
+    return result
+
+
 def premise_status(text):
-    """Extraire le classement de Codex sans transformer une réponse libre en verdict."""
-    markers = {f"[{key}]": key for key in ("contradicted", "supported", "uncertain", "none")}
-    first, *body = text.strip().splitlines()
-    if not body or any(line.strip() in markers for line in body):
-        return "unassessed"
-    return markers.get(first.strip(), "unassessed")
+    """Compatibilité avec les clients Python v0.4.2."""
+    return review_statuses(text)["premise_status"]
 
 
 class DebateError(Exception):
@@ -156,7 +195,7 @@ class Debates:
             result = dict(status="completed", calls=debate.calls, answer=text)
             if phase == "review":
                 return dict(result, record=debate.record, next="synthesize",
-                            premise_status=premise_status(text))
+                            **review_statuses(text))
             keep = True
             return dict(result, debate=key, next="challenge" if phase == "open" else "review")
         except DebateError:

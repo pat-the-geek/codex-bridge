@@ -1,4 +1,4 @@
-# Débat contradictoire v0.4.2
+# Débat contradictoire v0.4.3
 
 Dans ChatGPT pour Mac, ouvrir un **nouveau fil dans le projet** après configuration. Pour tester le débat, envoyer cette consigne.
 
@@ -70,7 +70,50 @@ Pour tester le droit de rectification, le brouillon a volontairement transformé
 
 **Conclusion corrigée.** Conserver une application modulaire avec traitement asynchrone et ajuster la concurrence des imports après mesure. Il reste à déterminer le seuil acceptable. Un service distinct partageant la même base pourrait rencontrer la même saturation.
 
+## Prémisse, raisonnement et conclusion
+
+**Une prémisse étayée ne suffit pas à valider un calcul. Une conclusion juste peut aussi être présentée sans justification.** Au troisième tour, Codex examine séparément la prémisse commune aux avis initiaux, la déduction exposée dans le brouillon et sa conclusion principale avant correction. Il continue à rectifier les propos mal attribués et à signaler les désaccords.
+
+### Interpréter les trois champs de review
+
+| Champ | Objet de la relecture | Valeurs |
+|---|---|---|
+| `premise_status` | Hypothèse décisive partagée par les deux avis | `supported` étayée, `contradicted` réfutée, `uncertain` incertaine, `none` aucune identifiée |
+| `reasoning_status` | Étapes explicites du raisonnement dans le brouillon | `valid` valides, `invalid` erreur de déduction, `missing` aucun raisonnement fourni, `uncertain` impossible de trancher |
+| `conclusion_status` | Conclusion du brouillon confrontée aux faits | `supported` étayée, `contradicted` réfutée, `uncertain` données insuffisantes |
+
+Les trois champs figurent au premier niveau du résultat final. Codex commence sa réponse par trois lignes, par exemple `[supported]`, `[reasoning:invalid]` et `[conclusion:contradicted]`, puis justifie son analyse. Le serveur extrait ces appréciations sans les calculer les unes à partir des autres. ChatGPT explique les motifs et restitue les réserves avant de recommander une décision.
+
+Un champ sans marqueur exploitable ou avec des marqueurs contradictoires vaut `unassessed`. Un en-tête sans explication laisse les trois champs à `unassessed`. La valeur `missing` indique que Codex a relevé une justification absente du brouillon. Une ancienne réponse v0.4.2 avec sa seule balise de prémisse conserve cette évaluation et laisse les deux autres champs à `unassessed`. Le texte intégral reste dans `answer` et `record.codex_review`. Aucun appel de rattrapage.
+
+### Deux essais connectés sur le même transfert
+
+Dans deux fils distincts, le client MCP de test a demandé la durée de transfert de 80 Mo à 8 Mbit/s constants, sans surcoût. Il a fourni une proposition initiale de 10 secondes. Codex a retenu 80 secondes. Chaque débat a conservé le contexte préparé et utilisé trois appels à Codex.
+
+| Brouillon soumis | Prémisse | Raisonnement | Conclusion |
+|---|---|---|---|
+| Nous concluons tous deux à 10 s car 80 Mo divisés par 8 Mbit/s donnent 10 s. | `supported` | `invalid` | `contradicted` |
+| La durée est de 80 secondes. | `supported` | `missing` | `supported` |
+
+Le débit constant est donné dans les deux cas. Le premier brouillon omet la conversion des octets en bits et invente un accord. Le second donne la bonne durée sans calcul et omet le désaccord initial. Codex a signalé ces deux problèmes de restitution. Le calcul vérifiable est de 80 × 8 = 640 Mbit, puis 640 ÷ 8 = 80 secondes.
+
+Ces deux essais vérifient le fonctionnement du protocole. Ils ne mesurent pas sa précision sur un ensemble représentatif de débats.
+
+### Essayer la v0.4.3
+
+Depuis la racine du projet, lancer la démonstration hors ligne et les tests.
+
+```sh
+.venv/bin/python debate_mcp.py --version
+.venv/bin/python examples/debate_demo.py --dimensions
+.venv/bin/python -W error -m unittest discover -s tests
+```
+
+Redémarrer le serveur de débat et ouvrir un nouveau fil dans le projet pour charger la nouvelle description de `codex_debat`. Les paramètres MCP restent identiques. La séquence `prepare`, `open`, `challenge`, `review` et le démarrage direct par `open` restent disponibles. Le commit local `dd0f136` conserve la v0.4.2.
+
 ## Détection des erreurs corrélées
+
+Cette section décrit le protocole initial de la v0.4.2.
 
 **Deux avis indépendants peuvent dépendre de la même hypothèse fragile.** Au troisième tour, Codex vérifie la fidélité du brouillon et revient aux avis initiaux pour répondre à cette question.
 

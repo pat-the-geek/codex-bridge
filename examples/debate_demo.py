@@ -8,7 +8,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 
-async def demo(check=False):
+async def demo(check=False, dimensions=False):
     script = Path(__file__).resolve().parents[1] / "debate_mcp.py"
     server = StdioServerParameters(command=sys.executable, args=[str(script), "--demo"])
     async with stdio_client(server) as streams, ClientSession(*streams) as client:
@@ -20,19 +20,30 @@ async def demo(check=False):
                 raise RuntimeError(response.content[0].text)
             return response.structuredContent
 
-        if check:
-            prepared = await ask(phase="prepare",
-                                 question="Peut-on stocker les 200 photos de 2 Mo dans 300 Mo ?",
-                                 domain="Stockage", objective="Conserver les originaux",
-                                 constraints="Aucune compression")
+        if check or dimensions:
+            if dimensions:
+                facts = dict(question="Combien de temps pour 80 Mo à 8 Mbit/s constants ?",
+                             domain="Réseau", objective="Calculer la durée",
+                             constraints="Unités décimales sans surcoût")
+                proposal, critique = "10 s.", "Quelle conversion ?"
+                draft = "Nous disons 10 s car 80 / 8 = 10."
+            else:
+                facts = dict(question="Peut-on stocker les 200 photos de 2 Mo dans 300 Mo ?",
+                             domain="Stockage", objective="Conserver les originaux",
+                             constraints="Aucune compression")
+                proposal, critique = "Oui, 200 Mo suffisent.", "Quelle marge reste-t-il ?"
+                draft = "Nous prévoyons 200 Mo."
+            prepared = await ask(phase="prepare", **facts)
             key = prepared["debate"]
-            await ask(phase="open", debate=key, proposal="Oui, 200 Mo suffisent.")
-            await ask(phase="challenge", debate=key, critique="Quelle marge reste-t-il ?")
-            last = await ask(phase="review", debate=key, draft="Nous prévoyons 200 Mo.")
+            await ask(phase="open", debate=key, proposal=proposal)
+            await ask(phase="challenge", debate=key, critique=critique)
+            last = await ask(phase="review", debate=key, draft=draft)
             print("Simulation —", last["calls"], "appels")
             for name in ("chatgpt_initial", "codex_initial", "codex_review"):
                 print(name, last["record"][name])
-            print("premise_status", last["premise_status"])
+            for field in ("premise_status", "reasoning_status", "conclusion_status"):
+                if dimensions or field == "premise_status":
+                    print(field, last[field])
             return
 
         prepared = await ask(phase="prepare", question="Comment découper une petite application ?",
@@ -52,5 +63,7 @@ async def demo(check=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Simuler une erreur commune")
-    asyncio.run(demo(parser.parse_args().check))
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--dimensions", action="store_true", help="Tester les trois appréciations")
+    group.add_argument("--check", action="store_true", help="Simuler une erreur commune")
+    asyncio.run(demo(**vars(parser.parse_args())))

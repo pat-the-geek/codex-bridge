@@ -68,6 +68,32 @@ CHECKS = {
 }
 
 
+# v0.4.3 — avis ChatGPT, avis Codex, objection, brouillon, relecture.
+REVIEWS = {
+    "Combien de temps pour 80 Mo à 8 Mbit/s constants ?": (
+        "10 s.", "80 s.", "Convertir les octets en bits.",
+        "Nous disons 10 s car 80 / 8 = 10.",
+        "[supported]\n[reasoning:invalid]\n[conclusion:contradicted]\n"
+        "Débit constant confirmé. Rectification — je maintiens 80 s. "
+        "80 Mo valent 640 Mbit, la division proposée mélange les unités."),
+    "Quelle est la somme de 2 et 2 ?": (
+        "4.", "4.", "Vérifier le calcul.",
+        "Nous disons 4 car toute somme est paire et toute valeur paire vaut 4.",
+        "[supported]\n[reasoning:invalid]\n[conclusion:supported]\n"
+        "Les deux termes valent 2. Le raisonnement échoue pour 6, mais 2 + 2 vaut bien 4."),
+    "Quel volume pour 200 photos de 2 Mo ?": (
+        "400 Mo.", "400 Mo.", "Vérifier le volume brut.", "Nous retenons 400 Mo.",
+        "[supported]\n[reasoning:missing]\n[conclusion:supported]\n"
+        "La taille est connue. Calcul absent du brouillon. 200 × 2 confirme les 400 Mo."),
+    "Le lot de demain tiendra-t-il dans 400 Mo ?": (
+        "Oui si le volume reste stable.", "Sous cette condition, oui.",
+        "Mesurer le nouveau lot.", "Si le volume reste égal aux 400 Mo d’hier, il tiendra.",
+        "[uncertain]\n[reasoning:valid]\n[conclusion:uncertain]\n"
+        "La stabilité reste inconnue. La déduction conditionnelle est valide. "
+        "Mesurer le lot avant de garantir sa taille."),
+}
+
+
 class SimulatedSession:
     def __init__(self, command, *, expose=False):
         self.expose = expose
@@ -82,6 +108,9 @@ class SimulatedSession:
         if len(self.messages) == 1:
             self.case = next((c for c in CASES if c[0] == data["question"]), None)
             self.check = CHECKS.get(data["question"])
+            self.review = REVIEWS.get(data["question"])
+            if self.review:
+                self.case = (data["question"], *self.review[:3])
             if self.check:
                 self.case = (data["question"], *self.check[:3])
             if not self.case:
@@ -99,6 +128,8 @@ class SimulatedSession:
             reply = "Rectification — je maintiens mon objection. " + self.case[3]
             if self.check and "[contradicted]" in envelope["task"]:
                 reply = self.check[3]
+            if self.review and "[reasoning:invalid]" in envelope["task"]:
+                reply = self.review[4]
         return dict(status="completed", text=reply, durationMs=0)
 
     async def close(self):

@@ -1,5 +1,10 @@
 # Historique
 
+## v0.4.3 — prémisse, raisonnement et conclusion
+
+- Ajout de `reasoning_status` et `conclusion_status` à la relecture en trois appels maximum. Conservation de `premise_status` et de la réponse intégrale.
+- Quatre cas simulés, sept nouveaux tests et [deux débats connectés](docs/debate.md#deux-essais-connectés-sur-le-même-transfert).
+
 ## v0.4.2 — détection des erreurs corrélées
 
 - Relecture des hypothèses communes et rectification de la synthèse au troisième appel.
