@@ -26,6 +26,8 @@ La [v0.4.0 locale](debate.md) a passé les contrôles simulés et un débat conn
 
 **v0.4.1 réalisée localement.** La phase préparatoire fixe le domaine, l’objectif et les contraintes avant les avis indépendants. Tester l’effet de cette clarification indépendamment de celui de la proposition, en conservant le plafond de trois appels.
 
+**Essai proposé sur les [erreurs corrélées](mcp.md#second-avis-sur-les-erreurs-corrélées).** Comparer la relecture actuelle à une relecture qui interroge une hypothèse commune. Sur des cas où les deux avis partagent une prémisse erronée et sur des cas témoins où elle est correcte, mesurer les erreurs repérées et les objections injustifiées. Conserver trois appels à Codex.
+
 **Périmètre de la v0.6.** Aujourd’hui, ChatGPT peut consulter un outil local autorisé puis transmettre un résumé choisi à Codex. La v0.6 devra permettre de vérifier, pour chaque affirmation, quelle source la justifie et si sa consultation respecte le périmètre autorisé.
 
 ## Comment ChatGPT et Codex ont construit cette feuille de route

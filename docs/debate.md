@@ -70,6 +70,16 @@ Pour tester le droit de rectification, le brouillon a volontairement transformé
 
 **Conclusion corrigée.** Conserver une application modulaire avec traitement asynchrone et ajuster la concurrence des imports après mesure. Il reste à déterminer le seuil acceptable. Un service distinct partageant la même base pourrait rencontrer la même saturation.
 
+## Quand les deux avis convergent
+
+Dans un [échange réel via codex_dialogue](mcp.md#second-avis-sur-les-erreurs-corrélées), Codex a relevé le risque d’une erreur corrélée. Une même hypothèse implicite peut conduire les deux assistants à la même erreur.
+
+**Piste à tester pendant `review`**, sans quatrième appel ni modification de la v0.4.1.
+
+> Quelle hypothèse commune, si elle était fausse, invaliderait nos deux raisonnements ?
+
+Identifier une explication concurrente et indiquer quelle observation permettrait de les départager. Si cette observation manque, conserver la réserve dans la synthèse.
+
 ## Évaluation et limites
 
 Les 20 cas fictifs de `debate_simulator.py` sont exécutés deux fois, avec et sans exposition préalable à la proposition, soit 40 débats simulés. La variante témoin reproduit volontairement l’ancrage. Les tests vérifient la séparation des entrées, la restitution des objections malgré un faux consensus, la fermeture et le refus d’un quatrième appel. Les réponses du simulateur sont programmées.

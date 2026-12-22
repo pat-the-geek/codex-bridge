@@ -26,6 +26,48 @@ Le texte envoyé à Codex peut être traité à distance. Vérifier ce qu’il c
 
 Source technique — [OpenAI, Model Context Protocol](https://learn.chatgpt.com/docs/extend/mcp?surface=cli), rubriques sur le Web et les clients locaux.
 
+## Second avis sur les erreurs corrélées
+
+**Deux assistants peuvent arriver séparément à la même conclusion et se tromper pour la même raison.** L’intérêt du second avis est de rendre visible une hypothèse que l’on peut vérifier avant de décider. Ici, une reformulation du protocole a suffi pour obtenir une objection sans transmettre la note originale.
+
+### Échange réel sur le contexte commun
+
+ChatGPT a consulté la section 15 du guide dans md Viewer. Elle explique comment la v0.4.1 partage les faits et garde les propositions séparées jusqu’à la critique croisée. Pour examiner une limite de ce protocole, ChatGPT a demandé un second avis en un seul tour de `codex_dialogue`.
+
+**ChatGPT → Codex**
+
+> Deux assistants reçoivent la même description du problème, du but et des contraintes. Chacun propose une solution avant de découvrir celle de l’autre. Ils confrontent ensuite leurs arguments et l’un vérifie que la synthèse respecte son point de vue. Quel risque subsiste quand ils partagent les mêmes faits ? Donne un exemple et une précaution concrète en 90 mots maximum, en français.
+
+**Codex → ChatGPT**
+
+> Le risque persistant est celui d’une **erreur corrélée**. Malgré l’indépendance initiale de leurs raisonnements, les deux assistants peuvent partager un même angle mort, une hypothèse implicite ou un biais d’interprétation. Leur convergence crée alors une illusion de fiabilité.
+>
+> **Exemple** — Tous deux attribuent une hausse des ventes à une campagne publicitaire, en négligeant la saisonnalité.
+>
+> **Précaution** — Avant de valider la synthèse, imposer une recherche systématique d’hypothèses concurrentes et de données indépendantes susceptibles de réfuter leur conclusion commune.
+
+### Isolation du coffre pendant ce tour
+
+Le catalogue natif du fil ne proposait pas `codex_dialogue`. Un client MCP temporaire a appelé directement le serveur local de Bridge, sans `relay.py`. L’appel a abouti avec le statut `completed`.
+
+| Contrôle | Observation |
+|---|---|
+| Texte transmis à Codex | Le champ `input` de `turn/start` correspondait exactement à la question reproduite ci-dessus. Aucun extrait original, chemin ou identifiant du coffre. |
+| Configuration du processus enfant | Les six serveurs MCP de la configuration utilisateur étaient désactivés pour ce processus. Le fil demandait le mode lecture seule et comportait une consigne interdisant les outils et l’accès aux fichiers. |
+| Événements observés | Un message utilisateur et une réponse de l’assistant. Aucun appel d’outil enregistré. |
+
+**Aucun accès direct de Codex au coffre n’a été observé pendant cet échange.** Le contrôle portait sur la commande de lancement et les événements du dialogue. Le mode lecture seule autorise des lectures et la consigne donnée au modèle ne constitue pas une barrière système. Le test ne surveillait pas tous les accès aux fichiers ou au réseau.
+
+### Recommandation de ChatGPT pour le troisième tour
+
+Lors de la relecture de la synthèse (`review`), poser cette question avant de conclure à un accord.
+
+> Quelle hypothèse commune, si elle était fausse, invaliderait nos deux raisonnements ?
+
+Dans l’exemple des ventes, les deux assistants supposent que les ventes seraient restées stables sans campagne. Comparer la tendance avec celle de la même période les années précédentes permettrait de tester l’explication saisonnière. Si la donnée manque, conserver cette incertitude dans la synthèse.
+
+Cette modification reste à tester. Elle tiendrait dans le troisième appel de `codex_debat`, sans augmenter le plafond de trois appels ni ouvrir le coffre à Codex. La v0.4.1 reste inchangée.
+
 ## Une consigne pour deux échanges
 
 Dans un nouveau fil ChatGPT ouvert après la configuration, essayez cette demande.

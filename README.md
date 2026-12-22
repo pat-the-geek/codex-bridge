@@ -12,6 +12,8 @@ Tout a commencé avec **Dot**, qui pouvait accéder à Codex. Cette première ex
 
 [Qui accède aux MCP locaux ?](docs/mcp.md#qui-accède-à-quoi) Le dialogue passe par Bridge. ChatGPT consulte les autres outils séparément, selon les autorisations du fil.
 
+**Et si les deux assistants se trompaient pour la même raison ?** [Lire l’échange réel et les contrôles d’accès au coffre](docs/mcp.md#second-avis-sur-les-erreurs-corrélées). À partir d’une question anonymisée, Codex a montré comment une hypothèse commune peut fausser deux avis indépendants.
+
 ## Tester le débat contradictoire v0.4.1
 
 [Installer le serveur de débat](docs/debate.md) puis ouvrir un nouveau fil dans ce projet. Deux avis séparés, une critique croisée et une rectification précèdent la recommandation de ChatGPT. La décision vous revient.
