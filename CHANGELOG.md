@@ -1,5 +1,12 @@
 # Historique
 
+## v0.3.0 — liaison MCP locale
+
+- Outil `codex_dialogue`, jetons temporaires et limite de huit conversations.
+- Configuration limitée au projet, relais ponctuel et contrôle connecté à deux tours.
+- Huit tests supplémentaires avec le SDK MCP. Lecteur et moteur v0.2 conservés.
+- Aucune exposition HTTP ni publication.
+
 ## v0.2.0 — locale, sans publication
 
 - Dialogue JSON sur stdio, serveur simulé et client à deux tours.

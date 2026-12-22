@@ -24,4 +24,4 @@ Le lecteur n’ouvre aucun serveur réseau. Codex utilise néanmoins les droits 
 
 Conserver les réglages Codex et les autorisations MCP en dehors du dépôt. Ne pas versionner de sauvegardes, sorties réelles ou fichiers de session. Avant chaque partage, contrôler `git status --short`, `git diff --cached` et l’identité du commit. Un fichier déjà suivi reste suivi malgré le fichier d’exclusion. En cas d’exposition, révoquer les autorisations concernées avant de nettoyer l’historique.
 
-La session interactive peut utiliser ses propres MCP. La connexion entrante depuis ChatGPT et le lancement de tours utilisant des outils restent des [travaux futurs](roadmap.md).
+La session interactive peut utiliser ses propres MCP. Le [serveur MCP local](mcp.md) reçoit les questions du client par stdio. Le processus Codex qui traite la question travaille dans un répertoire temporaire distinct du projet. Le raccordement distant reste à développer.

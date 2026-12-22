@@ -1,5 +1,7 @@
 # Installation sur un autre Mac
 
+Pour la v0.3, compléter ces étapes par la [configuration MCP locale](mcp.md).
+
 1. Installer [Python pour macOS](https://www.python.org/downloads/macos/) et le [CLI Codex](https://developers.openai.com/codex/cli/). Vérifier que le terminal sélectionne le bon exécutable, notamment si plusieurs versions coexistent.
 2. Transférer uniquement les fichiers suivis du projet. Depuis le dépôt source, `git archive --format=zip -o ../codex-bridge.zip HEAD` produit une archive sans configuration locale. La décompresser dans un dossier neuf. Une fois un dépôt distant validé et disponible, un clone pourra remplacer cette étape.
 3. Dans le dossier extrait, exécuter les contrôles suivants.

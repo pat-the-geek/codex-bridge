@@ -1,6 +1,15 @@
 # Codex Bridge
 
-**Dialogue local v0.2.0 et lecteur v0.1.1** pour Codex App Server.
+**Liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
+
+## Demander une réponse à Codex depuis la session locale
+
+Après [installation du serveur MCP](docs/mcp.md), demander « Via Codex Bridge, demande à Codex de répondre BRIDGE_OK ». Le client peut appeler `codex_dialogue` et poursuivre sur le même fil. Le relais ponctuel fonctionne aussi depuis une session avec terminal. Aucune connexion à ChatGPT Web n’est activée.
+
+```sh
+.venv/bin/python -m unittest discover -s tests -v
+printf '%s\n' 'Bonjour' | .venv/bin/python relay.py --demo
+```
 
 ## Dialogue bidirectionnel
 
