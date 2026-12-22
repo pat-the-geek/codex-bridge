@@ -1,6 +1,6 @@
 # Installation sur un autre Mac
 
-Pour la v0.3, compléter ces étapes par la [configuration MCP locale](mcp.md).
+Pour la v0.3, suivre ensuite le [guide MCP](mcp.md). Le configurateur écrit dans le projet. Pour retrouver la configuration globale du Mac, ajouter les tables du serveur dans `~/.codex/config.toml`, vérifier sa détection hors du projet puis ouvrir un nouveau fil ChatGPT pour le test natif.
 
 1. Installer [Python pour macOS](https://www.python.org/downloads/macos/) et le [CLI Codex](https://developers.openai.com/codex/cli/). Vérifier que le terminal sélectionne le bon exécutable, notamment si plusieurs versions coexistent.
 2. Transférer uniquement les fichiers suivis du projet. Depuis le dépôt source, `git archive --format=zip -o ../codex-bridge.zip HEAD` produit une archive sans configuration locale. La décompresser dans un dossier neuf. Une fois un dépôt distant validé et disponible, un clone pourra remplacer cette étape.

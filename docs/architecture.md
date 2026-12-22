@@ -18,6 +18,10 @@ Le client ignore les notifications et les réponses sans correspondance. Une req
 
 Le [module séparé](dialogue.md) démarre des tours uniquement en mode explicite. Les règles de lecture historique ci-dessus concernent `codex_bridge.py`.
 
+## Dialogue entre ChatGPT et Codex en v0.3
+
+ChatGPT appelle `codex_dialogue` avec la question dans `text`. Le serveur Python associe un jeton privé à un fil Codex éphémère et renvoie la réponse. Pour une relance, ChatGPT envoie un nouveau texte et le jeton `conversation` reçu au premier tour. Il peut alors synthétiser les deux réponses pour l’utilisateur. Le [guide MCP](mcp.md) détaille le scénario et la vérification native.
+
 ## Frontière de confiance
 
 Le lecteur n’ouvre aucun serveur réseau. Codex utilise néanmoins les droits et la configuration du compte et peut effectuer ses propres connexions. Vérifier l’exécutable résolu par le PATH. La vue complète transite en mémoire, y compris des éléments ensuite filtrés. Ne jamais exécuter automatiquement la sortie. Le terminal, ses journaux, les arguments et l’environnement peuvent révéler des informations privées.

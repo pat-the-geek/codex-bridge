@@ -1,13 +1,29 @@
-# Liaison locale avec ChatGPT et Codex v0.3.0
+# Faire dialoguer ChatGPT et Codex avec la v0.3.0
 
-Dans une session de travail ouverte sur ce projet, demander par exemple « Via Codex Bridge, demande à Codex de résumer en une phrase le rôle d’un simulateur ». Le fichier `AGENTS.md` décrit ce déclenchement explicite. Seule la question destinée à Codex est transmise. Le client peut demander une autorisation. Aucun service ne surveille les conversations.
+Tout a commencé avec **Dot**, qui pouvait accéder à Codex. Cette première expérience a donné naissance à Codex Bridge. L’idée était de laisser ChatGPT et Codex discuter d’une question sans que vous ayez à transmettre chaque message de l’un à l’autre.
+
+**Sur Mac, vous pouvez demander à ChatGPT de consulter Codex, de le questionner sur un point faible de sa réponse, puis de vous proposer une recommandation.** Vous suivez l’échange dans une seule conversation.
+
+## Une consigne pour deux échanges
+
+Dans un nouveau fil ChatGPT ouvert après la configuration, essayez cette demande.
+
+> Via Codex Bridge, demande à Codex de proposer deux façons de retrouver une note quand on a oublié son titre. Lis sa réponse, choisis la solution qui te paraît la plus simple et demande à Codex, dans le même échange, dans quel cas elle échouerait. Donne-moi ensuite ton avis en distinguant la proposition de Codex, son objection et ta recommandation. Utilise uniquement l’outil natif codex_dialogue et ne transmets aucune note personnelle.
+
+Cette seule consigne demande **deux appels successifs**. ChatGPT envoie la première question à Codex et attend sa réponse. Il s’en sert pour formuler la seconde question. Si Codex propose une recherche par mots-clés, ChatGPT peut par exemple lui demander comment retrouver une note quand le mot recherché ne figure pas dans le texte. ChatGPT compare ensuite les arguments et vous répond. Cet exemple illustre un usage possible de la passerelle.
+
+**Quand ouvrir un nouveau fil ?** Après la configuration, ouvrez un nouveau fil **ChatGPT** pour charger l’outil. Restez ensuite dans ce fil pour poursuivre la discussion. Le premier appel crée côté **Codex** un fil temporaire. ChatGPT peut le réutiliser pour les questions suivantes grâce à la valeur privée `conversation` renvoyée par l’outil. Elle expire après dix minutes d’inactivité ou à l’arrêt du serveur. Si elle a expiré, précisez les éléments à reprendre dans un nouvel échange.
+
+ChatGPT prend l’initiative de chaque appel selon votre consigne. Codex reçoit le texte que ChatGPT lui transmet. Il ne voit pas automatiquement tout votre historique, ne consulte pas votre coffre et ne relance pas la conversation de lui-même. Le client peut demander une autorisation.
 
 ```text
-Session locale → codex_dialogue par MCP stdio → bridge_mcp.py
-                ← réponse finale             ← dialogue.Session → Codex App Server
+Vous → ChatGPT → codex_dialogue → Codex
+       ChatGPT ← première réponse ← Codex
+       ChatGPT → question de suivi → Codex
+Vous ← synthèse de ChatGPT ← réponse de Codex
 ```
 
-Le serveur Python reprend la v0.2 sans modifier ses fichiers. Il propose un seul outil. Le premier appel crée un fil éphémère. Pour poursuivre, le client fournit le jeton aléatoire reçu dans `conversation`. Ce jeton privé reste valable dans le même processus pendant dix minutes après la dernière réponse. Une nouvelle session MCP ne peut pas reprendre ce fil. Un client qui partage son processus entre plusieurs chats doit garder les jetons séparés.
+Le serveur `bridge_mcp.py` utilise le moteur de dialogue v0.2. Les jetons de conversation sont propres au processus MCP. Un client qui dessert plusieurs chats doit les conserver séparément.
 
 ## Installation sur un autre Mac
 
@@ -24,16 +40,44 @@ codex mcp get codex-bridge
 
 Le dernier contrôle doit indiquer `enabled: true`, `stdio` et `codex_dialogue`. Le configurateur crée uniquement `.codex/config.toml` dans le projet. Il conserve tout fichier existant. Si une configuration existe déjà, vérifier les sections avant d’y intégrer les seules tables `mcp_servers.codex-bridge` et `mcp_servers.codex-bridge.env` du modèle dans `configure_mcp.py`, avec les chemins absolus du poste. Après un déplacement, actualiser ces chemins. Ne pas copier le dossier virtuel ni les réglages personnels.
 
-## Utilisation et contrôle
+## Configuration globale du Mac
 
-Ouvrir une nouvelle session locale sur le projet de confiance pour renouveler la liste des outils. La présence dans le CLI ne garantit pas la découverte par chaque interface. Si la session dispose d’un terminal sans l’outil natif, elle peut lancer le relais ci-dessous. Ce relais lit une demande sur l’entrée standard et retourne le texte sur la sortie standard. Chaque exécution crée un nouveau fil.
+Le 22 décembre 2026, le serveur a été déclaré à la fois dans le projet et dans `~/.codex/config.toml`. La déclaration utilisateur rend l’outil disponible aux autres projets locaux de ce compte. Elle ne publie aucun service sur Internet.
 
-```sh
-printf '%s\n' 'Réponds uniquement BRIDGE_OK' | .venv/bin/python relay.py --live
-python3 examples/check_mcp.py
+Pour reproduire cette configuration, ouvrir le fichier `.codex/config.toml` généré dans le projet. Reporter uniquement les deux tables ci-dessous dans `~/.codex/config.toml`. Si elles existent déjà, mettre à jour leurs valeurs sur place. Conserver les autres réglages et remplacer les chemins du modèle par les chemins absolus du Mac, sans `~`.
+
+```toml
+[mcp_servers.codex-bridge]
+command = "/chemin/vers/codex-bridge/.venv/bin/python"
+args = ["/chemin/vers/codex-bridge/bridge_mcp.py", "--live"]
+enabled_tools = ["codex_dialogue"]
+tool_timeout_sec = 110
+
+[mcp_servers.codex-bridge.env]
+PATH = "/dossier/contenant/codex:/usr/bin:/bin:/usr/sbin:/sbin"
 ```
 
-Ces commandes utilisent le compte et son quota. La seconde passe par le client MCP de Codex App Server. Elle attend deux fois `BRIDGE_OK`, la seconde fois en demandant de répéter la réponse précédente. Le mode `--demo` du relais reste hors ligne.
+Utiliser `command -v codex` pour repérer le dossier à placer en tête du `PATH`. Vérifier ensuite la portée globale depuis un dossier extérieur au projet.
+
+```sh
+(cd /private/tmp && codex mcp get codex-bridge)
+```
+
+Le résultat attendu contient `enabled: true`, `transport: stdio` et `enabled_tools: codex_dialogue`. Ce contrôle confirme que le CLI lit la déclaration globale. La vérification suivante porte sur le catalogue du fil ChatGPT.
+
+## Vérification native dans ChatGPT pour Mac
+
+**Après l’ajout ou la modification du serveur, ouvrir un nouveau fil ChatGPT dans le projet.** Lors de la validation, le fil déjà ouvert a conservé son ancien catalogue malgré la présence du serveur dans la configuration globale. Dans le nouveau fil, envoyer cette consigne.
+
+> Utilise directement l’outil MCP codex_dialogue pour demander à Codex de répondre uniquement BRIDGE_OK. N’utilise ni relais Python ni commande de terminal. Si l’outil est absent, indique-le sans simuler la réponse.
+
+Le 22 décembre 2026, le nouveau fil a effectué un seul appel natif à `mcp__codex_bridge__codex_dialogue`. La trace indique `mcpToolCall`, le nom `codex_dialogue` et le statut `completed`. Le texte reçu était `BRIDGE_OK`. Le serveur Python `bridge_mcp.py` a traité la demande directement, sans passer par `relay.py`.
+
+Pour reproduire le contrôle, vérifier la trace de l’appel et le texte reçu. Une réponse `BRIDGE_OK` seule ne prouve pas quel chemin a été utilisé. Si l’outil manque, consulter `/mcp`, vérifier le serveur dans les réglages MCP de l’application, le redémarrer puis ouvrir un nouveau fil. Si le compte refuse le modèle avant tout appel, sélectionner un modèle compatible dans ce fil.
+
+## Autres contrôles
+
+Le relais ponctuel `relay.py` reste disponible pour un client disposant d’un terminal. Le script `examples/check_mcp.py` teste un client App Server distinct. En v0.3.0, il utilise `live_command()`, qui désactive les serveurs MCP déclarés globalement dans le processus de test. Après installation globale, privilégier la vérification native ci-dessus. Les essais connectés consomment le quota du compte.
 
 ## Périmètre et retour arrière
 
@@ -41,4 +85,4 @@ Le transport local repose sur les droits du processus et ses flux privés. Aucun
 
 Codex en mode connecté utilise le réseau et peut conserver des traces côté CLI ou service. Le pont ne stocke pas les conversations sur disque. Aucune intégration distante n’est activée. Pour ChatGPT Web, OpenAI décrit une [connexion MCP par HTTPS ou tunnel sécurisé](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt). Ce serveur stdio nécessiterait un adaptateur HTTP, une authentification et une configuration de l’espace de travail avant un tel usage.
 
-Pour désactiver l’outil, ajouter `enabled = false` dans la table `[mcp_servers.codex-bridge]` du projet et rouvrir la session. Le relais manuel reste disponible. Utiliser `python3 dialogue.py --demo` pour la v0.2 ou `python3 codex_bridge.py --version` pour vérifier le lecteur v0.1.1.
+Pour désactiver l’outil, ajouter `enabled = false` dans la table `[mcp_servers.codex-bridge]` de chaque configuration active, globale et locale, puis ouvrir un nouveau fil. Vérifier aussi la désactivation depuis l’extérieur du projet. Le relais manuel reste disponible. Utiliser `python3 dialogue.py --demo` pour la v0.2 ou `python3 codex_bridge.py --version` pour vérifier le lecteur v0.1.1.

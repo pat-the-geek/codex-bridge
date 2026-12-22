@@ -4,11 +4,19 @@
 
 **Liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
 
-Codex Bridge permet à un script Python ou à une application compatible MCP de poser une question à Codex, de récupérer sa réponse et de poursuivre la discussion sans copier-coller les échanges entre deux fenêtres.
+Tout a commencé avec **Dot**, qui pouvait accéder à Codex. Cette première expérience a donné naissance à Codex Bridge. L’idée était de laisser ChatGPT et Codex discuter d’une question sans que vous ayez à transmettre chaque message de l’un à l’autre.
 
-## À quoi sert Codex Bridge ?
+**Sur Mac, vous pouvez demander à ChatGPT de consulter Codex, de le questionner sur un point faible de sa réponse, puis de vous proposer une recommandation.** Vous suivez l’échange dans une seule conversation.
 
-Imaginons que vous développiez une application de prise de notes. Vous pouvez envoyer à Codex un court extrait choisi par l’utilisateur, lui demander d’en dégager les décisions, puis demander « Lesquelles ont encore besoin d’une date ? ». En réutilisant la même conversation, votre application obtient une réponse qui tient compte du premier échange. Elle peut ensuite présenter le résultat à l’utilisateur avant tout enregistrement.
+## Faire dialoguer ChatGPT et Codex
+
+Après la [configuration du serveur](docs/mcp.md#configuration-globale-du-mac), ouvrez **un nouveau fil dans ChatGPT pour Mac**. Essayez cette consigne.
+
+> Via Codex Bridge, demande à Codex de proposer deux façons de retrouver une note quand on a oublié son titre. Lis sa réponse, choisis la solution qui te paraît la plus simple et demande à Codex, dans le même échange, dans quel cas elle échouerait. Donne-moi ensuite ton avis en distinguant la proposition de Codex, son objection et ta recommandation. Utilise uniquement l’outil natif codex_dialogue et ne transmets aucune note personnelle.
+
+ChatGPT utilise la première réponse pour construire sa relance. Les deux appels se font dans le même échange côté Codex. Pour continuer, restez dans ce fil ChatGPT et demandez une précision. Le [guide du dialogue](docs/mcp.md) explique comment le contexte est conservé et quand il expire.
+
+## Autres usages
 
 | Votre besoin | Ce que permet la passerelle |
 |---|---|
@@ -19,9 +27,15 @@ Imaginons que vous développiez une application de prise de notes. Vous pouvez e
 
 **Vous choisissez le contenu envoyé.** La passerelle communique par les flux locaux des processus, sans ouvrir de port réseau. En mode connecté, le CLI transmet les demandes au service Codex. Le dialogue utilise un fil temporaire distinct des conversations enregistrées que consulte le lecteur.
 
-## Demander une réponse à Codex depuis la session locale
+## Vérifier la liaison native
 
-Après [installation du serveur MCP](docs/mcp.md), demander « Via Codex Bridge, demande à Codex de répondre BRIDGE_OK ». Le client peut appeler `codex_dialogue` et poursuivre sur le même fil. Le relais ponctuel fonctionne aussi depuis une session avec terminal. Aucune connexion à ChatGPT Web n’est activée.
+Pour vérifier la liaison après installation, utilisez cette demande courte dans le nouveau fil.
+
+> Utilise directement l’outil MCP codex_dialogue pour demander à Codex de répondre uniquement BRIDGE_OK. N’utilise ni relais Python ni terminal.
+
+Le 22 décembre 2026, un seul appel natif à `mcp__codex_bridge__codex_dialogue` a renvoyé `BRIDGE_OK` avec le statut `completed`. Voir la [procédure de vérification](docs/mcp.md#vérification-native-dans-chatgpt-pour-mac). Cette validation concerne l’application locale. La connexion à ChatGPT Web reste hors périmètre.
+
+### Tests hors ligne et démonstration du relais
 
 ```sh
 .venv/bin/python -m unittest discover -s tests -v
