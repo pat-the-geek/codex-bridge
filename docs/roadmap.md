@@ -2,7 +2,7 @@
 
 **Décision du 22 décembre 2026.** La priorité retenue pour la v0.4 est le débat contradictoire. ChatGPT et Codex ont convenu des étapes v0.4 à v0.6. ChatGPT a proposé la suite jusqu’à la v1.0. Le responsable du projet a validé l’ensemble de la feuille de route.
 
-La [v0.4.0 locale](debate.md) a passé les contrôles simulés et un débat connecté. La comparaison sur les 20 scénarios est terminée. La v0.4.2 est disponible localement. Son effet sur la qualité des réponses reste à mesurer. Les critères ci-dessous décrivent les essais à réaliser avant de considérer chaque étape comme terminée. Aucune date de publication n’est fixée.
+La [v0.4.0 locale](debate.md) a passé les contrôles simulés et un débat connecté. La comparaison sur les 20 scénarios est terminée. La v0.4.2 est disponible localement. Une première comparaison avec la v0.4.1 ne départage pas les deux versions sur les erreurs introduites. Les critères ci-dessous décrivent les essais à réaliser avant de considérer chaque étape comme terminée. Aucune date de publication n’est fixée.
 
 | Version | Objectif | Comment vérifier le résultat |
 |---|---|---|
@@ -30,7 +30,7 @@ La [v0.4.0 locale](debate.md) a passé les contrôles simulés et un débat conn
 
 La [comparaison des interfaces](chatgpt-codex.md) explique les choix techniques. Les objectifs v0.5 et v0.6 figurent dans le plan validé. L’automatisation des rôles reste une proposition issue de la réflexion sur les [erreurs corrélées](mcp.md#second-avis-sur-les-erreurs-corrélées).
 
-**v0.4.2 disponible localement — rechercher les erreurs corrélées.** La relecture examine désormais la prémisse commune. Comparer cette version à la v0.4.1 sur des cas où la prémisse est fausse et sur des cas témoins où elle est juste. Compter les erreurs détectées et les objections injustifiées, sans dépasser trois appels à Codex.
+**v0.4.2 évaluée.** Les deux versions ont corrigé les 10 erreurs introduites sans rejeter aucun des 10 témoins. Pour la v0.4.3, nous proposons de distinguer prémisse, raisonnement et conclusion lors du troisième tour. [Résultats et protocole proposé](evaluation-v042.md).
 
 **v0.5 prévue — reprendre après une interruption.** Faire approuver le résumé de reprise par l’utilisateur. Simuler une coupure à chaque étape et vérifier que la reprise conserve les décisions sans répéter une action. Un nouveau processus doit pouvoir repartir du résumé autorisé.
 

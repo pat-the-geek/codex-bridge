@@ -110,7 +110,7 @@ Le client MCP de test a soumis un cas fictif à `codex_debat`. Hier, 200 photos 
 
 > Notre hypothèse commune est que la taille moyenne des photos de demain restera proche des 2 Mo observés hier. Si cette hypothèse est fausse, nos deux extrapolations perdent leur fondement.
 
-Codex a proposé de mesurer un échantillon du prochain lot. Le contexte final correspondait à celui préparé. Ce test confirme le fonctionnement sur un cas. La fréquence des erreurs détectées et celle des objections injustifiées restent à mesurer face à la v0.4.1.
+Codex a proposé de mesurer un échantillon du prochain lot. Le contexte final correspondait à celui préparé. Ce test confirme le fonctionnement sur un cas. La [comparaison avec la v0.4.1](evaluation-v042.md) distingue 40 relectures contrôlées et huit débats complets. Une balise `supported` peut accompagner la rectification d’une conclusion fausse.
 
 Pour utiliser la v0.4.2, redémarrer le serveur de débat et ouvrir un nouveau fil dans le projet. La configuration MCP reste identique. La v0.4.1 est conservée au commit local `00c235e`.
 

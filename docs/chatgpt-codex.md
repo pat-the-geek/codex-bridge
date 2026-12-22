@@ -32,7 +32,7 @@ Dans la v0.4.2, le processus enfant reçoit une consigne de réponse textuelle. 
 
 ## Prochaines évolutions recommandées
 
-**v0.4.2 disponible localement — rechercher les erreurs corrélées.** La relecture examine désormais la prémisse commune. Comparer cette version à la v0.4.1 sur des cas où la prémisse est fausse et sur des cas témoins où elle est juste. Compter les erreurs détectées et les objections injustifiées, sans dépasser trois appels à Codex.
+**v0.4.2 évaluée.** Les deux versions ont corrigé les 10 erreurs introduites sans rejeter aucun des 10 témoins. Pour la v0.4.3, nous proposons de distinguer prémisse, raisonnement et conclusion lors du troisième tour. [Résultats et protocole proposé](evaluation-v042.md).
 
 **v0.5 prévue — reprendre après une interruption.** Faire approuver le résumé de reprise par l’utilisateur. Simuler une coupure à chaque étape et vérifier que la reprise conserve les décisions sans répéter une action. Un nouveau processus doit pouvoir repartir du résumé autorisé.
 

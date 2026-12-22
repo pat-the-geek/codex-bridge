@@ -28,7 +28,11 @@ Pour reproduire une [erreur commune](docs/debate.md#détection-des-erreurs-corr�
 
 Pour la démonstration hors ligne, lancer `.venv/bin/python examples/debate_demo.py`. Le [compte rendu du test connecté](docs/debate.md#essai-connecté-du-22-décembre-2026) montre comment Codex a corrigé une affirmation trop catégorique.
 
-### Ce que les 20 scénarios nous ont appris
+### Une prémisse vraie peut mener à une conclusion fausse
+
+Les deux versions ont corrigé les 10 erreurs introduites sans fausse alerte sur les 10 témoins. La v0.4.2 a aussi montré pourquoi une prémisse étayée ne suffit pas à valider un calcul. [Lire la comparaison et la recommandation pour la v0.4.3](docs/evaluation-v042.md).
+
+### Évaluation initiale de la v0.4.0 sur 20 scénarios
 
 « Comment charger une galerie ? » a fait penser Codex à une galerie de toit. La proposition « Tout précharger » lui a permis de comprendre qu’il s’agissait de photos. En v0.4.1, [prepare](docs/debate.md#contexte-commun-et-avis-indépendants) partage la question, le domaine, l’objectif et les contraintes. Codex découvre la proposition de ChatGPT au deuxième tour. Le premier essai connecté a bien porté sur les photos. [Lire les résultats des 40 débats et leurs limites](docs/evaluation-v04.md).
 

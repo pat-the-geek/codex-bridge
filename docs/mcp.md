@@ -90,7 +90,7 @@ Lors de la relecture de la synthèse (`review`), poser cette question avant de c
 
 Dans l’exemple des ventes, les deux assistants supposent que les ventes seraient restées stables sans campagne. Comparer la tendance avec celle de la même période les années précédentes permettrait de tester l’explication saisonnière. Si la donnée manque, conserver cette incertitude dans la synthèse.
 
-La v0.4.2 intègre cette question au troisième appel de `codex_debat`, sans ouvrir le coffre à Codex. La comparaison avec la v0.4.1 reste à mener.
+La v0.4.2 intègre cette question au troisième appel de `codex_debat`, sans ouvrir le coffre à Codex. La [comparaison avec la v0.4.1](evaluation-v042.md) motive une proposition pour la v0.4.3 qui sépare la prémisse, le raisonnement et la conclusion.
 
 ## Une consigne pour deux échanges
 
