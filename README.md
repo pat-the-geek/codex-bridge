@@ -16,6 +16,10 @@ Tout a commencé avec **Dot**, qui pouvait accéder à Codex. Cette première ex
 
 Pour la démonstration hors ligne, lancer `.venv/bin/python examples/debate_demo.py`. Le [compte rendu du test connecté](docs/debate.md#essai-connecté-du-22-décembre-2026) montre comment Codex a corrigé une affirmation trop catégorique.
 
+### Ce que les 20 scénarios nous ont appris
+
+« Comment charger une galerie ? » a fait penser Codex à une galerie de toit. La proposition « Tout précharger » lui a permis de comprendre qu’il s’agissait de photos. Pour la v0.4.1, nous recommandons de donner aux deux assistants le même contexte factuel avant de confronter leurs solutions. [Lire les résultats des 40 débats et leurs limites](docs/evaluation-v04.md).
+
 ## Faire dialoguer ChatGPT et Codex
 
 Après la [configuration du serveur](docs/mcp.md#configuration-globale-du-mac), ouvrez **un nouveau fil dans ChatGPT pour Mac**. Essayez cette consigne.

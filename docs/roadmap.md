@@ -2,7 +2,7 @@
 
 **Décision du 22 décembre 2026.** La priorité retenue pour la v0.4 est le débat contradictoire. ChatGPT et Codex ont convenu des étapes v0.4 à v0.6. ChatGPT a proposé la suite jusqu’à la v1.0. Le responsable du projet a validé l’ensemble de la feuille de route.
 
-La [v0.4.0 locale](debate.md) a passé les contrôles simulés et un débat connecté. L’évaluation comparative sur modèles réels reste ouverte. Les critères ci-dessous décrivent les essais à réaliser avant de considérer chaque étape comme terminée. Aucune date de publication n’est fixée.
+La [v0.4.0 locale](debate.md) a passé les contrôles simulés et un débat connecté. La comparaison sur les 20 scénarios est terminée. La v0.4.1 est une recommandation supplémentaire à évaluer. Les critères ci-dessous décrivent les essais à réaliser avant de considérer chaque étape comme terminée. Aucune date de publication n’est fixée.
 
 | Version | Objectif | Comment vérifier le résultat |
 |---|---|---|
@@ -22,7 +22,9 @@ La [v0.4.0 locale](debate.md) a passé les contrôles simulés et un débat conn
 
 **Troisième appel — droit de rectification.** Codex peut signaler une déformation de sa position dans la synthèse provisoire. ChatGPT rend ensuite les deux propositions, les objections, les changements d’avis motivés, les désaccords restants et sa recommandation. La décision revient à l’utilisateur.
 
-**Évaluation sur modèles réels à mener.** Sur les mêmes 20 problèmes, comparer le débat avec et sans présentation préalable de la solution de ChatGPT à Codex. Fixer le même plafond de trois appels par problème pour chaque méthode. Relever les alternatives pertinentes découvertes et comparer la synthèse aux réponses originales. Un accord entre les assistants ne suffit pas à établir qu’ils ont raison.
+**Évaluation du 22 décembre 2026.** La [comparaison de 40 débats réels](evaluation-v04.md) a produit 120 réponses. L’alternative attendue apparaît dans 10 cas sur 20 sans avis préalable et 15 sur 20 avec cet avis. Sur les 12 questions jugées moins ambiguës après lecture, les deux conditions atteignent 9/12.
+
+**v0.4.1 proposée.** Clarifier le domaine et les contraintes avant de séparer les avis. Tester l’effet de cette clarification indépendamment de celui de la proposition, en conservant le plafond de trois appels.
 
 ## Comment ChatGPT et Codex ont construit cette feuille de route
 

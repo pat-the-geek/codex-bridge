@@ -52,7 +52,9 @@ Pour tester le droit de rectification, le brouillon a volontairement transformé
 
 ## Évaluation et limites
 
-Les 20 cas fictifs de `debate_simulator.py` sont exécutés deux fois, avec et sans exposition préalable à la proposition, soit 40 débats simulés. La variante témoin reproduit volontairement l’ancrage. Les tests vérifient la séparation des entrées, la restitution des objections malgré un faux consensus, la fermeture et le refus d’un quatrième appel. Les réponses du simulateur sont programmées. Pour mesurer le bénéfice sur des modèles réels, il reste à comparer les alternatives pertinentes sur les mêmes 20 problèmes à budget égal.
+Les 20 cas fictifs de `debate_simulator.py` sont exécutés deux fois, avec et sans exposition préalable à la proposition, soit 40 débats simulés. La variante témoin reproduit volontairement l’ancrage. Les tests vérifient la séparation des entrées, la restitution des objections malgré un faux consensus, la fermeture et le refus d’un quatrième appel. Les réponses du simulateur sont programmées.
+
+La [comparaison de 40 débats réels](evaluation-v04.md) a produit 120 réponses. L’alternative attendue apparaît dans 10 cas sur 20 sans avis préalable et 15 sur 20 avec cet avis. Sur les 12 questions jugées moins ambiguës après lecture, les deux conditions atteignent 9/12. Pour la v0.4.1, nous proposons de fournir aux deux assistants un contexte factuel commun tout en gardant leurs avis séparés au premier tour.
 
 La séparation technique porte sur le champ `proposal`. Une question orientée peut influencer Codex. Le client doit exposer fidèlement les désaccords dans sa synthèse, que le serveur ne peut pas vérifier après le dernier appel.
 

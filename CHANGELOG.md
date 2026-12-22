@@ -9,6 +9,7 @@
 
 ## Documentation du 22 décembre 2026
 
+- [Évaluation comparative de la v0.4](docs/evaluation-v04.md) sur 40 débats connectés et proposition de contexte factuel commun pour la v0.4.1. Aucun changement du moteur.
 - Intégration des [trois échanges et de la feuille de route validée](docs/roadmap.md). Le débat contradictoire devient la priorité de la v0.4. Aucun changement du code de la v0.3.0.
 
 ## v0.3.0 — liaison MCP locale
