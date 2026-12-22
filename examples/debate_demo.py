@@ -19,9 +19,12 @@ async def demo():
                 raise RuntimeError(response.content[0].text)
             return response.structuredContent
 
-        first = await ask(phase="open", question="Comment découper une petite application ?",
-                          proposal="Créer des microservices.")
-        key = first["debate"]
+        prepared = await ask(phase="prepare", question="Comment découper une petite application ?",
+                             domain="Application de notes", objective="Faciliter les déploiements",
+                             constraints="Deux développeurs et un seul serveur")
+        key = prepared["debate"]
+        print("Contexte commun —", prepared["brief"])
+        await ask(phase="open", debate=key, proposal="Créer des microservices.")
         await ask(phase="challenge", debate=key,
                   critique="Comment publier les modules à des rythmes différents ?")
         last = await ask(phase="review", debate=key, draft="Nous sommes d’accord pour séparer les services.")

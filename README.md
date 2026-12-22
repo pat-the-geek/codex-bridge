@@ -2,23 +2,23 @@
 
 ![La session locale ChatGPT dialogue avec Codex via Codex Bridge et appelle séparément les autres serveurs MCP locaux.](docs/codex-bridge.svg)
 
-**Débat v0.4.0 · liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
+**Débat v0.4.1 · liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
 
 Tout a commencé avec **Dot**, qui pouvait accéder à Codex. Cette première expérience a donné naissance à Codex Bridge. L’idée était de laisser ChatGPT et Codex discuter d’une question sans que vous ayez à transmettre chaque message de l’un à l’autre.
 
 **Sur Mac, vous pouvez demander à ChatGPT de consulter Codex, de le questionner sur un point faible de sa réponse, puis de vous proposer une recommandation.** Vous suivez l’échange dans une seule conversation.
 
-## Tester le débat contradictoire v0.4
+## Tester le débat contradictoire v0.4.1
 
 [Installer le serveur de débat](docs/debate.md) puis ouvrir un nouveau fil dans ce projet. Deux avis séparés, une critique croisée et une rectification précèdent la recommandation de ChatGPT. La décision vous revient.
 
-> Utilise codex_debat pour examiner avec Codex si une petite équipe doit adopter des microservices. Montre les objections et les désaccords restants.
+> Utilise codex_debat avec prepare. Nous sommes deux à maintenir une application de notes. Comment faciliter les déploiements avec un seul serveur ? Montre les objections et les désaccords restants.
 
 Pour la démonstration hors ligne, lancer `.venv/bin/python examples/debate_demo.py`. Le [compte rendu du test connecté](docs/debate.md#essai-connecté-du-22-décembre-2026) montre comment Codex a corrigé une affirmation trop catégorique.
 
 ### Ce que les 20 scénarios nous ont appris
 
-« Comment charger une galerie ? » a fait penser Codex à une galerie de toit. La proposition « Tout précharger » lui a permis de comprendre qu’il s’agissait de photos. Pour la v0.4.1, nous recommandons de donner aux deux assistants le même contexte factuel avant de confronter leurs solutions. [Lire les résultats des 40 débats et leurs limites](docs/evaluation-v04.md).
+« Comment charger une galerie ? » a fait penser Codex à une galerie de toit. La proposition « Tout précharger » lui a permis de comprendre qu’il s’agissait de photos. En v0.4.1, [prepare](docs/debate.md#contexte-commun-et-avis-indépendants) partage la question, le domaine, l’objectif et les contraintes. Codex découvre la proposition de ChatGPT au deuxième tour. Le premier essai connecté a bien porté sur les photos. [Lire les résultats des 40 débats et leurs limites](docs/evaluation-v04.md).
 
 ## Faire dialoguer ChatGPT et Codex
 

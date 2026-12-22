@@ -1,5 +1,11 @@
 # Historique
 
+## v0.4.1 — contexte commun et avis indépendants
+
+- Ajout de `prepare` dans `codex_debat`. Les faits incomplets donnent lieu à une demande de précision sans appel à Codex.
+- Conservation du contexte dans `record.brief` et de la proposition de ChatGPT à part jusqu’à la critique croisée. Trois appels maximum à Codex.
+- Compatibilité avec le démarrage direct de la v0.4.0. Sept nouveaux tests et [essai connecté sur une galerie mobile](docs/debate.md#essai-connecté-sur-la-galerie).
+
 ## v0.4.0 — débat contradictoire local
 
 - Ajout de `codex_debat` dans un serveur distinct, avec avis séparés, critique croisée et droit de rectification.

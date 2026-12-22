@@ -1,8 +1,8 @@
-# Débat contradictoire v0.4.0
+# Débat contradictoire v0.4.1
 
 Dans ChatGPT pour Mac, ouvrir un **nouveau fil dans le projet** après configuration. Pour tester le débat, envoyer cette consigne.
 
-> Utilise codex_debat pour examiner cette question avec Codex. Une équipe de deux personnes développe une petite application de notes avec des imports parfois lourds. Faut-il un monolithe ou des microservices ? Formule d’abord ton avis séparément. Montre-moi les deux propositions, les objections, les changements d’avis, les désaccords restants et ta recommandation après rectification. Ne transmets aucune donnée personnelle.
+> Utilise codex_debat pour examiner cette question avec Codex. Une équipe de deux personnes développe une petite application de notes avec des imports parfois lourds. Faut-il un monolithe ou des microservices ? Utilise prepare avant de formuler ton avis séparément. Montre-moi les deux propositions, les objections, les changements d’avis, les désaccords restants et ta recommandation après rectification. Ne transmets aucune donnée personnelle.
 
 ChatGPT conduit le débat et rédige la recommandation finale. Le serveur Python fait respecter l’ordre des étapes et conserve les textes originaux en mémoire. L’utilisateur garde la décision. Chaque débat utilise un fil Codex éphémère neuf et au maximum trois appels à Codex.
 
@@ -29,18 +29,38 @@ Le configurateur ajoute la table `[mcp_servers.codex-debate]` dans `.codex/confi
 
 Pour revenir à la v0.3, ajouter `enabled = false` dans la table locale `[mcp_servers.codex-debate]`, puis ouvrir un nouveau fil. Le serveur v0.3 `codex-bridge` et son outil `codex_dialogue` restent indépendants.
 
-## Trois appels à codex_debat
+## Contexte commun et avis indépendants
 
-| Phase | Champs à fournir avec `phase` | Résultat |
+Pour démarrer, ouvrir un nouveau fil dans le projet après avoir redémarré le serveur de débat. La configuration MCP de la v0.4 reste valable. Vérifier la version avec `.venv/bin/python debate_mcp.py --version` et essayer le protocole hors ligne avec `.venv/bin/python examples/debate_demo.py`.
+
+> Utilise codex_debat avec prepare. Comment charger une galerie de 200 photos sur mobile ? Je veux voir rapidement les premières images et consulter la galerie pendant un trajet. La connexion est intermittente, chaque photo pèse 2 Mo et mon forfait est limité. Montre les deux avis initiaux, les objections et ce qui change après discussion.
+
+### Quatre étapes, trois appels à Codex au maximum
+
+| Phase | Entrée en plus de `phase` | Effet |
 |---|---|---|
-| `open` | `question` neutre avec contraintes et `proposal` de ChatGPT | Le serveur retient la proposition sans la transmettre. Codex reçoit la question et formule son avis. |
-| `challenge` | `debate` et `critique` de ChatGPT sur la première réponse | Codex reçoit la proposition initiale de ChatGPT et sa critique. Il formule son objection et précise son évolution. |
-| `review` | `debate` et `draft` de la synthèse attribuée | Codex rectifie ou confirme le brouillon. Le serveur retourne les sept textes dans `record` et ferme le fil. |
-| `stop` | `debate` | Entre deux tours, fermer le débat sans appel supplémentaire à Codex. |
+| `prepare` | `question`, `domain`, `objective`, `constraints` | Le serveur renvoie les faits dans `brief` et un jeton privé `debate`. Aucun appel à Codex. |
+| `open` | `debate`, `proposal` | ChatGPT formule son avis à partir du contexte reçu. Le serveur le conserve et ne transmet à Codex que les quatre champs factuels avec la consigne d’analyse. |
+| `challenge` | `debate`, `critique` | Codex découvre l’avis de ChatGPT et sa critique, formule une objection et explique ses éventuelles révisions. |
+| `review` | `debate`, `draft` | Codex relit la synthèse. Le serveur clôt le débat et renvoie les sept textes habituels ainsi que `record.brief`. ChatGPT intègre les rectifications et rapporte les désaccords. |
 
-Après les deux premiers appels, conserver le jeton privé `debate` dans le même chat. Les réponses indiquent le nombre d’appels effectués (`calls`), le texte de Codex (`answer`) et la suite (`next`). Après `review`, `synthesize` invite ChatGPT à intégrer la rectification dans sa réponse à l’utilisateur. Il ne faut pas rappeler le serveur. Le dossier final distingue la question, les deux avis initiaux, la critique, l’objection, le brouillon et la rectification.
+Si un champ manque, `needs_clarification` indique les champs à préciser dans `missing`. Aucun débat n’est réservé. Demander les précisions utiles à l’utilisateur puis relancer `prepare`. Éviter toute solution suggérée dans les faits. Le serveur contrôle les champs et leur transmission, mais ne peut pas garantir la neutralité du texte ni vérifier le raisonnement interne de ChatGPT.
+
+Garder le jeton privé entre les étapes. Si les faits changent, envoyer `stop` avec `debate` et recommencer la préparation. Le dossier expire après dix minutes d’inactivité. Les clients v0.4 peuvent toujours commencer par `open` avec `question` et `proposal`. Ils conservent le format d’origine sans `brief`.
+
+### Essai connecté sur la galerie
+
+Avec le client MCP intégré à l’application Mac, ChatGPT a proposé des miniatures visibles et un lot de photos choisi avant le trajet. Codex a proposé un cache progressif et des originaux à la demande. Lors de la critique croisée, il a soulevé une difficulté concrète.
+
+> L’utilisateur peut difficilement choisir parmi 200 photos qu’il n’a pas encore consultées.
+
+La synthèse retient une option pour télécharger toutes les miniatures avant le départ, avec indication du volume et confirmation de fin de téléchargement. À 50 Ko par miniature, cela représenterait environ 10 Mo pour 200 images, contre 400 Mo pour les originaux. Le volume des miniatures reste une estimation qui dépend de la compression. Le cache progressif complète cette option.
+
+Le compteur est passé de 0 à 3 et le contexte final était identique au contexte préparé. Les tests hors ligne vérifient la séparation des avis sur les 20 questions du simulateur. Ce seul débat connecté ne permet pas de mesurer le gain de qualité sur les 20 scénarios. La comparaison à quatre conditions reste à réaliser.
 
 ## Essai connecté du 22 décembre 2026
+
+Cet essai historique utilise le protocole v0.4.0.
 
 Le client MCP intégré à ChatGPT pour Mac a réalisé trois appels sur un même fil temporaire. Les deux avis initiaux ont privilégié un monolithe modulaire et une file d’attente. ChatGPT a soulevé le risque de saturation de la base partagée. Codex a proposé de commencer par un seul import à la fois et de mesurer la latence des requêtes interactives.
 
@@ -54,7 +74,7 @@ Pour tester le droit de rectification, le brouillon a volontairement transformé
 
 Les 20 cas fictifs de `debate_simulator.py` sont exécutés deux fois, avec et sans exposition préalable à la proposition, soit 40 débats simulés. La variante témoin reproduit volontairement l’ancrage. Les tests vérifient la séparation des entrées, la restitution des objections malgré un faux consensus, la fermeture et le refus d’un quatrième appel. Les réponses du simulateur sont programmées.
 
-La [comparaison de 40 débats réels](evaluation-v04.md) a produit 120 réponses. L’alternative attendue apparaît dans 10 cas sur 20 sans avis préalable et 15 sur 20 avec cet avis. Sur les 12 questions jugées moins ambiguës après lecture, les deux conditions atteignent 9/12. Pour la v0.4.1, nous proposons de fournir aux deux assistants un contexte factuel commun tout en gardant leurs avis séparés au premier tour.
+La [comparaison de 40 débats réels](evaluation-v04.md) a produit 120 réponses. L’alternative attendue apparaît dans 10 cas sur 20 sans avis préalable et 15 sur 20 avec cet avis. Sur les 12 questions jugées moins ambiguës après lecture, les deux conditions atteignent 9/12. Ces chiffres concernent la v0.4.0. Ils ont motivé la préparation du contexte commun en v0.4.1.
 
 La séparation technique porte sur le champ `proposal`. Une question orientée peut influencer Codex. Le client doit exposer fidèlement les désaccords dans sa synthèse, que le serveur ne peut pas vérifier après le dernier appel.
 

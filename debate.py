@@ -6,8 +6,10 @@ import secrets
 
 from dialogue import Session
 
-VERSION = "0.4.0"
+VERSION = "0.4.1"
+FACT_FIELDS = ("question", "domain", "objective", "constraints")
 FIELDS = {
+    "prepare": set(FACT_FIELDS),
     "open": {"question", "proposal"},
     "challenge": {"debate", "critique"},
     "review": {"debate", "draft"},
@@ -38,7 +40,7 @@ class Debate:
     def prompt(self, phase, args):
         if phase == "open":
             # Construire explicitement la charge utile sans sérialiser le dossier.
-            data = {"question": self.record["question"]}
+            data = self.record.get("brief", {"question": self.record["question"]})
         elif phase == "challenge":
             self.record["chatgpt_critique"] = args["critique"]
             data = {"proposal": self.record["chatgpt_initial"], "critique": args["critique"]}
@@ -72,20 +74,39 @@ class Debates:
             self.discard(key)
         await asyncio.gather(*self.closing)
 
+    def arm_timer(self, key, debate):
+        debate.timer = asyncio.get_running_loop().call_later(self.idle, self.discard, key)
+
     async def call(self, args):
         phase = args.get("phase") if isinstance(args, dict) else None
         if (not isinstance(phase, str) or phase not in FIELDS
-                or set(args) != FIELDS[phase] | {"phase"}
-                or not all(isinstance(v, str) and v.strip() and len(v) <= 16384
-                           for v in args.values())):
+                or not all(isinstance(v, str) and len(v) <= 16384 for v in args.values())):
             raise DebateError("invalid")
-        if phase == "open":
+        fields = set(args) - {"phase"}
+        if phase == "prepare":
+            if not fields <= FIELDS[phase]:
+                raise DebateError("invalid")
+            missing = [f for f in FACT_FIELDS if not args.get(f, "").strip()]
+            if missing:
+                return dict(status="needs_clarification", missing=missing, calls=0, next="prepare")
+        else:
+            expected = ({"debate", "proposal"} if phase == "open" and "debate" in args
+                        else FIELDS[phase])
+            if fields != expected or not all(v.strip() for v in args.values()):
+                raise DebateError("invalid")
+
+        if "debate" not in args:
             if len(self.active) + len(self.closing) >= 8:
                 raise DebateError("capacity")
             key = secrets.token_urlsafe(24)
-            debate = Debate(self.factory(self.command),
-                            dict(question=args["question"], chatgpt_initial=args["proposal"]))
+            debate = Debate(self.factory(self.command), dict(question=args["question"]))
             self.active[key] = debate
+            if phase == "prepare":
+                # Copie privée, indépendante des mutations du client. Aucun appel réseau.
+                brief = {f: args[f] for f in FACT_FIELDS}
+                debate.record["brief"] = brief
+                self.arm_timer(key, debate)
+                return dict(status="prepared", calls=0, debate=key, brief=brief.copy(), next="open")
         else:
             key = args["debate"]
             debate = self.active.get(key)
@@ -96,10 +117,12 @@ class Debates:
             if phase == "stop":
                 await asyncio.shield(self.discard(key))
                 return dict(status="stopped", calls=debate.calls)
-            if (phase, debate.calls) not in (("challenge", 1), ("review", 2)):
+            if (phase, debate.calls) not in (("open", 0), ("challenge", 1), ("review", 2)):
                 raise DebateError("order")
             debate.timer.cancel()
 
+        if phase == "open":
+            debate.record["chatgpt_initial"] = args["proposal"]
         debate.busy = True
         keep = False
         try:
@@ -125,6 +148,6 @@ class Debates:
         finally:
             if keep:
                 debate.busy = False
-                debate.timer = asyncio.get_running_loop().call_later(self.idle, self.discard, key)
+                self.arm_timer(key, debate)
             elif key in self.active:
                 await asyncio.shield(self.discard(key))

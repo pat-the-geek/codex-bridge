@@ -1,6 +1,6 @@
 # Faut-il montrer à Codex l’avis de ChatGPT avant sa première réponse ?
 
-**Recommandation pour la v0.4.1 — partager les faits, garder les avis séparés.** Sur 20 scénarios, Codex a cité plus souvent l’alternative attendue quand il connaissait la proposition attribuée à ChatGPT. L’écart se concentre sur des questions dont la proposition aidait aussi à comprendre le sujet. La v0.4.1 reste une piste à tester. La version disponible est la v0.4.0.
+**Recommandation pour la v0.4.1 — partager les faits, garder les avis séparés.** Sur 20 scénarios, Codex a cité plus souvent l’alternative attendue quand il connaissait la proposition attribuée à ChatGPT. L’écart se concentre sur des questions dont la proposition aidait aussi à comprendre le sujet. La v0.4.1 met en œuvre cette recommandation. Son effet reste à mesurer.
 
 ## Ce qui a été comparé
 
@@ -30,7 +30,7 @@ Les huit cas potentiellement ambigus ont été isolés **après lecture** (4, 8,
 
 Les 40 rectifications montrent que Codex a contesté un faux consensus explicite. La première consigne lui demandait déjà de formuler une incertitude. Il reste à vérifier les déformations discrètes et la capacité à accepter une synthèse fidèle.
 
-## v0.4.1 proposée — un contexte factuel commun
+## v0.4.1 — un contexte factuel commun
 
 Avant le premier appel, préciser le domaine, l’objectif et les contraintes connues. Si une ambiguïté change la décision, demander une précision à l’utilisateur. Les deux assistants reçoivent le même énoncé. ChatGPT garde sa solution séparée jusqu’à la critique croisée.
 

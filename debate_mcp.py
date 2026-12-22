@@ -9,14 +9,19 @@ from mcp import types
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
 
-from debate import Debates, DebateError, FIELDS, VERSION
+from debate import Debates, DebateError, FACT_FIELDS, FIELDS, VERSION
 from dialogue import live_command
 
 TOOL = types.Tool(
     name="codex_debat",
     description=(
-        "Débat demandé par l’utilisateur. 1. open avec question neutre et proposal "
-        "(ton avis initial motivé, conservé séparément). 2. challenge avec debate reçu "
+        "Débat sur demande. Avant tout avis, clarifie les ambiguïtés auprès de l’utilisateur. "
+        "prepare avec question neutre, domain, objective, constraints factuels sans solution. "
+        "Si needs_clarification, demande les précisions puis recommence prepare. "
+        "Lis le brief retourné et forme ton avis à partir de ce seul énoncé commun. "
+        "1. open avec debate et proposal (ton avis motivé, caché à Codex au premier tour). "
+        "L’ancien open avec question et proposal reste compatible v0.4. "
+        "2. challenge avec debate "
         "et critique de l’avis de Codex. 3. review avec debate et draft (synthèse provisoire "
         "attribuant arguments, objections, évolutions et désaccords). Ensuite rends la "
         "synthèse corrigée, les divergences et ta recommandation à l’utilisateur. "
@@ -29,7 +34,7 @@ TOOL = types.Tool(
             "phase": {"type": "string", "enum": list(FIELDS)},
             "debate": {"type": "string", "minLength": 32, "maxLength": 32},
             **{k: {"type": "string", "minLength": 1, "maxLength": 16384}
-               for k in ("question", "proposal", "critique", "draft")},
+               for k in (*FACT_FIELDS, "proposal", "critique", "draft")},
         },
     },
 )
