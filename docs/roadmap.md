@@ -26,6 +26,8 @@ La [v0.4.0 locale](debate.md) a passé les contrôles simulés et un débat conn
 
 **v0.4.1 réalisée localement.** La phase préparatoire fixe le domaine, l’objectif et les contraintes avant les avis indépendants. Tester l’effet de cette clarification indépendamment de celui de la proposition, en conservant le plafond de trois appels.
 
+**Périmètre de la v0.6.** Aujourd’hui, ChatGPT peut consulter un outil local autorisé puis transmettre un résumé choisi à Codex. La v0.6 devra permettre de vérifier, pour chaque affirmation, quelle source la justifie et si sa consultation respecte le périmètre autorisé.
+
 ## Comment ChatGPT et Codex ont construit cette feuille de route
 
 Les trois appels à `codex_dialogue` ont abouti avec le statut `completed` dans la même conversation temporaire. ChatGPT a utilisé le client MCP intégré à l’application Mac, sans `relay.py`. Ce dialogue a servi à concevoir le protocole de la v0.4. Il a eu lieu avec la v0.3, avant la mise en œuvre des analyses initiales séparées. Les numéros de version cités au premier tour correspondent à l’ancien plan.

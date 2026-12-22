@@ -8,6 +8,10 @@ Tout a commencé avec **Dot**, qui pouvait accéder à Codex. Cette première ex
 
 **Sur Mac, vous pouvez demander à ChatGPT de consulter Codex, de le questionner sur un point faible de sa réponse, puis de vous proposer une recommandation.** Vous suivez l’échange dans une seule conversation.
 
+**Sur Mac, ChatGPT peut consulter vos sources locales et demander à Codex un second avis dans le même fil.** Quand les deux outils sont disponibles, vous choisissez ce qui passe de l’un à l’autre. Par exemple, ChatGPT peut lire une décision dans md Viewer et soumettre à Codex une question anonymisée, sans lui donner accès au coffre.
+
+[Qui accède aux MCP locaux ?](docs/mcp.md#qui-accède-à-quoi) Le dialogue passe par Bridge. ChatGPT consulte les autres outils séparément, selon les autorisations du fil.
+
 ## Tester le débat contradictoire v0.4.1
 
 [Installer le serveur de débat](docs/debate.md) puis ouvrir un nouveau fil dans ce projet. Deux avis séparés, une critique croisée et une rectification précèdent la recommandation de ChatGPT. La décision vous revient.

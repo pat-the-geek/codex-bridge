@@ -4,6 +4,28 @@ Tout a commencé avec **Dot**, qui pouvait accéder à Codex. Cette première ex
 
 **Sur Mac, vous pouvez demander à ChatGPT de consulter Codex, de le questionner sur un point faible de sa réponse, puis de vous proposer une recommandation.** Vous suivez l’échange dans une seule conversation.
 
+## Un second avis sur une source locale
+
+**Sur Mac, ChatGPT peut consulter vos sources locales et demander à Codex un second avis dans le même fil.** Quand les deux outils sont disponibles, vous choisissez ce qui passe de l’un à l’autre. Par exemple, ChatGPT peut lire une décision dans md Viewer et soumettre à Codex une question anonymisée, sans lui donner accès au coffre.
+
+### Qui accède à quoi ?
+
+| Environnement | Accès aux outils |
+|---|---|
+| ChatGPT sur le Web | Utilise des serveurs MCP distants via des plugins. Il ne lit pas le fichier de configuration du Mac. |
+| ChatGPT sur Mac en session locale, Codex CLI et extension IDE | Peuvent partager la configuration MCP du même hôte et lancer des serveurs locaux par `stdio`. Les outils disponibles dépendent du projet, des permissions et du fil. |
+| Codex lancé par Bridge v0.4.1 | Reçoit le texte transmis par la passerelle. Bridge désactive pour ce processus les serveurs MCP déclarés dans la configuration utilisateur. |
+
+Codex Bridge est lui-même un serveur MCP local. Il expose le dialogue et le débat via `codex_dialogue` et `codex_debat`, selon les serveurs activés. Les autres outils restent accessibles séparément à la session qui dispose des autorisations nécessaires. Installer Bridge ne rend pas les serveurs du Mac accessibles depuis le Web.
+
+### Exemple à essayer dans un fil disposant des deux outils
+
+> Lis uniquement la section 15 du guide Codex Bridge dans md Viewer. Via codex_dialogue, demande à Codex quel risque subsiste si les deux assistants partagent les mêmes faits. Transmets uniquement une reformulation anonymisée du protocole, sans texte original, chemin ni identifiant. Distingue ensuite ce que dit le guide de l’objection de Codex.
+
+Le texte envoyé à Codex peut être traité à distance. Vérifier ce qu’il contient avant transmission. La v0.6 prévoit d’associer les affirmations à des sources locales autorisées en lecture seule. Cette vérification automatique reste à développer.
+
+Source technique — [OpenAI, Model Context Protocol](https://learn.chatgpt.com/docs/extend/mcp?surface=cli), rubriques sur le Web et les clients locaux.
+
 ## Une consigne pour deux échanges
 
 Dans un nouveau fil ChatGPT ouvert après la configuration, essayez cette demande.
