@@ -36,6 +36,8 @@ La [comparaison des interfaces](chatgpt-codex.md) explique les choix techniques.
 
 **v0.6 prévue — vérifier les sources.** Relier chaque affirmation documentaire à une source locale autorisée en lecture seule. Tester le refus des écritures et des accès hors périmètre. Une piste consiste à confier à Codex une source distincte de celle de ChatGPT et à lui faire signaler les preuves manquantes.
 
+**Critères proposés après l’[essai Dot → Codex → md Viewer](mcp.md#dot-et-md-viewer).** Distinguer un échec de démarrage du modèle, un outil absent et un refus d’accès. Sur un coffre de test, vérifier une lecture autorisée, le refus d’une lecture hors périmètre et le blocage d’une écriture avant exécution. Indiquer dans la synthèse qui a consulté quelle source et par quel outil. Le test réel avec Dot a confirmé la lecture des métadonnées uniquement.
+
 **Piste ultérieure, sans numéro de version — automatiser la répartition des rôles.** Demander à Codex une réponse structurée qui distingue hypothèse, objection, preuve et incertitude. Python pourrait valider les champs puis proposer une vérification ou demander une précision. Tester aussi les réponses incomplètes. Un format valide ne garantit pas la justesse du contenu.
 
 ## Comment ChatGPT et Codex ont construit cette feuille de route

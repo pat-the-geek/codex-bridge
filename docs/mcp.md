@@ -1,8 +1,32 @@
 # Faire dialoguer ChatGPT et Codex avec la v0.3.0
 
-Tout a commencé avec **Dot**, qui pouvait accéder à Codex. Cette première expérience a donné naissance à Codex Bridge. L’idée était de laisser ChatGPT et Codex discuter d’une question sans que vous ayez à transmettre chaque message de l’un à l’autre.
+Tout a commencé avec **Dot**. D’après le témoignage du créateur du projet, dans sa configuration initiale, Dot devait passer par Codex pour consulter md Viewer. Ce premier parcours **Dot → Codex → md Viewer** a inspiré Codex Bridge et l’idée de faire dialoguer ChatGPT et Codex sans transmettre manuellement chaque message.
 
 **Sur Mac, vous pouvez demander à ChatGPT de consulter Codex, de le questionner sur un point faible de sa réponse, puis de vous proposer une recommandation.** Vous suivez l’échange dans une seule conversation.
+
+## Dot et md Viewer
+
+**Dans la configuration testée, Dot a obtenu les métadonnées de md Viewer en déléguant la demande à Codex local, sans utiliser Codex Bridge.** Dot n’a trouvé aucun outil md Viewer dans son propre catalogue. Ce résultat concerne cette session et ses autorisations.
+
+### Accès direct et délégation
+
+Pour isoler les deux parcours, le premier essai excluait toute délégation, tout script et tout accès manuel aux fichiers ou au réseau. Le second autorisait une tâche Codex locale limitée à la consultation des métadonnées du coffre.
+
+| Parcours | Résultat |
+|---|---|
+| Dot seul | Dot a signalé l’absence de md Viewer, Staygroov et fornews_agence dans son catalogue. Aucun appel direct à `mdviewer_vault_info` n’a pu être effectué. |
+| Dot → Codex local → md Viewer | Le premier démarrage a échoué. Selon Dot, le modèle par défaut `gpt-5.1-codex-max` était incompatible avec le compte. Avec `gpt-6.3-astra` pour cette seule tâche, Dot a rapporté un appel réussi à `mdviewer_vault_info` sur le serveur `md-viewer`. |
+| Session locale de contrôle → md Viewer | Un appel séparé au même outil a confirmé les 18 noms de champs de premier niveau et la valeur `can_edit_documents = true` rapportés par Dot. |
+
+Le contrôle a comparé les noms des champs et un seul indicateur. Dot n’a rapporté aucun contenu de note. La concordance des résultats confirme les métadonnées obtenues, sans constituer une trace indépendante des appels internes de Dot. La délégation pour Staygroov et fornews_agence reste à tester.
+
+### Conséquences pour la v0.6
+
+Le Codex local sollicité par Dot disposait de l’outil md Viewer. En v0.4.1, Bridge désactive les serveurs MCP déclarés dans la configuration utilisateur pour le processus Codex qu’il lance. La réussite de la délégation depuis Dot ne donne donc aucun accès supplémentaire à ce processus.
+
+**Un appel en lecture seule ne prouve pas que les écritures sont bloquées.** L’indicateur `can_edit_documents = true` signale une capacité d’édition dans la configuration testée. Aucune écriture n’a été demandée pendant l’essai.
+
+Pour la v0.6, proposer une délégation limitée aux sources et opérations explicitement autorisées. Vérifier sur un coffre de test qu’une lecture permise aboutit, qu’une écriture et une lecture hors périmètre sont refusées, et que la synthèse relie chaque affirmation à sa source. Distinguer dans le compte rendu qui a demandé la consultation, quel outil a répondu et ce qui reste invérifiable. Si le modèle ne démarre pas, signaler cet échec séparément de toute erreur d’accès à la source.
 
 ## Un second avis sur une source locale
 

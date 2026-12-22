@@ -4,7 +4,9 @@
 
 **Débat v0.4.1 · liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
 
-Tout a commencé avec **Dot**, qui pouvait accéder à Codex. Cette première expérience a donné naissance à Codex Bridge. L’idée était de laisser ChatGPT et Codex discuter d’une question sans que vous ayez à transmettre chaque message de l’un à l’autre.
+Tout a commencé avec **Dot**. D’après le témoignage du créateur du projet, dans sa configuration initiale, Dot devait passer par Codex pour consulter md Viewer. Ce premier parcours **Dot → Codex → md Viewer** a inspiré Codex Bridge et l’idée de faire dialoguer ChatGPT et Codex sans transmettre manuellement chaque message.
+
+[Essai réel avec Dot](docs/mcp.md#dot-et-md-viewer). L’outil md Viewer était absent du catalogue de Dot. En déléguant à Codex local, Dot a obtenu les métadonnées du coffre sans utiliser Bridge.
 
 **Sur Mac, vous pouvez demander à ChatGPT de consulter Codex, de le questionner sur un point faible de sa réponse, puis de vous proposer une recommandation.** Vous suivez l’échange dans une seule conversation.
 
