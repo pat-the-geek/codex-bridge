@@ -1,6 +1,13 @@
 # Historique
 
-## Non publié — 22 décembre 2026
+## v0.2.0 — locale, sans publication
+
+- Dialogue JSON sur stdio, serveur simulé et client à deux tours.
+- Fils éphémères, annulation bornée et filtrage des réponses par fil et tour.
+- Choix du modèle par défaut du serveur pour le dialogue uniquement.
+- Validation avec Codex CLI 0.179.0 sur deux tours synthétiques. Lecteur v0.1.1 inchangé.
+
+## Préparation locale — 22 décembre 2026
 
 - Tests du flux asyncio réglé à 32 Mio, avec lecture réelle d’une grande ligne simulée.
 - Vérification des durées absentes, `null` et égales à zéro sur des tours interrompus.

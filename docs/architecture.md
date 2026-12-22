@@ -14,6 +14,10 @@ Le processus Python envoie du JSON délimité par des sauts de ligne. La sortie 
 
 Le client ignore les notifications et les réponses sans correspondance. Une requête interactive du serveur arrête la lecture. Le processus enfant reçoit une demande de terminaison, suivie si nécessaire d’un arrêt forcé après cinq secondes. Un succès du lecteur signifie que la consultation a abouti, même si le tour est interrompu. Une erreur d’usage renvoie 2, une erreur de lecture gérée renvoie 1.
 
+## Dialogue v0.2
+
+Le [module séparé](dialogue.md) démarre des tours uniquement en mode explicite. Les règles de lecture historique ci-dessus concernent `codex_bridge.py`.
+
 ## Frontière de confiance
 
 Le lecteur n’ouvre aucun serveur réseau. Codex utilise néanmoins les droits et la configuration du compte et peut effectuer ses propres connexions. Vérifier l’exécutable résolu par le PATH. La vue complète transite en mémoire, y compris des éléments ensuite filtrés. Ne jamais exécuter automatiquement la sortie. Le terminal, ses journaux, les arguments et l’environnement peuvent révéler des informations privées.

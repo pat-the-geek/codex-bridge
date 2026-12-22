@@ -1,6 +1,12 @@
 # Codex Bridge
 
-**v0.1 · lecteur local pour Codex App Server** — version du script 0.1.1.
+**Dialogue local v0.2.0 et lecteur v0.1.1** pour Codex App Server.
+
+## Dialogue bidirectionnel
+
+Exécuter `python3 examples/client.py` pour deux échanges simulés. Ajouter `--live` pour envoyer les deux consignes à Codex sur un fil éphémère. Pour brancher son propre client, lancer `python3 dialogue.py --demo` ou `python3 dialogue.py --live`. Consulter le [protocole et ses limites](docs/dialogue.md).
+
+## Lecteur historique v0.1.1
 
 Retrouver la réponse finale du dernier tour d’un fil Codex depuis un terminal. Le lecteur lance son propre processus Codex sur entrée et sortie standard. Il ne démarre aucun tour, n’expose aucun port et ne pilote ni ChatGPT ni les outils MCP.
 
@@ -47,7 +53,6 @@ python3 -m unittest discover -s tests -v
 
 Le simulateur envoie notamment une ligne JSON de plus de 128 Kio. Le test vérifie aussi que Python reçoit une limite de **32 Mio par ligne**. Pour un tour interrompu, une durée absente ou `null` donne `indéterminée`, tandis que zéro donne `0.000 s`.
 
-**Objectif v0.2** — Envoyer une demande depuis un client local et lui retourner automatiquement la réponse du bon tour. Le [plan de validation](docs/roadmap.md) décrit les essais avant toute connexion à ChatGPT.
 
 Les tests utilisent uniquement des fils fictifs. Ne jamais joindre de réponse réelle, d’identifiant ou de configuration Codex à un rapport de bug.
 

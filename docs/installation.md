@@ -42,3 +42,7 @@ Saisir le fil dans la chaîne vide. Pour changer temporairement de fil, passer u
 | Délai dépassé | Tester le CLI séparément. Chaque requête dispose de 30 secondes. |
 | Durée indéterminée | Un tour interrompu peut ne fournir aucune durée. |
 | Échec de lecture | Vérifier le format JSON et la limite de 32 Mio par ligne. |
+
+## Vérifier le dialogue v0.2
+
+Depuis l’archive complète, lancer `python3 examples/client.py` puis suivre le [guide du dialogue](dialogue.md) pour le test connecté facultatif.
