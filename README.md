@@ -14,7 +14,9 @@ Après la [configuration du serveur](docs/mcp.md#configuration-globale-du-mac), 
 
 > Via Codex Bridge, demande à Codex de proposer deux façons de retrouver une note quand on a oublié son titre. Lis sa réponse, choisis la solution qui te paraît la plus simple et demande à Codex, dans le même échange, dans quel cas elle échouerait. Donne-moi ensuite ton avis en distinguant la proposition de Codex, son objection et ta recommandation. Utilise uniquement l’outil natif codex_dialogue et ne transmets aucune note personnelle.
 
-ChatGPT utilise la première réponse pour construire sa relance. Les deux appels se font dans le même échange côté Codex. Pour continuer, restez dans ce fil ChatGPT et demandez une précision. Le [guide du dialogue](docs/mcp.md) explique comment le contexte est conservé et quand il expire.
+**[Lire l’échange réel en deux tours](docs/mcp.md#dialogue-réel-en-deux-tours)**
+
+Codex a proposé « Le fil rouge » et « La constellation ». ChatGPT lui a ensuite demandé de rappeler « la première méthode » et d’en expliquer les limites. Sans que ChatGPT répète le nom ni l’exemple, Codex les a restitués mot pour mot. Les deux appels natifs ont abouti dans la même conversation temporaire, sans relais Python.
 
 ## Autres usages
 

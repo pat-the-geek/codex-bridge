@@ -2,6 +2,7 @@
 
 ## v0.3.0 — liaison MCP locale
 
+- Transcription du [dialogue réel en deux tours](docs/mcp.md#dialogue-réel-en-deux-tours) et validation du rappel mot pour mot dans une même conversation temporaire.
 - Outil `codex_dialogue`, jetons temporaires et limite de huit conversations.
 - Configuration du projet par `configure_mcp.py` et procédure de déclaration globale dans `~/.codex/config.toml`.
 - Validation native dans un nouveau fil ChatGPT pour Mac le 22 décembre 2026. Un appel à `codex_dialogue` a renvoyé `BRIDGE_OK` sans relais.

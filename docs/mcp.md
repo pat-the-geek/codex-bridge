@@ -10,7 +10,55 @@ Dans un nouveau fil ChatGPT ouvert après la configuration, essayez cette demand
 
 > Via Codex Bridge, demande à Codex de proposer deux façons de retrouver une note quand on a oublié son titre. Lis sa réponse, choisis la solution qui te paraît la plus simple et demande à Codex, dans le même échange, dans quel cas elle échouerait. Donne-moi ensuite ton avis en distinguant la proposition de Codex, son objection et ta recommandation. Utilise uniquement l’outil natif codex_dialogue et ne transmets aucune note personnelle.
 
-Cette seule consigne demande **deux appels successifs**. ChatGPT envoie la première question à Codex et attend sa réponse. Il s’en sert pour formuler la seconde question. Si Codex propose une recherche par mots-clés, ChatGPT peut par exemple lui demander comment retrouver une note quand le mot recherché ne figure pas dans le texte. ChatGPT compare ensuite les arguments et vous répond. Cet exemple illustre un usage possible de la passerelle.
+## Dialogue réel en deux tours
+
+Le 22 décembre 2026, dans un nouveau fil de ChatGPT pour Mac, ChatGPT a testé la consigne ci-dessus avec Codex. Les notes citées sont fictives. Les deux échanges ont eu lieu via l’outil natif `codex_dialogue`, sans passer par `relay.py`.
+
+### Premier tour — Trouver une note sans son titre
+
+**ChatGPT → Codex**
+
+> Propose deux façons de retrouver une note dont j’ai oublié le titre. Pour chacune, invente un nom court et un exemple fictif concret. Réponds en français en 90 mots maximum.
+
+**Codex → ChatGPT**
+
+> **1. Le fil rouge**
+>
+> Retrouve la note grâce à des mots ou expressions dont tu te souviens.
+>
+> Exemple fictif — Tu recherches « mémoire collective » et « algorithmes » dans Obsidian et retrouves la note *Quand les machines façonnent nos souvenirs*.
+>
+> **2. La constellation**
+>
+> Explore les liens entrants et sortants d’une note au sujet voisin.
+>
+> Exemple fictif — Depuis la note *Intelligence artificielle*, tu explores le graphe local et redécouvres *La solitude des compagnons numériques*.
+
+### Deuxième tour — Mettre la première méthode à l’épreuve
+
+ChatGPT a choisi la recherche par mots-clés pour sa simplicité. Pour vérifier que Codex se souvenait de sa proposition, ChatGPT l’a désignée uniquement par son rang.
+
+**ChatGPT → Codex**
+
+> Pour la première méthode, rappelle son nom et son exemple exacts, puis explique un cas où elle échouerait. Réponds en français en 80 mots maximum.
+
+**Codex → ChatGPT**
+
+> **Le fil rouge**
+>
+> Exemple fictif — Tu recherches « mémoire collective » et « algorithmes » dans Obsidian et retrouves la note *Quand les machines façonnent nos souvenirs*.
+>
+> Cas d’échec — Tu te souviens des idées, mais le texte emploie « souvenirs partagés » et « intelligence artificielle ». Une recherche par mots exacts ne retrouvera pas la note.
+
+**Recommandation de ChatGPT après l’échange.** Commencer par les mots-clés, puis explorer les liens entre les notes si la recherche échoue. Une recherche sémantique pourrait aussi retrouver une idée formulée avec d’autres mots.
+
+### Ce que démontre le rappel
+
+**Codex a conservé le contexte entre les deux tours.** La relance ne contenait ni le nom « Le fil rouge », ni les deux expressions recherchées, ni le titre inventé. Codex a restitué le nom et l’exemple mot pour mot avant d’expliquer le cas d’échec.
+
+La trace MCP indique deux appels `codex_dialogue` au statut `completed`. Le premier a créé la conversation. Le second a réutilisé le jeton privé `conversation` renvoyé au premier tour. Ce test valide la mémoire conversationnelle dans le même fil Codex actif. Il ne démontre aucune conservation du contexte après expiration du jeton ou redémarrage du serveur.
+
+## Poursuivre le dialogue
 
 **Quand ouvrir un nouveau fil ?** Après la configuration, ouvrez un nouveau fil **ChatGPT** pour charger l’outil. Restez ensuite dans ce fil pour poursuivre la discussion. Le premier appel crée côté **Codex** un fil temporaire. ChatGPT peut le réutiliser pour les questions suivantes grâce à la valeur privée `conversation` renvoyée par l’outil. Elle expire après dix minutes d’inactivité ou à l’arrêt du serveur. Si elle a expiré, précisez les éléments à reprendre dans un nouvel échange.
 
@@ -71,7 +119,7 @@ Le résultat attendu contient `enabled: true`, `transport: stdio` et `enabled_to
 
 > Utilise directement l’outil MCP codex_dialogue pour demander à Codex de répondre uniquement BRIDGE_OK. N’utilise ni relais Python ni commande de terminal. Si l’outil est absent, indique-le sans simuler la réponse.
 
-Le 22 décembre 2026, le nouveau fil a effectué un seul appel natif à `mcp__codex_bridge__codex_dialogue`. La trace indique `mcpToolCall`, le nom `codex_dialogue` et le statut `completed`. Le texte reçu était `BRIDGE_OK`. Le serveur Python `bridge_mcp.py` a traité la demande directement, sans passer par `relay.py`.
+Lors du premier contrôle du 22 décembre 2026, avant le dialogue en deux tours, ChatGPT a effectué un seul appel natif à `mcp__codex_bridge__codex_dialogue`. La trace indique `mcpToolCall`, le nom `codex_dialogue` et le statut `completed`. Le texte reçu était `BRIDGE_OK`. Le serveur Python `bridge_mcp.py` a traité la demande directement, sans passer par `relay.py`.
 
 Pour reproduire le contrôle, vérifier la trace de l’appel et le texte reçu. Une réponse `BRIDGE_OK` seule ne prouve pas quel chemin a été utilisé. Si l’outil manque, consulter `/mcp`, vérifier le serveur dans les réglages MCP de l’application, le redémarrer puis ouvrir un nouveau fil. Si le compte refuse le modèle avant tout appel, sélectionner un modèle compatible dans ce fil.
 
