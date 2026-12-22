@@ -1,5 +1,9 @@
 # Historique
 
+## Documentation du 22 décembre 2026
+
+- Intégration des [trois échanges et de la feuille de route validée](docs/roadmap.md). Le débat contradictoire devient la priorité de la v0.4. Aucun changement du code de la v0.3.0.
+
 ## v0.3.0 — liaison MCP locale
 
 - Transcription du [dialogue réel en deux tours](docs/mcp.md#dialogue-réel-en-deux-tours) et validation du rappel mot pour mot dans une même conversation temporaire.

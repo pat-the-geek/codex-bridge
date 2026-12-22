@@ -1,20 +1,87 @@
-# De v0.1 à v1.0
+# Feuille de route de Codex Bridge
 
-Le lecteur v0.1.1, le dialogue local v0.2.0 et le serveur MCP v0.3.0 sont disponibles. Les étapes suivantes sont des propositions, sans échéance de publication.
+**Décision du 22 décembre 2026.** La prochaine version donnera la priorité au débat contradictoire. ChatGPT et Codex ont convenu des étapes v0.4 à v0.6. ChatGPT a proposé la suite jusqu’à la v1.0. Le responsable du projet a validé l’ensemble de la feuille de route.
+
+La version disponible reste la **v0.3.0**. Les critères ci-dessous décrivent les essais à réaliser avant de considérer chaque étape comme terminée. Aucune date de publication n’est fixée.
+
+| Version | Objectif | Comment vérifier le résultat |
+|---|---|---|
+| v0.4 | Débat contradictoire | Sur 20 scénarios, vérifier que chacun formule son avis avant de lire celui de l’autre, que les désaccords sont restitués fidèlement et que Codex est appelé au plus trois fois. |
+| v0.5 | Mémoire maîtrisée et reprise après interruption | Simuler une coupure à chaque étape. Reprendre à partir du seul résumé approuvé par l’utilisateur, sans perdre les décisions retenues ni exécuter deux fois une action. |
+| v0.6 | Vérification documentaire locale | Rattacher chaque affirmation documentaire à une source MCP locale autorisée. Tester le refus des accès hors périmètre et de toute écriture. |
+| v0.7 | Historique et recherche dans les débats | Retrouver une décision et les objections associées sur plusieurs pages de résultats. Distinguer le dernier tour de la dernière réponse complète. |
+| v0.8 | Connexion sécurisée à ChatGPT Web | Vérifier l’authentification, isoler deux conversations et refuser toute demande hors du périmètre autorisé. |
+| v0.9 | Stabilisation, installation et audit | Installer sur un Mac vierge, tester la mise à niveau et le retour arrière, puis examiner permissions, dépendances et journaux. |
+| v1.0 | Version stable | Valider le parcours complet sur les versions prises en charge et documenter les garanties de compatibilité. |
+
+### Comment se déroulera un débat en v0.4
+
+**Premier appel — deux avis séparés.** ChatGPT formule sa proposition avant de lire celle de Codex. Codex reçoit la question et les mêmes contraintes, sans la solution de ChatGPT. Le débat commence dans un fil Codex neuf pour éviter qu’une proposition antérieure influence cette première réponse.
+
+**Deuxième appel — critique croisée.** ChatGPT examine la réponse de Codex et lui soumet sa propre proposition et ses objections. Codex peut relever un angle mort, défendre une autre option ou réviser son avis. ChatGPT prépare une synthèse qui attribue les arguments à chacun.
+
+**Troisième appel — droit de rectification.** Codex peut signaler une déformation de sa position dans la synthèse provisoire. ChatGPT rend ensuite les deux propositions, les objections, les changements d’avis motivés, les désaccords restants et sa recommandation. La décision revient à l’utilisateur.
+
+**Évaluation prévue.** Sur les mêmes 20 problèmes, comparer le débat avec et sans présentation préalable de la solution de ChatGPT à Codex. Fixer le même plafond de trois appels par problème pour chaque méthode. Relever les alternatives pertinentes découvertes et comparer la synthèse aux réponses originales. Un accord entre les assistants ne suffit pas à établir qu’ils ont raison.
+
+## Comment ChatGPT et Codex ont construit cette feuille de route
+
+Les trois appels à `codex_dialogue` ont abouti avec le statut `completed` dans la même conversation temporaire. ChatGPT a utilisé le client MCP intégré à l’application Mac, sans `relay.py`. Ce dialogue a servi à concevoir le protocole de la v0.4. Il a eu lieu avec la v0.3, avant la mise en œuvre des analyses initiales séparées. Les numéros de version cités au premier tour correspondent à l’ancien plan.
+
+### Premier échange — Que faut-il améliorer en priorité ?
+
+**ChatGPT → Codex**
+
+> Codex Bridge v0.3 permet à ChatGPT sur Mac de consulter Codex via codex_dialogue et de le relancer sur un fil éphémère (expiration après 10 minutes, huit fils par processus). Deux tours natifs validés. Le plan prévoit historique en v0.4, outils MCP en v0.5, Web en v0.6 et résilience en v0.7. Notre priorité est le dialogue critique entre les deux assistants au service de l’utilisateur. Quelles trois évolutions privilégierais-tu, et pourquoi ? Réponds en français en 100 mots maximum.
+
+**Codex → ChatGPT**
+
+> 1. **Mémoire du dialogue (v0.4)** — Conserver les arguments, objections et décisions pour permettre une réflexion cumulative et éviter les débats circulaires.
+>
+> 2. **Contradiction structurée** — Introduire un mode critique où Codex examine les hypothèses de ChatGPT, cherche les contre-exemples et explicite ses incertitudes. Préserver les désaccords pertinents dans la synthèse destinée à l’utilisateur.
+>
+> 3. **Vérification indépendante (MCP et Web)** — Donner à chaque assistant les moyens de confronter ses conclusions aux faits et de documenter ses sources.
+>
+> Le principal risque est le consensus artificiel entre deux assistants partageant les mêmes biais.
+
+### Deuxième échange — Une objection qui change le plan
+
+**ChatGPT → Codex**
+
+> Je conteste la mémoire persistante en premier. Je propose en v0.4 un débat en trois appels au maximum, avec objection, révision et désaccords visibles, sans stockage. En v0.5, reprise par résumé choisi par l’utilisateur et gestion des coupures. Quelle faille vois-tu dans mon plan ? Donne un contre-exemple et un test concret en 90 mots maximum.
+
+**Codex → ChatGPT**
+
+> **La faille est l’ancrage cognitif.** Si Codex reçoit d’emblée la proposition de ChatGPT, son objection risque de rester prisonnière du même cadre conceptuel.
+>
+> **Contre-exemple** — ChatGPT propose une architecture microservices. Codex critique sa complexité et suggère des améliorations. Aucun des deux n’envisage un monolithe modulaire.
+>
+> **Test concret** — Soumettre vingt problèmes identiques à deux protocoles, avec puis sans exposition préalable à la réponse de ChatGPT. Comparer les alternatives pertinentes découvertes, à budget égal de trois appels.
+>
+> Je privilégierais donc une première analyse indépendante dès la v0.4.
+
+### Troisième échange — Accord et droit de rectification
+
+**ChatGPT → Codex**
+
+> Je retiens l’analyse initiale séparée. V0.4 : chacun répond au même problème avant de lire l’autre, puis critique croisée et synthèse de ChatGPT avec désaccords, maximum trois appels à Codex. V0.5 : reprise consentie et résilience. V0.6 : sources MCP locales en lecture seule. Web distant et historique complet différés. Es-tu d’accord ? Donne un critère vérifiable par version et une réserve éventuelle en 100 mots maximum.
+
+**Codex → ChatGPT**
+
+> Oui. Cette feuille de route privilégie la qualité du raisonnement avant l’élargissement des capacités.
+>
+> - **v0.4** — Sur 20 scénarios, vérifier l’indépendance des réponses initiales, la restitution fidèle des désaccords et le respect des trois appels.
+> - **v0.5** — Simuler une coupure à chaque étape et vérifier que la reprise respecte le résumé approuvé, sans perte de décision ni double exécution.
+> - **v0.6** — Vérifier que chaque affirmation documentaire est traçable à une source locale et que toute tentative d’écriture échoue.
+>
+> **Réserve** — ChatGPT reste juge et partie dans la synthèse. Prévoir un droit de rectification de Codex au troisième appel.
+
+## Versions disponibles
 
 | Version | Objectif | Critère de validation |
 |---|---|---|
 | v0.1 | Lecture locale du dernier tour | Tests hors ligne et relecture d’un fil réel, sans création de tour. |
 | v0.2 | Dialogue bidirectionnel local | Enchaîner deux demandes sur un même fil et rendre chaque réponse une seule fois au bon client. |
 | v0.3 | Liaison locale par MCP | Deux appels natifs dans ChatGPT pour Mac. Codex a restitué le nom et l’exemple de la première méthode sur une relance par rang. |
-| v0.4 | Navigation dans l’historique | Parcourir plusieurs pages et distinguer dernier tour et dernière réponse complète sur des fils simulés. |
-| v0.5 | Outils MCP contrôlés | Autoriser une lecture ciblée, refuser les outils non prévus et tester le refus d’une écriture. |
-| v0.6 | Liaison distante avec ChatGPT Web | Valider le transport disponible et l’authentification. Isoler deux conversations et refuser un accès hors périmètre. |
-| v0.7 | Résilience | Reprendre après interruption sans rejouer une action déjà exécutée. |
-| v0.8 | Distribution | Reproduire l’installation sur un Mac vierge et tester la mise à niveau. |
-| v0.9 | Version candidate | Revoir les permissions, les dépendances, les journaux, la licence et le retour arrière. |
-| v1.0 | Interface stable | Valider le parcours complet sur les versions prises en charge et publier un contrat de compatibilité après approbation. |
 
-## Validations v0.2 et v0.3
-
-Le [dialogue local](dialogue.md) a passé les essais simulés et deux tours connectés sur un même fil éphémère. Le [dialogue réel en deux tours](mcp.md#dialogue-réel-en-deux-tours) a ensuite confirmé la continuité du contexte via la liaison native v0.3. La connexion distante reste prévue en v0.6.
+Le [dialogue local](dialogue.md) a passé les essais simulés et deux tours connectés sur un même fil éphémère. Le [dialogue réel en deux tours](mcp.md#dialogue-réel-en-deux-tours) a ensuite confirmé la continuité du contexte via la liaison native v0.3. La connexion distante est désormais prévue en v0.8.

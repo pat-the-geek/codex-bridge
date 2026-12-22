@@ -18,6 +18,12 @@ Après la [configuration du serveur](docs/mcp.md#configuration-globale-du-mac), 
 
 Codex a proposé « Le fil rouge » et « La constellation ». ChatGPT lui a ensuite demandé de rappeler « la première méthode » et d’en expliquer les limites. Sans que ChatGPT répète le nom ni l’exemple, Codex les a restitués mot pour mot. Les deux appels natifs ont abouti dans la même conversation temporaire, sans relais Python.
 
+## Quand ChatGPT et Codex discutent de leur propre évolution
+
+ChatGPT proposait de soumettre sa solution à la critique de Codex. Codex a relevé un risque. Si la première proposition porte sur des microservices, les deux assistants pourraient débattre de leur complexité sans jamais envisager une architecture plus simple. Pour la **v0.4**, ils ont donc retenu deux avis initiaux séparés, une critique croisée et un droit de rectification avant la synthèse finale.
+
+[Lire les trois échanges et la feuille de route validée](docs/roadmap.md). La v0.3.0 reste la version disponible.
+
 ## Autres usages
 
 | Votre besoin | Ce que permet la passerelle |
