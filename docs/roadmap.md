@@ -1,8 +1,8 @@
 # Feuille de route de Codex Bridge
 
-**Décision du 22 décembre 2026.** La prochaine version donnera la priorité au débat contradictoire. ChatGPT et Codex ont convenu des étapes v0.4 à v0.6. ChatGPT a proposé la suite jusqu’à la v1.0. Le responsable du projet a validé l’ensemble de la feuille de route.
+**Décision du 22 décembre 2026.** La priorité retenue pour la v0.4 est le débat contradictoire. ChatGPT et Codex ont convenu des étapes v0.4 à v0.6. ChatGPT a proposé la suite jusqu’à la v1.0. Le responsable du projet a validé l’ensemble de la feuille de route.
 
-La version disponible reste la **v0.3.0**. Les critères ci-dessous décrivent les essais à réaliser avant de considérer chaque étape comme terminée. Aucune date de publication n’est fixée.
+La [v0.4.0 locale](debate.md) a passé les contrôles simulés et un débat connecté. L’évaluation comparative sur modèles réels reste ouverte. Les critères ci-dessous décrivent les essais à réaliser avant de considérer chaque étape comme terminée. Aucune date de publication n’est fixée.
 
 | Version | Objectif | Comment vérifier le résultat |
 |---|---|---|
@@ -14,7 +14,7 @@ La version disponible reste la **v0.3.0**. Les critères ci-dessous décrivent l
 | v0.9 | Stabilisation, installation et audit | Installer sur un Mac vierge, tester la mise à niveau et le retour arrière, puis examiner permissions, dépendances et journaux. |
 | v1.0 | Version stable | Valider le parcours complet sur les versions prises en charge et documenter les garanties de compatibilité. |
 
-### Comment se déroulera un débat en v0.4
+### Comment se déroule un débat en v0.4
 
 **Premier appel — deux avis séparés.** ChatGPT formule sa proposition avant de lire celle de Codex. Codex reçoit la question et les mêmes contraintes, sans la solution de ChatGPT. Le débat commence dans un fil Codex neuf pour éviter qu’une proposition antérieure influence cette première réponse.
 
@@ -22,7 +22,7 @@ La version disponible reste la **v0.3.0**. Les critères ci-dessous décrivent l
 
 **Troisième appel — droit de rectification.** Codex peut signaler une déformation de sa position dans la synthèse provisoire. ChatGPT rend ensuite les deux propositions, les objections, les changements d’avis motivés, les désaccords restants et sa recommandation. La décision revient à l’utilisateur.
 
-**Évaluation prévue.** Sur les mêmes 20 problèmes, comparer le débat avec et sans présentation préalable de la solution de ChatGPT à Codex. Fixer le même plafond de trois appels par problème pour chaque méthode. Relever les alternatives pertinentes découvertes et comparer la synthèse aux réponses originales. Un accord entre les assistants ne suffit pas à établir qu’ils ont raison.
+**Évaluation sur modèles réels à mener.** Sur les mêmes 20 problèmes, comparer le débat avec et sans présentation préalable de la solution de ChatGPT à Codex. Fixer le même plafond de trois appels par problème pour chaque méthode. Relever les alternatives pertinentes découvertes et comparer la synthèse aux réponses originales. Un accord entre les assistants ne suffit pas à établir qu’ils ont raison.
 
 ## Comment ChatGPT et Codex ont construit cette feuille de route
 
@@ -83,5 +83,6 @@ Les trois appels à `codex_dialogue` ont abouti avec le statut `completed` dans 
 | v0.1 | Lecture locale du dernier tour | Tests hors ligne et relecture d’un fil réel, sans création de tour. |
 | v0.2 | Dialogue bidirectionnel local | Enchaîner deux demandes sur un même fil et rendre chaque réponse une seule fois au bon client. |
 | v0.3 | Liaison locale par MCP | Deux appels natifs dans ChatGPT pour Mac. Codex a restitué le nom et l’exemple de la première méthode sur une relance par rang. |
+| v0.4 | Débat local | Trois appels connectés et correction d’une erreur volontaire dans la synthèse. |
 
 Le [dialogue local](dialogue.md) a passé les essais simulés et deux tours connectés sur un même fil éphémère. Le [dialogue réel en deux tours](mcp.md#dialogue-réel-en-deux-tours) a ensuite confirmé la continuité du contexte via la liaison native v0.3. La connexion distante est désormais prévue en v0.8.

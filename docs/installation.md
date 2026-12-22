@@ -1,5 +1,7 @@
 # Installation sur un autre Mac
 
+Pour le débat v0.4, suivre le [guide du serveur de débat](debate.md). Il peut fonctionner sans activation du serveur v0.3.
+
 Pour la v0.3, suivre ensuite le [guide MCP](mcp.md). Le configurateur écrit dans le projet. Pour retrouver la configuration globale du Mac, ajouter les tables du serveur dans `~/.codex/config.toml`, vérifier sa détection hors du projet puis ouvrir un nouveau fil ChatGPT pour le test natif.
 
 1. Installer [Python pour macOS](https://www.python.org/downloads/macos/) et le [CLI Codex](https://developers.openai.com/codex/cli/). Vérifier que le terminal sélectionne le bon exécutable, notamment si plusieurs versions coexistent.

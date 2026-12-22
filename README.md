@@ -2,11 +2,19 @@
 
 ![La session locale ChatGPT dialogue avec Codex via Codex Bridge et appelle séparément les autres serveurs MCP locaux.](docs/codex-bridge.svg)
 
-**Liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
+**Débat v0.4.0 · liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
 
 Tout a commencé avec **Dot**, qui pouvait accéder à Codex. Cette première expérience a donné naissance à Codex Bridge. L’idée était de laisser ChatGPT et Codex discuter d’une question sans que vous ayez à transmettre chaque message de l’un à l’autre.
 
 **Sur Mac, vous pouvez demander à ChatGPT de consulter Codex, de le questionner sur un point faible de sa réponse, puis de vous proposer une recommandation.** Vous suivez l’échange dans une seule conversation.
+
+## Tester le débat contradictoire v0.4
+
+[Installer le serveur de débat](docs/debate.md) puis ouvrir un nouveau fil dans ce projet. Deux avis séparés, une critique croisée et une rectification précèdent la recommandation de ChatGPT. La décision vous revient.
+
+> Utilise codex_debat pour examiner avec Codex si une petite équipe doit adopter des microservices. Montre les objections et les désaccords restants.
+
+Pour la démonstration hors ligne, lancer `.venv/bin/python examples/debate_demo.py`. Le [compte rendu du test connecté](docs/debate.md#essai-connecté-du-22-décembre-2026) montre comment Codex a corrigé une affirmation trop catégorique.
 
 ## Faire dialoguer ChatGPT et Codex
 
@@ -22,7 +30,7 @@ Codex a proposé « Le fil rouge » et « La constellation ». ChatGPT lui a ens
 
 ChatGPT proposait de soumettre sa solution à la critique de Codex. Codex a relevé un risque. Si la première proposition porte sur des microservices, les deux assistants pourraient débattre de leur complexité sans jamais envisager une architecture plus simple. Pour la **v0.4**, ils ont donc retenu deux avis initiaux séparés, une critique croisée et un droit de rectification avant la synthèse finale.
 
-[Lire les trois échanges et la feuille de route validée](docs/roadmap.md). La v0.3.0 reste la version disponible.
+[Lire les trois échanges et la feuille de route validée](docs/roadmap.md). Le dialogue libre v0.3.0 reste disponible séparément.
 
 ## Autres usages
 

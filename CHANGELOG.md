@@ -1,5 +1,12 @@
 # Historique
 
+## v0.4.0 — débat contradictoire local
+
+- Ajout de `codex_debat` dans un serveur distinct, avec avis séparés, critique croisée et droit de rectification.
+- Simulation sur 20 questions en deux conditions et essai connecté sur un cas d’architecture.
+- Dossier éphémère, arrêt explicite et plafond de trois appels par débat. [Guide](docs/debate.md).
+- Conservation des exécutables et tests v0.3.
+
 ## Documentation du 22 décembre 2026
 
 - Intégration des [trois échanges et de la feuille de route validée](docs/roadmap.md). Le débat contradictoire devient la priorité de la v0.4. Aucun changement du code de la v0.3.0.
