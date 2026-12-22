@@ -1,6 +1,4 @@
 # Réglages privés, sauvegardes et sorties
-config*.toml
-!config.example.toml
 .env*
 *.bak*
 *.orig
@@ -27,3 +25,23 @@ venv/
 .idea/
 .vscode/
 *.before-*
+
+# Copies du lecteur et données locales
+*.py.*
+*.py-*
+*.py_*
+*.backup*
+backups/
+*.toml
+!config.example.toml
+*.json
+*.db*
+*.p12
+*.pfx
+*.token
+*.secret
+secrets*
+credentials*
+data/
+exports/
+transcripts/

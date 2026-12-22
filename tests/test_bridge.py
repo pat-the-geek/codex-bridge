@@ -22,9 +22,24 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(self.read("demo"), "État : completed\nDurée : 1.250 s\nBRIDGE_OK\n")
 
     def test_interrupted(self):
-        result = self.read("interrupted")
-        self.assertIn("indéterminée", result)
-        self.assertIn("Aucune réponse finale", result)
+        for scenario in ("interrupted", "missing"):
+            with self.subTest(scenario=scenario):
+                self.assertEqual(
+                    self.read(scenario),
+                    "État : interrupted\nDurée : indéterminée\n"
+                    "Aucune réponse finale dans ce tour\n",
+                )
+
+    def test_zero_duration_is_known(self):
+        self.assertIn("Durée : 0.000 s", self.read("zero"))
+
+    def test_large_line_and_stream_limit(self):
+        # Le vrai sous-processus émet une ligne de plus de 128 Kio.
+        with patch("asyncio.create_subprocess_exec",
+                   wraps=asyncio.create_subprocess_exec) as spawn:
+            output = self.read("large")
+        self.assertEqual(spawn.await_args.kwargs["limit"], 32 * 1024 * 1024)
+        self.assertEqual(output, "État : completed\nDurée : 1.250 s\nBRIDGE_OK\n")
 
     def test_list(self):
         self.assertEqual(self.read(None), "demo 100\n")

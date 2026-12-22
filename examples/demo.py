@@ -37,12 +37,15 @@ if scenario == "error":
     emit(id=query["id"], error={"code": -1, "message": "contenu masqué"})
 elif scenario == "empty":
     emit(id=query["id"], result={"data": []})
-elif scenario == "interrupted":
-    emit(id=query["id"], result={"data": [
-        {"status": "interrupted", "durationMs": None, "items": []}]})
+elif scenario in ("interrupted", "missing", "zero"):
+    turn = {"status": "interrupted", "items": []}
+    if scenario != "missing":
+        turn["durationMs"] = 0 if scenario == "zero" else None
+    emit(id=query["id"], result={"data": [turn]})
 else:
+    draft = "x" * (128 * 1024) if scenario == "large" else "brouillon"
     items = [
-        {"type": "agentMessage", "phase": "commentary", "text": "brouillon"},
+        {"type": "agentMessage", "phase": "commentary", "text": draft},
         {"type": "userMessage", "phase": "final_answer", "text": "question"},
         {"type": "agentMessage", "phase": "final_answer", "text": "BRIDGE_OK"},
     ]

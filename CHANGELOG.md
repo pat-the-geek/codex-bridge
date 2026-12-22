@@ -1,5 +1,12 @@
 # Historique
 
+## Non publié — 22 décembre 2026
+
+- Tests du flux asyncio réglé à 32 Mio, avec lecture réelle d’une grande ligne simulée.
+- Vérification des durées absentes, `null` et égales à zéro sur des tours interrompus.
+- Exclusions Git étendues aux copies Python, secrets et exports locaux.
+- Priorité v0.2 donnée au dialogue bidirectionnel. Lecteur 0.1.1 inchangé.
+
 ## v0.1.1 — préparation locale de la série v0.1
 
 Première version destinée au dépôt. Aucun tag de publication.

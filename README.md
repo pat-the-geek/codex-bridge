@@ -45,6 +45,10 @@ Remplacer `demo` par `interrupted` pour simuler une durée indéterminée. Un de
 python3 -m unittest discover -s tests -v
 ```
 
+Le simulateur envoie notamment une ligne JSON de plus de 128 Kio. Le test vérifie aussi que Python reçoit une limite de **32 Mio par ligne**. Pour un tour interrompu, une durée absente ou `null` donne `indéterminée`, tandis que zéro donne `0.000 s`.
+
+**Objectif v0.2** — Envoyer une demande depuis un client local et lui retourner automatiquement la réponse du bon tour. Le [plan de validation](docs/roadmap.md) décrit les essais avant toute connexion à ChatGPT.
+
 Les tests utilisent uniquement des fils fictifs. Ne jamais joindre de réponse réelle, d’identifiant ou de configuration Codex à un rapport de bug.
 
 [Protocole et sécurité](docs/architecture.md) · [Historique](CHANGELOG.md) · [Feuille de route](docs/roadmap.md) · [Licence MIT proposée](LICENSE)
