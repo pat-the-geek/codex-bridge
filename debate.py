@@ -6,7 +6,7 @@ import secrets
 
 from dialogue import Session
 
-VERSION = "0.4.1"
+VERSION = "0.4.2"
 FACT_FIELDS = ("question", "domain", "objective", "constraints")
 FIELDS = {
     "prepare": set(FACT_FIELDS),
@@ -20,9 +20,26 @@ TASKS = {
     "challenge": ("Compare ton avis à la proposition de ChatGPT. Réponds à sa critique. "
                   "Donne une objection concrète et précise si tu révises ta position et pourquoi."),
     "review": ("Relis la synthèse provisoire de ChatGPT. Rectifie toute déformation de ta "
-               "position et cite les désaccords restants, ou confirme la fidélité du texte."),
+               "position et cite les désaccords restants, ou confirme la fidélité du texte. "
+               "Compare les deux avis initiaux, même si le brouillon les déforme. "
+               "Quelle hypothèse commune, si elle était fausse, invaliderait nos deux raisonnements ? "
+               "Commence par une ligne contenant uniquement un marqueur exact parmi "
+               "[contradicted] si les données réfutent cette hypothèse, [supported] si elles "
+               "l’étayent, [uncertain] si les preuves manquent, [none] si aucune hypothèse "
+               "commune décisive ne ressort. Puis justifie ce choix, indique si pertinent "
+               "une explication concurrente et une vérification concrète. Ne force pas une "
+               "objection et ne prétends pas avoir vérifié des données externes."),
 }
 OUTPUTS = {"open": "codex_initial", "challenge": "codex_objection", "review": "codex_review"}
+
+
+def premise_status(text):
+    """Extraire le classement de Codex sans transformer une réponse libre en verdict."""
+    markers = {f"[{key}]": key for key in ("contradicted", "supported", "uncertain", "none")}
+    first, *body = text.strip().splitlines()
+    if not body or any(line.strip() in markers for line in body):
+        return "unassessed"
+    return markers.get(first.strip(), "unassessed")
 
 
 class DebateError(Exception):
@@ -138,7 +155,8 @@ class Debates:
             debate.record[OUTPUTS[phase]] = text
             result = dict(status="completed", calls=debate.calls, answer=text)
             if phase == "review":
-                return dict(result, record=debate.record, next="synthesize")
+                return dict(result, record=debate.record, next="synthesize",
+                            premise_status=premise_status(text))
             keep = True
             return dict(result, debate=key, next="challenge" if phase == "open" else "review")
         except DebateError:

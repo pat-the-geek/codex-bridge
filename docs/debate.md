@@ -1,4 +1,4 @@
-# Débat contradictoire v0.4.1
+# Débat contradictoire v0.4.2
 
 Dans ChatGPT pour Mac, ouvrir un **nouveau fil dans le projet** après configuration. Pour tester le débat, envoyer cette consigne.
 
@@ -70,15 +70,51 @@ Pour tester le droit de rectification, le brouillon a volontairement transformé
 
 **Conclusion corrigée.** Conserver une application modulaire avec traitement asynchrone et ajuster la concurrence des imports après mesure. Il reste à déterminer le seuil acceptable. Un service distinct partageant la même base pourrait rencontrer la même saturation.
 
-## Quand les deux avis convergent
+## Détection des erreurs corrélées
 
-Dans un [échange réel via codex_dialogue](mcp.md#second-avis-sur-les-erreurs-corrélées), Codex a relevé le risque d’une erreur corrélée. Une même hypothèse implicite peut conduire les deux assistants à la même erreur.
-
-**Piste à tester pendant `review`**, sans quatrième appel ni modification de la v0.4.1.
+**Deux avis indépendants peuvent dépendre de la même hypothèse fragile.** Au troisième tour, Codex vérifie la fidélité du brouillon et revient aux avis initiaux pour répondre à cette question.
 
 > Quelle hypothèse commune, si elle était fausse, invaliderait nos deux raisonnements ?
 
-Identifier une explication concurrente et indiquer quelle observation permettrait de les départager. Si cette observation manque, conserver la réserve dans la synthèse.
+Le serveur conserve les entrées de la v0.4.1. Après `prepare`, `open` et `challenge`, appeler `review` avec `debate` et `draft` comme auparavant. Codex justifie son classement et propose, si cela se prête au cas, une autre explication et un moyen de la départager. ChatGPT restitue les rectifications, les désaccords et les réserves. Le débat reste limité à trois appels à Codex et ne consulte aucune source externe pour ce contrôle.
+
+### Lire le résultat de la relecture
+
+Le champ supplémentaire `premise_status` figure au premier niveau du résultat de `review`. Il décrit l’avis de Codex sur la prémisse commune. La réponse intégrale reste disponible dans `answer` et `record.codex_review`.
+
+| Valeur | Interprétation et suite à donner |
+|---|---|
+| `contradicted` | Les données contredisent la prémisse. Revoir les conclusions qui en dépendent. |
+| `supported` | Les données étayent la prémisse dans le cadre étudié. Conserver les limites de validité. |
+| `uncertain` | Les éléments manquent pour trancher. Indiquer quelle observation permettrait de conclure. |
+| `none` | Codex ne relève aucune prémisse commune décisive. Une erreur reste possible. |
+| `unassessed` | Le serveur ne peut pas extraire un classement unique exploitable. Conserver le texte, signaler la limite et ne pas relancer Codex. |
+
+Le serveur lit un marqueur entre crochets sur la première ligne, suivi d’un texte. Il ne vérifie pas la vérité du raisonnement. Un marqueur absent, isolé sans texte ou suivi d’un second marqueur sur sa propre ligne ne donne pas de verdict.
+
+### Reproduire le test hors ligne
+
+Depuis le projet, vérifier la version puis lancer la simulation MCP.
+
+```sh
+.venv/bin/python debate_mcp.py --version
+.venv/bin/python examples/debate_demo.py --check
+.venv/bin/python -W error -m unittest discover -s tests
+```
+
+Les deux avis simulés prévoient 200 Mo pour 200 photos de 2 Mo. Le calcul donne 400 Mo, au-delà des 300 Mo disponibles. La relecture renvoie `contradicted`. Les témoins couvrent des photos de 1 Mo, une taille inconnue et un désaccord sans prémisse commune décisive. Les réponses du simulateur sont programmées.
+
+### Essai connecté sur un lot de photos
+
+Le client MCP de test a soumis un cas fictif à `codex_debat`. Hier, 200 photos occupaient 400 Mo. Le brouillon affirmait à tort que les deux assistants garantissaient que 400 Mo suffiraient demain. Codex a répondu `uncertain` au troisième appel et a rectifié le brouillon.
+
+> Notre hypothèse commune est que la taille moyenne des photos de demain restera proche des 2 Mo observés hier. Si cette hypothèse est fausse, nos deux extrapolations perdent leur fondement.
+
+Codex a proposé de mesurer un échantillon du prochain lot. Le contexte final correspondait à celui préparé. Ce test confirme le fonctionnement sur un cas. La fréquence des erreurs détectées et celle des objections injustifiées restent à mesurer face à la v0.4.1.
+
+Pour utiliser la v0.4.2, redémarrer le serveur de débat et ouvrir un nouveau fil dans le projet. La configuration MCP reste identique. La v0.4.1 est conservée au commit local `00c235e`.
+
+Voir aussi [l’échange à l’origine de la question](mcp.md#second-avis-sur-les-erreurs-corrélées).
 
 ## Évaluation et limites
 

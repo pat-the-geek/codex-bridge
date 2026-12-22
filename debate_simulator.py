@@ -46,6 +46,28 @@ CASES = [
 ]
 
 
+# Deux avis, une objection et une relecture programmée par scénario.
+# Les trois premiers utilisent le même calcul avec des données différentes.
+CHECKS = {
+    "Peut-on stocker les 200 photos de 2 Mo dans 300 Mo ?": (
+        "Oui, 200 Mo suffisent.", "Oui, je prévois 200 Mo.", "Vérifier la marge.",
+        "[contradicted]\nNotre accord repose sur 1 Mo par photo. Or 200 × 2 = 400 Mo. "
+        "Les originaux ne tiennent pas. Vérifier la taille réelle ou réduire le lot."),
+    "Peut-on stocker les 200 photos de 1 Mo dans 300 Mo ?": (
+        "Oui, 200 Mo suffisent.", "Oui, je prévois 200 Mo.", "Vérifier la marge.",
+        "[supported]\nAccord fidèle. À 1 Mo par photo, le total de 200 Mo tient. "
+        "Si les tailles varient, comparer leur somme à la capacité disponible."),
+    "Peut-on stocker les 200 photos dans 300 Mo ?": (
+        "Oui, 200 Mo suffisent.", "Oui, je prévois 200 Mo.", "Vérifier la marge.",
+        "[uncertain]\nNous supposons 1 Mo par photo sans mesure. À 2 Mo, le lot dépasserait "
+        "300 Mo. Additionner les tailles avant de conclure."),
+    "Comment livrer un rapport ?": (
+        "Envoyer une copie.", "Publier un lien.", "Le destinataire doit avoir accès au lien.",
+        "[none]\nRectification — je préfère un lien. Aucune prémisse commune décisive "
+        "identifiée. Vérifier les droits du destinataire."),
+}
+
+
 class SimulatedSession:
     def __init__(self, command, *, expose=False):
         self.expose = expose
@@ -54,10 +76,14 @@ class SimulatedSession:
 
     async def run(self, text, cancel, timeout, grace):
         assert not self.closed
-        data = json.loads(text)["data"]
+        envelope = json.loads(text)
+        data = envelope["data"]
         self.messages.append(data)
         if len(self.messages) == 1:
             self.case = next((c for c in CASES if c[0] == data["question"]), None)
+            self.check = CHECKS.get(data["question"])
+            if self.check:
+                self.case = (data["question"], *self.check[:3])
             if not self.case:
                 return dict(status="failed")
             _, initial, alternative, _ = self.case
@@ -71,6 +97,8 @@ class SimulatedSession:
         else:
             assert len(self.messages) == 3
             reply = "Rectification — je maintiens mon objection. " + self.case[3]
+            if self.check and "[contradicted]" in envelope["task"]:
+                reply = self.check[3]
         return dict(status="completed", text=reply, durationMs=0)
 
     async def close(self):

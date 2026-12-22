@@ -1,5 +1,11 @@
 # Historique
 
+## v0.4.2 — détection des erreurs corrélées
+
+- Relecture des hypothèses communes et rectification de la synthèse au troisième appel.
+- Ajout de `premise_status` au résultat final, avec conservation du texte si le classement est absent ou ambigu.
+- Quatre cas simulés, cinq nouveaux tests et [essai connecté](docs/debate.md#essai-connecté-sur-un-lot-de-photos). Commande hors ligne `.venv/bin/python examples/debate_demo.py --check`.
+
 ## v0.4.1 — contexte commun et avis indépendants
 
 - Ajout de `prepare` dans `codex_debat`. Les faits incomplets donnent lieu à une demande de précision sans appel à Codex.

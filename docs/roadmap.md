@@ -2,7 +2,7 @@
 
 **Décision du 22 décembre 2026.** La priorité retenue pour la v0.4 est le débat contradictoire. ChatGPT et Codex ont convenu des étapes v0.4 à v0.6. ChatGPT a proposé la suite jusqu’à la v1.0. Le responsable du projet a validé l’ensemble de la feuille de route.
 
-La [v0.4.0 locale](debate.md) a passé les contrôles simulés et un débat connecté. La comparaison sur les 20 scénarios est terminée. La v0.4.1 est disponible localement. Son effet sur la qualité des réponses reste à mesurer. Les critères ci-dessous décrivent les essais à réaliser avant de considérer chaque étape comme terminée. Aucune date de publication n’est fixée.
+La [v0.4.0 locale](debate.md) a passé les contrôles simulés et un débat connecté. La comparaison sur les 20 scénarios est terminée. La v0.4.2 est disponible localement. Son effet sur la qualité des réponses reste à mesurer. Les critères ci-dessous décrivent les essais à réaliser avant de considérer chaque étape comme terminée. Aucune date de publication n’est fixée.
 
 | Version | Objectif | Comment vérifier le résultat |
 |---|---|---|
@@ -28,9 +28,9 @@ La [v0.4.0 locale](debate.md) a passé les contrôles simulés et un débat conn
 
 ## Recommandations et essais
 
-La [comparaison des interfaces](chatgpt-codex.md) explique les choix techniques. Les objectifs v0.5 et v0.6 figurent dans le plan validé. La v0.4.2 et l’automatisation des rôles restent des propositions issues de la réflexion sur les [erreurs corrélées](mcp.md#second-avis-sur-les-erreurs-corrélées).
+La [comparaison des interfaces](chatgpt-codex.md) explique les choix techniques. Les objectifs v0.5 et v0.6 figurent dans le plan validé. L’automatisation des rôles reste une proposition issue de la réflexion sur les [erreurs corrélées](mcp.md#second-avis-sur-les-erreurs-corrélées).
 
-**v0.4.2 proposée — chercher les erreurs corrélées.** Pendant `review`, demander « Quelle hypothèse commune, si elle était fausse, invaliderait nos deux raisonnements ? » Comparer cette variante à la relecture actuelle sur des cas où la prémisse est fausse et sur des cas témoins où elle est juste. Compter les erreurs détectées et les objections injustifiées, sans dépasser trois appels à Codex.
+**v0.4.2 disponible localement — rechercher les erreurs corrélées.** La relecture examine désormais la prémisse commune. Comparer cette version à la v0.4.1 sur des cas où la prémisse est fausse et sur des cas témoins où elle est juste. Compter les erreurs détectées et les objections injustifiées, sans dépasser trois appels à Codex.
 
 **v0.5 prévue — reprendre après une interruption.** Faire approuver le résumé de reprise par l’utilisateur. Simuler une coupure à chaque étape et vérifier que la reprise conserve les décisions sans répéter une action. Un nouveau processus doit pouvoir repartir du résumé autorisé.
 
@@ -101,5 +101,6 @@ Les trois appels à `codex_dialogue` ont abouti avec le statut `completed` dans 
 | v0.3 | Liaison locale par MCP | Deux appels natifs dans ChatGPT pour Mac. Codex a restitué le nom et l’exemple de la première méthode sur une relance par rang. |
 | v0.4 | Débat local | Trois appels connectés et correction d’une erreur volontaire dans la synthèse. |
 | v0.4.1 | Contexte commun | Préparation locale et trois tours connectés sur la galerie mobile. |
+| v0.4.2 | Relecture des hypothèses communes | Quatre cas simulés et un essai connecté avec rectification d’une fausse garantie. |
 
 Le [dialogue local](dialogue.md) a passé les essais simulés et deux tours connectés sur un même fil éphémère. Le [dialogue réel en deux tours](mcp.md#dialogue-réel-en-deux-tours) a ensuite confirmé la continuité du contexte via la liaison native v0.3. La connexion distante est désormais prévue en v0.8.

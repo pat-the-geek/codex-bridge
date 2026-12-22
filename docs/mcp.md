@@ -22,7 +22,7 @@ Le contrôle a comparé les noms des champs et un seul indicateur. Dot n’a rap
 
 ### Conséquences pour la v0.6
 
-Le Codex local sollicité par Dot disposait de l’outil md Viewer. En v0.4.1, Bridge désactive les serveurs MCP déclarés dans la configuration utilisateur pour le processus Codex qu’il lance. La réussite de la délégation depuis Dot ne donne donc aucun accès supplémentaire à ce processus.
+Le Codex local sollicité par Dot disposait de l’outil md Viewer. En v0.4.2 comme en v0.4.1, Bridge désactive les serveurs MCP déclarés dans la configuration utilisateur pour le processus Codex qu’il lance. La réussite de la délégation depuis Dot ne donne donc aucun accès supplémentaire à ce processus.
 
 **Un appel en lecture seule ne prouve pas que les écritures sont bloquées.** L’indicateur `can_edit_documents = true` signale une capacité d’édition dans la configuration testée. Aucune écriture n’a été demandée pendant l’essai.
 
@@ -38,7 +38,7 @@ Pour la v0.6, proposer une délégation limitée aux sources et opérations expl
 |---|---|
 | ChatGPT sur le Web | Utilise des serveurs MCP distants via des plugins. Il ne lit pas le fichier de configuration du Mac. |
 | ChatGPT sur Mac en session locale, Codex CLI et extension IDE | Peuvent partager la configuration MCP du même hôte et lancer des serveurs locaux par `stdio`. Les outils disponibles dépendent du projet, des permissions et du fil. |
-| Codex lancé par Bridge v0.4.1 | Reçoit le texte transmis par la passerelle. Bridge désactive pour ce processus les serveurs MCP déclarés dans la configuration utilisateur. |
+| Codex lancé par Bridge v0.4.2 | Reçoit le texte transmis par la passerelle. Bridge désactive pour ce processus les serveurs MCP déclarés dans la configuration utilisateur. |
 
 Codex Bridge est lui-même un serveur MCP local. Il expose le dialogue et le débat via `codex_dialogue` et `codex_debat`, selon les serveurs activés. Les autres outils restent accessibles séparément à la session qui dispose des autorisations nécessaires. Installer Bridge ne rend pas les serveurs du Mac accessibles depuis le Web.
 
@@ -90,7 +90,7 @@ Lors de la relecture de la synthèse (`review`), poser cette question avant de c
 
 Dans l’exemple des ventes, les deux assistants supposent que les ventes seraient restées stables sans campagne. Comparer la tendance avec celle de la même période les années précédentes permettrait de tester l’explication saisonnière. Si la donnée manque, conserver cette incertitude dans la synthèse.
 
-Cette modification reste à tester. Elle tiendrait dans le troisième appel de `codex_debat`, sans augmenter le plafond de trois appels ni ouvrir le coffre à Codex. La v0.4.1 reste inchangée.
+La v0.4.2 intègre cette question au troisième appel de `codex_debat`, sans ouvrir le coffre à Codex. La comparaison avec la v0.4.1 reste à mener.
 
 ## Une consigne pour deux échanges
 

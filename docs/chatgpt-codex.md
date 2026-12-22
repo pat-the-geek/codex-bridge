@@ -22,17 +22,17 @@ La [documentation de l’application](https://learn.chatgpt.com/docs/app) et le 
 
 Lors de l’[essai avec md Viewer](mcp.md#dot-et-md-viewer), Dot a délégué la consultation à Codex local sans passer par Bridge. Un outil disponible pour la tâche déléguée peut être absent du catalogue de l’assistant qui la demande. Il faut donc vérifier les droits du processus qui effectue réellement la lecture.
 
-## Ce que la v0.4.1 utilise réellement
+## Ce que la v0.4.2 utilise réellement
 
 Pour une tâche ponctuelle, le [mode non interactif](https://learn.chatgpt.com/docs/non-interactive-mode) permet de suivre les événements avec `codex exec --json` et de demander une réponse conforme à un schéma avec `--output-schema`. La [CLI](https://learn.chatgpt.com/docs/codex/cli) propose aussi la revue de code. Une [intégration continue](https://learn.chatgpt.com/docs/github-action) peut déclencher ce travail automatiquement.
 
 Pour un dialogue, Bridge utilise [Codex App Server](https://learn.chatgpt.com/docs/app-server). Dans `dialogue.py`, Python lance un processus local, ouvre un fil éphémère avec `thread/start`, soumet les messages avec `turn/start` et suit les événements jusqu’à la fin du tour. Il peut demander une interruption avec `turn/interrupt`. Cette séparation permet de contrôler quel texte parvient à Codex et à quel moment.
 
-Dans la v0.4.1, le processus enfant reçoit une consigne de réponse textuelle. Bridge désactive les serveurs MCP déclarés dans la configuration utilisateur pour ce processus, ainsi que la recherche Web et le shell. La session ChatGPT peut consulter md Viewer séparément et transmettre une reformulation choisie. Le contrôle effectué lors du second avis n’a révélé aucun accès direct au coffre pendant ce tour.
+Dans la v0.4.2, le processus enfant reçoit une consigne de réponse textuelle. Bridge désactive les serveurs MCP déclarés dans la configuration utilisateur pour ce processus, ainsi que la recherche Web et le shell. La session ChatGPT peut consulter md Viewer séparément et transmettre une reformulation choisie. Le contrôle effectué lors du second avis n’a révélé aucun accès direct au coffre pendant ce tour.
 
 ## Prochaines évolutions recommandées
 
-**v0.4.2 proposée — chercher les erreurs corrélées.** Pendant `review`, demander « Quelle hypothèse commune, si elle était fausse, invaliderait nos deux raisonnements ? » Comparer cette variante à la relecture actuelle sur des cas où la prémisse est fausse et sur des cas témoins où elle est juste. Compter les erreurs détectées et les objections injustifiées, sans dépasser trois appels à Codex.
+**v0.4.2 disponible localement — rechercher les erreurs corrélées.** La relecture examine désormais la prémisse commune. Comparer cette version à la v0.4.1 sur des cas où la prémisse est fausse et sur des cas témoins où elle est juste. Compter les erreurs détectées et les objections injustifiées, sans dépasser trois appels à Codex.
 
 **v0.5 prévue — reprendre après une interruption.** Faire approuver le résumé de reprise par l’utilisateur. Simuler une coupure à chaque étape et vérifier que la reprise conserve les décisions sans répéter une action. Un nouveau processus doit pouvoir repartir du résumé autorisé.
 
