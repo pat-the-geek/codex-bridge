@@ -1,0 +1,2 @@
+# Copier dans config.local.toml et renseigner localement un ID issu de --list.
+thread_id = ""

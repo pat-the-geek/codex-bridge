@@ -1,0 +1,29 @@
+# Réglages privés, sauvegardes et sorties
+config*.toml
+!config.example.toml
+.env*
+*.bak*
+*.orig
+*~
+*.swp
+*.log
+*.jsonl
+*.sqlite*
+*.pem
+*.key
+auth.json
+.codex/
+private/
+logs/
+sessions/
+# Python, éditeurs et macOS
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.coverage
+.pytest_cache/
+.DS_Store
+.idea/
+.vscode/
+*.before-*
