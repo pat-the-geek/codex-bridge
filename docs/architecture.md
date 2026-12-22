@@ -22,6 +22,10 @@ Le [module séparé](dialogue.md) démarre des tours uniquement en mode explicit
 
 ChatGPT appelle `codex_dialogue` avec la question dans `text`. Le serveur Python associe un jeton privé à un fil Codex éphémère et renvoie la réponse. Pour une relance, ChatGPT envoie un nouveau texte et le jeton `conversation` reçu au premier tour. Il peut alors synthétiser les deux réponses pour l’utilisateur. Le [guide MCP](mcp.md) détaille le scénario et la vérification native.
 
+## Pourquoi utiliser App Server pour le débat ?
+
+Le client Python garde un fil ouvert entre les tours et suit les événements de chaque réponse. Il peut ainsi retenir la proposition de ChatGPT jusqu’à la critique croisée. La [comparaison des interfaces](chatgpt-codex.md) distingue ce fonctionnement des tâches ponctuelles avec `codex exec` et des revues automatisées avec `codex review`.
+
 ## Frontière de confiance
 
 Le lecteur n’ouvre aucun serveur réseau. Codex utilise néanmoins les droits et la configuration du compte et peut effectuer ses propres connexions. Vérifier l’exécutable résolu par le PATH. La vue complète transite en mémoire, y compris des éléments ensuite filtrés. Ne jamais exécuter automatiquement la sortie. Le terminal, ses journaux, les arguments et l’environnement peuvent révéler des informations privées.

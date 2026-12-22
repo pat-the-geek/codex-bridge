@@ -26,9 +26,17 @@ La [v0.4.0 locale](debate.md) a passé les contrôles simulés et un débat conn
 
 **v0.4.1 réalisée localement.** La phase préparatoire fixe le domaine, l’objectif et les contraintes avant les avis indépendants. Tester l’effet de cette clarification indépendamment de celui de la proposition, en conservant le plafond de trois appels.
 
-**Essai proposé sur les [erreurs corrélées](mcp.md#second-avis-sur-les-erreurs-corrélées).** Comparer la relecture actuelle à une relecture qui interroge une hypothèse commune. Sur des cas où les deux avis partagent une prémisse erronée et sur des cas témoins où elle est correcte, mesurer les erreurs repérées et les objections injustifiées. Conserver trois appels à Codex.
+## Recommandations et essais
 
-**Périmètre de la v0.6.** Aujourd’hui, ChatGPT peut consulter un outil local autorisé puis transmettre un résumé choisi à Codex. La v0.6 devra permettre de vérifier, pour chaque affirmation, quelle source la justifie et si sa consultation respecte le périmètre autorisé.
+La [comparaison des interfaces](chatgpt-codex.md) explique les choix techniques. Les objectifs v0.5 et v0.6 figurent dans le plan validé. La v0.4.2 et l’automatisation des rôles restent des propositions issues de la réflexion sur les [erreurs corrélées](mcp.md#second-avis-sur-les-erreurs-corrélées).
+
+**v0.4.2 proposée — chercher les erreurs corrélées.** Pendant `review`, demander « Quelle hypothèse commune, si elle était fausse, invaliderait nos deux raisonnements ? » Comparer cette variante à la relecture actuelle sur des cas où la prémisse est fausse et sur des cas témoins où elle est juste. Compter les erreurs détectées et les objections injustifiées, sans dépasser trois appels à Codex.
+
+**v0.5 prévue — reprendre après une interruption.** Faire approuver le résumé de reprise par l’utilisateur. Simuler une coupure à chaque étape et vérifier que la reprise conserve les décisions sans répéter une action. Un nouveau processus doit pouvoir repartir du résumé autorisé.
+
+**v0.6 prévue — vérifier les sources.** Relier chaque affirmation documentaire à une source locale autorisée en lecture seule. Tester le refus des écritures et des accès hors périmètre. Une piste consiste à confier à Codex une source distincte de celle de ChatGPT et à lui faire signaler les preuves manquantes.
+
+**Piste ultérieure, sans numéro de version — automatiser la répartition des rôles.** Demander à Codex une réponse structurée qui distingue hypothèse, objection, preuve et incertitude. Python pourrait valider les champs puis proposer une vérification ou demander une précision. Tester aussi les réponses incomplètes. Un format valide ne garantit pas la justesse du contenu.
 
 ## Comment ChatGPT et Codex ont construit cette feuille de route
 

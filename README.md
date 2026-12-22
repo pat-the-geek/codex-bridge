@@ -14,6 +14,8 @@ Tout a commencé avec **Dot**, qui pouvait accéder à Codex. Cette première ex
 
 **Et si les deux assistants se trompaient pour la même raison ?** [Lire l’échange réel et les contrôles d’accès au coffre](docs/mcp.md#second-avis-sur-les-erreurs-corrélées). À partir d’une question anonymisée, Codex a montré comment une hypothèse commune peut fausser deux avis indépendants.
 
+[Comparer ChatGPT Web, ChatGPT sur Mac et Codex CLI](docs/chatgpt-codex.md). Python pilote les tours de Codex et contrôle le moment où chaque avis est révélé. La prochaine expérience proposée vise à repérer une hypothèse erronée commune aux deux assistants.
+
 ## Tester le débat contradictoire v0.4.1
 
 [Installer le serveur de débat](docs/debate.md) puis ouvrir un nouveau fil dans ce projet. Deux avis séparés, une critique croisée et une rectification précèdent la recommandation de ChatGPT. La décision vous revient.
