@@ -32,6 +32,10 @@ Pour reproduire une [erreur commune](docs/debate.md#détection-des-erreurs-corr�
 
 Pour la démonstration hors ligne, lancer `.venv/bin/python examples/debate_demo.py`. Le [compte rendu du test connecté](docs/debate.md#essai-connecté-du-22-décembre-2026) montre comment Codex a corrigé une affirmation trop catégorique.
 
+### Le contexte change-t-il la lecture du lien ?
+
+Sur 30 textes relus par deux modèles avec et sans faits, `link_status` concorde avec la grille dans 117 relectures sur 120. Les trois écarts concernent la conversion d’un quart en 25 %. [Lire les résultats, les 24 répétitions et la proposition pour la v0.4.5](docs/evaluation-v044.md).
+
 ### Résultats des 60 débats en v0.4.3
 
 Codex a proposé les 60 amorces via `codex_dialogue`. Les classements correspondent au corrigé pour 60 conclusions et 56 raisonnements. Les quatre écarts concernent un lien laissé implicite entre deux phrases. [Lire les résultats des 60 scénarios](docs/evaluation-v043.md).

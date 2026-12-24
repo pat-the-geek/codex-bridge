@@ -34,7 +34,9 @@ La [comparaison des interfaces](chatgpt-codex.md) explique les choix techniques.
 
 **v0.4.3 évaluée.** Les [60 débats conçus avec Codex](evaluation-v043.md) ont produit 180 réponses. Les quatre écarts opposent `missing` à `invalid`. Les [12 variantes à faits constants](experimentation-implicite.md) ont donné un classement stable sur trois passages pour 9 textes sur 12 avec la v0.4.3 et 12 sur 12 avec la consigne expérimentale.
 
-**v0.4.4 disponible localement.** Le champ [`link_status`](debate.md#lire-les-quatre-champs) distingue la forme de la validité. Les essais couvrent un lien implicite, des phrases sans rapport et deux déductions explicites de validité différente. Reste à comparer chaque modèle avec et sans contexte sur des textes plus variés.
+**v0.4.4 disponible localement.** Le champ [`link_status`](debate.md#lire-les-quatre-champs) distingue la forme de la validité. Les essais couvrent un lien implicite, des phrases sans rapport et deux déductions explicites de validité différente. La [comparaison sur 30 brouillons](evaluation-v044.md) donne 117 classements conformes sur 120 et 23 réponses stables sur 24 répétitions. Les trois écarts concernent le même texte.
+
+**v0.4.5 proposée — distinguer reformulation, équivalence et inférence.** Comparer des formulations voisines avec et sans connecteur. Recueillir plusieurs annotations humaines indépendantes, puis répéter les relectures avec et sans contexte. Décider à partir des désaccords si une clarification de la consigne suffit ou si la nature du lien justifie un champ distinct. Conserver le contexte factuel dans les débats.
 
 **v0.5 prévue — reprendre après une interruption.** Faire approuver le résumé de reprise par l’utilisateur. Simuler une coupure à chaque étape et vérifier que la reprise conserve les décisions sans répéter une action. Un nouveau processus doit pouvoir repartir du résumé autorisé.
 

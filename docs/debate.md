@@ -108,6 +108,10 @@ Sur 200 membres, 50 ont répondu et 45 se disent satisfaits. Le logo est bleu. C
 
 La population visée change dans le dernier brouillon. Le calcul est exact pour les répondants. Pour l’étendre aux 200 membres, il faudrait établir que les répondants sont représentatifs. Le modèle a jugé cette prémisse incertaine dans les cinq débats. Le simulateur programme une prémisse étayée pour tester le transport des champs. Ces cinq essais sur un seul dossier ne mesurent pas la fiabilité générale du modèle.
 
+### Quand une équivalence ressemble à une déduction
+
+Dans l’[évaluation comparative de la v0.4.4](evaluation-v044.md), les trois écarts au corrigé concernent une même reformulation numérique. Une balise `explicit` peut décrire la conversion d’une quantité sans établir que le texte apporte une preuve supplémentaire. Lire la justification de Codex avant de conclure. La distinction proposée pour la v0.4.5 reste expérimentale.
+
 ### Essayer la v0.4.4
 
 Depuis la racine du projet, afficher la version, reproduire le cas implicite hors ligne et exécuter les tests.

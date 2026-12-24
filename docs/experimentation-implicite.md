@@ -43,6 +43,6 @@ Sans contexte, le premier modèle a lu une reformulation. Le second savait que s
 
 Dans S09I, `link_status = implicit` et `reasoning_status = missing` peuvent coexister. On peut soupçonner une généralisation sans trouver de déduction explicite à vérifier. Les trois premières valeurs de forme ont été observées. Le traitement de `unassessed` est désormais testé en [v0.4.4](debate.md#lire-les-quatre-champs).
 
-**Avant de généraliser**, ajouter des inférences valides, des phrases voisines sans lien et des connecteurs autres que « donc ». Faire lire les mêmes textes à chaque modèle avec et sans contexte. Les quatre situations ont été choisies pour leurs difficultés antérieures et toutes les déductions explicites étaient invalides. Un lien explicite ne constitue donc pas en soi un signal d’erreur.
+La [campagne suivante en v0.4.4](evaluation-v044.md) a ajouté des inférences valides, des phrases voisines sans lien et des connecteurs autres que « donc ». Chaque modèle a relu les mêmes textes avec et sans contexte. Les quatre situations ont été choisies pour leurs difficultés antérieures et toutes les déductions explicites étaient invalides. Un lien explicite ne constitue donc pas en soi un signal d’erreur.
 
 [Campagne des 60 scénarios](evaluation-v043.md) · [Protocole actuel](debate.md) · [Feuille de route](roadmap.md)
