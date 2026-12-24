@@ -30,6 +30,10 @@ Pour reproduire une [erreur commune](docs/debate.md#détection-des-erreurs-corr�
 
 Pour la démonstration hors ligne, lancer `.venv/bin/python examples/debate_demo.py`. Le [compte rendu du test connecté](docs/debate.md#essai-connecté-du-22-décembre-2026) montre comment Codex a corrigé une affirmation trop catégorique.
 
+### Résultats des 60 débats en v0.4.3
+
+Codex a proposé les 60 amorces via `codex_dialogue`. Les classements correspondent au corrigé pour 60 conclusions et 56 raisonnements. Les quatre écarts concernent un lien laissé implicite entre deux phrases. [Lire les résultats et les 12 variantes proposées](docs/evaluation-v043.md).
+
 ### Une prémisse vraie peut mener à une conclusion fausse
 
 Les deux versions ont corrigé les 10 erreurs introduites sans fausse alerte sur les 10 témoins. La v0.4.2 a aussi montré pourquoi une prémisse étayée ne suffit pas à valider un calcul. [Lire la comparaison et la recommandation pour la v0.4.3](docs/evaluation-v042.md).

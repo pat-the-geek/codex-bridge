@@ -99,6 +99,10 @@ Le débit constant est donné dans les deux cas. Le premier brouillon omet la co
 
 Ces deux essais vérifient le fonctionnement du protocole. Ils ne mesurent pas sa précision sur un ensemble représentatif de débats.
 
+### Quand deux phrases suggèrent un lien
+
+Lors de l’[évaluation des 60 scénarios](evaluation-v043.md), la grille attendait `invalid` dans quatre cas où Codex a renvoyé `missing`. La justification du passage d’une observation à une généralisation restait implicite. Conserver la balise reçue et expliquer ce qui manque sans inventer de raisonnement. La valeur `implicit` reste une piste expérimentale.
+
 ### Essayer la v0.4.3
 
 Depuis la racine du projet, lancer la démonstration hors ligne et les tests.

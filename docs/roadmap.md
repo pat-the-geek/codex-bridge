@@ -32,6 +32,8 @@ La [comparaison des interfaces](chatgpt-codex.md) explique les choix techniques.
 
 **v0.4.2 évaluée.** Les deux versions ont corrigé les 10 erreurs introduites sans rejeter aucun des 10 témoins. La [v0.4.3](debate.md) distingue désormais prémisse, raisonnement et conclusion lors du troisième tour. [Résultats et protocole proposé](evaluation-v042.md).
 
+**v0.4.3 évaluée.** Les [60 débats conçus avec Codex](evaluation-v043.md) ont produit 180 réponses. Les quatre écarts opposent `missing` à `invalid`. Avant de modifier les statuts, tester 12 variantes à faits constants, les faire annoter indépendamment et répéter les générations. Vérifier si le caractère implicite du lien mérite un champ distinct de la validité. Aucune nouvelle version n’est engagée par cet essai proposé.
+
 **v0.5 prévue — reprendre après une interruption.** Faire approuver le résumé de reprise par l’utilisateur. Simuler une coupure à chaque étape et vérifier que la reprise conserve les décisions sans répéter une action. Un nouveau processus doit pouvoir repartir du résumé autorisé.
 
 **v0.6 prévue — vérifier les sources.** Relier chaque affirmation documentaire à une source locale autorisée en lecture seule. Tester le refus des écritures et des accès hors périmètre. Une piste consiste à confier à Codex une source distincte de celle de ChatGPT et à lui faire signaler les preuves manquantes.
@@ -102,6 +104,6 @@ Les trois appels à `codex_dialogue` ont abouti avec le statut `completed` dans 
 | v0.4 | Débat local | Trois appels connectés et correction d’une erreur volontaire dans la synthèse. |
 | v0.4.1 | Contexte commun | Préparation locale et trois tours connectés sur la galerie mobile. |
 | v0.4.2 | Relecture des hypothèses communes | Quatre cas simulés et un essai connecté avec rectification d’une fausse garantie. |
-| v0.4.3 | Trois appréciations distinctes | Deux débats connectés sur une conversion erronée puis un calcul absent. |
+| v0.4.3 | Trois appréciations distinctes | Deux essais sur le transfert de données, puis 60 débats avec 56 classements du raisonnement et 60 classements de la conclusion conformes au corrigé. |
 
 Le [dialogue local](dialogue.md) a passé les essais simulés et deux tours connectés sur un même fil éphémère. Le [dialogue réel en deux tours](mcp.md#dialogue-réel-en-deux-tours) a ensuite confirmé la continuité du contexte via la liaison native v0.3. La connexion distante est désormais prévue en v0.8.
