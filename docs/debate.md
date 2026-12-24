@@ -101,7 +101,7 @@ Ces deux essais vérifient le fonctionnement du protocole. Ils ne mesurent pas s
 
 ### Quand deux phrases suggèrent un lien
 
-Lors de l’[évaluation des 60 scénarios](evaluation-v043.md), la grille attendait `invalid` dans quatre cas où Codex a renvoyé `missing`. La justification du passage d’une observation à une généralisation restait implicite. Conserver la balise reçue et expliquer ce qui manque sans inventer de raisonnement. La valeur `implicit` reste une piste expérimentale.
+Lors de l’[évaluation des 60 scénarios](evaluation-v043.md), la grille attendait `invalid` dans quatre cas où Codex a renvoyé `missing`. La justification du passage d’une observation à une généralisation restait implicite. Conserver la balise reçue et expliquer ce qui manque sans inventer de raisonnement. La [campagne des 12 variantes](experimentation-implicite.md) motive un champ séparé `link_status` pour la v0.4.4. La combinaison expérimentale `implicit` et `missing` distingue un lien suggéré d’une déduction absente. En v0.4.3, aucun champ de forme n’est disponible.
 
 ### Essayer la v0.4.3
 

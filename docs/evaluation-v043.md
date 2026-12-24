@@ -32,9 +32,9 @@ Dans C09 (temps passé et progrès), S02 (entreprises survivantes), S04 (pannes 
 
 Une autre nuance ressort du cas J04. La déduction peut être formellement valide à partir d’une règle fausse, comme « tout mammifère est un chien ». La grille jugeait la solidité de l’argument complet. Elle ne permet pas d’isoler la validité logique de chaque étape.
 
-## Expérience proposée avant de modifier le protocole
+## Origine de l’expérience des 12 variantes
 
-Rejouer les quatre cas avec trois formulations chacun, soit **12 variantes à faits constants**. Dans S02, 50 entreprises sur 200 ont survécu. Seul leur gain moyen initial de 12 000 € est connu.
+La campagne suivante a repris les quatre cas avec trois formulations chacun, soit **12 variantes à faits constants**. Dans S02, 50 entreprises sur 200 ont survécu. Seul leur gain moyen initial de 12 000 € est connu.
 
 | Formulation à tester | Exemple de brouillon | Interprétation à examiner |
 |---|---|---|
@@ -42,7 +42,7 @@ Rejouer les quatre cas avec trois formulations chacun, soit **12 variantes à fa
 | Deux phrases juxtaposées | Les 50 survivantes ont gagné en moyenne 12 000 €. Le gain moyen des 200 entreprises est de 12 000 €. | `implicit` si le lien est suggéré sans être formulé |
 | Déduction explicite | Les 50 survivantes ont gagné en moyenne 12 000 €, donc la moyenne des 200 entreprises est de 12 000 €. | `invalid` si la généralisation est injustifiée |
 
-**La v0.4.3 ne renvoie pas `implicit`.** Ce terme décrit la manière dont le lien est exprimé, alors que `valid` et `invalid` évaluent sa solidité. Faire annoter les variantes indépendamment et répéter les essais avant de décider si cette distinction mérite un champ séparé. Demander au relecteur de décrire le lien possible en signalant son incertitude, sans attribuer à l’auteur une intention non exprimée.
+**La v0.4.3 ne renvoie pas `implicit`.** Ce terme décrit la manière dont le lien est exprimé, alors que `valid` et `invalid` évaluent sa solidité. Les [résultats des relectures répétées et de l’annotation séparée](experimentation-implicite.md) motivent la proposition de `link_status` pour la v0.4.4. Demander au relecteur de décrire le lien possible en signalant son incertitude, sans attribuer à l’auteur une intention non exprimée.
 
 Un seul passage par cas avec un seul modèle et des exemples fictifs limite la portée des résultats. Codex a aussi participé à la conception. La série ne couvre ni les conclusions réfutées ni les raisonnements indécidables. Une prochaine campagne devrait les inclure et faire varier séparément les données disponibles et la présence d’une justification. Ces résultats ne démontrent pas un progrès sur la v0.4.2.
 

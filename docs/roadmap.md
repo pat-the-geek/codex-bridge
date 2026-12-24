@@ -32,7 +32,9 @@ La [comparaison des interfaces](chatgpt-codex.md) explique les choix techniques.
 
 **v0.4.2 évaluée.** Les deux versions ont corrigé les 10 erreurs introduites sans rejeter aucun des 10 témoins. La [v0.4.3](debate.md) distingue désormais prémisse, raisonnement et conclusion lors du troisième tour. [Résultats et protocole proposé](evaluation-v042.md).
 
-**v0.4.3 évaluée.** Les [60 débats conçus avec Codex](evaluation-v043.md) ont produit 180 réponses. Les quatre écarts opposent `missing` à `invalid`. Avant de modifier les statuts, tester 12 variantes à faits constants, les faire annoter indépendamment et répéter les générations. Vérifier si le caractère implicite du lien mérite un champ distinct de la validité. Aucune nouvelle version n’est engagée par cet essai proposé.
+**v0.4.3 évaluée.** Les [60 débats conçus avec Codex](evaluation-v043.md) ont produit 180 réponses. Les quatre écarts opposent `missing` à `invalid`. Les [12 variantes à faits constants](experimentation-implicite.md) ont donné un classement stable sur trois passages pour 9 textes sur 12 avec le protocole actuel et 12 sur 12 avec la consigne expérimentale.
+
+**v0.4.4 proposée — forme du lien.** Ajouter `link_status` au troisième tour sans modifier les trois appréciations existantes. Distinguer `absent`, `implicit` et `explicit`, avec `unassessed` si la balise manque ou reste ambiguë. Vérifier la compatibilité avec les réponses v0.4.3 et le plafond de trois appels. Tester les inférences valides, les juxtapositions sans lien et plusieurs connecteurs. Comparer chaque modèle avec et sans contexte.
 
 **v0.5 prévue — reprendre après une interruption.** Faire approuver le résumé de reprise par l’utilisateur. Simuler une coupure à chaque étape et vérifier que la reprise conserve les décisions sans répéter une action. Un nouveau processus doit pouvoir repartir du résumé autorisé.
 

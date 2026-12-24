@@ -32,7 +32,9 @@ Pour la démonstration hors ligne, lancer `.venv/bin/python examples/debate_demo
 
 ### Résultats des 60 débats en v0.4.3
 
-Codex a proposé les 60 amorces via `codex_dialogue`. Les classements correspondent au corrigé pour 60 conclusions et 56 raisonnements. Les quatre écarts concernent un lien laissé implicite entre deux phrases. [Lire les résultats et les 12 variantes proposées](docs/evaluation-v043.md).
+Codex a proposé les 60 amorces via `codex_dialogue`. Les classements correspondent au corrigé pour 60 conclusions et 56 raisonnements. Les quatre écarts concernent un lien laissé implicite entre deux phrases. [Lire les résultats des 60 scénarios](docs/evaluation-v043.md).
+
+Sur les [12 variantes testées](docs/experimentation-implicite.md), la consigne expérimentale a produit un classement du raisonnement stable pour 12 textes sur 12, contre 9 sur 12 en v0.4.3. Pour la v0.4.4, nous proposons de distinguer la forme du lien (`link_status`) de la validité du raisonnement.
 
 ### Une prémisse vraie peut mener à une conclusion fausse
 
