@@ -6,7 +6,7 @@ import secrets
 
 from dialogue import Session
 
-VERSION = "0.4.5"
+VERSION = "0.4.6"
 FACT_FIELDS = ("question", "domain", "objective", "constraints")
 FIELDS = {
     "prepare": set(FACT_FIELDS),
@@ -24,7 +24,10 @@ TASKS = {
                "Compare les deux avis initiaux, même si le brouillon les déforme. "
                "Quelle hypothèse commune, si elle était fausse, invaliderait nos deux raisonnements ? "
                "Évalue séparément la prémisse commune, le raisonnement explicite du brouillon "
-               "et sa conclusion principale AVANT correction. Commence par cinq lignes, "
+               "et sa conclusion principale AVANT correction. Identifie d’abord la relation "
+               "principale suggérée par le texte, puis examine si les faits étayent la conclusion. "
+               "Une conclusion incertaine peut résulter d’une inférence identifiable. "
+               "Commence par cinq lignes, "
                "un marqueur exact par ligne, sans titre. Ligne 1, prémisse commune : "
                "[contradicted] si les données réfutent cette hypothèse, [supported] si elles "
                "l’étayent, [uncertain] si les preuves manquent, [none] si aucune hypothèse "
@@ -46,9 +49,13 @@ TASKS = {
                "[relation:inference] si une conséquence nouvelle est tirée, même implicitement "
                "ou à tort. Privilégie la relation finale sur une conversion intermédiaire. "
                "[relation:unassessed] si aucune relation principale ne peut être identifiée "
-               "ou si plusieurs lectures restent plausibles. Ne déduis aucun classement des autres. "
-               "Puis justifie chacun, indique si pertinent "
-               "une explication concurrente et une vérification concrète. Ne force pas une "
+               "ou si plusieurs relations restent à égalité. Ne déduis aucun classement des autres. "
+               "Puis justifie chaque classement. En cas d’ambiguïté, distingue les lectures "
+               "concurrentes. Si la conclusion reste incertaine, précise l’hypothèse manquante "
+               "au conditionnel quand elle est identifiable. Dans ces deux situations, propose "
+               "une vérification concrète en indiquant quelle observation permettrait de trancher. "
+               "Sinon, indique si pertinent une explication concurrente et une vérification. "
+               "Ne force pas une "
                "objection et ne prétends pas avoir vérifié des données externes."),
 }
 OUTPUTS = {"open": "codex_initial", "challenge": "codex_objection", "review": "codex_review"}

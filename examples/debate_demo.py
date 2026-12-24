@@ -8,7 +8,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 
-async def demo(check=False, dimensions=False, link=False, relation=False):
+async def demo(check=False, dimensions=False, link=False, relation=False, uncertain=False):
     script = Path(__file__).resolve().parents[1] / "debate_mcp.py"
     server = StdioServerParameters(command=sys.executable, args=[str(script), "--demo"])
     async with stdio_client(server) as streams, ClientSession(*streams) as client:
@@ -20,8 +20,15 @@ async def demo(check=False, dimensions=False, link=False, relation=False):
                 raise RuntimeError(response.content[0].text)
             return response.structuredContent
 
-        if check or dimensions or link or relation:
-            if relation:
+        if check or dimensions or link or relation or uncertain:
+            if uncertain:
+                facts = dict(question="Le dossier marqué d’un triangle est-il prioritaire ?",
+                             domain="Classement", objective="Établir la priorité",
+                             constraints="Triangle visible, légende indisponible.")
+                proposal, critique = "Probablement prioritaire.", "Que signifie le symbole ?"
+                draft = "Un triangle figure sur le dossier. Le dossier est prioritaire."
+                print("Brouillon", draft)
+            elif relation:
                 facts = dict(question="Que reste-t-il à livrer si un quart des 100 colis a été livré ?",
                              domain="Stock", objective="Calculer le solde", constraints="Aucun retour.")
                 proposal, critique = "75 colis.", "Quel calcul ?"
@@ -54,11 +61,11 @@ async def demo(check=False, dimensions=False, link=False, relation=False):
             for name in ("chatgpt_initial", "codex_initial", "codex_review"):
                 print(name, last["record"][name])
             fields = ["premise_status"]
-            if dimensions or link or relation:
+            if dimensions or link or relation or uncertain:
                 fields.extend(["reasoning_status", "conclusion_status"])
-            if link or relation:
+            if link or relation or uncertain:
                 fields.append("link_status")
-            if relation:
+            if relation or uncertain:
                 fields.append("relation_type")
             for field in fields:
                 print(field, last[field])
@@ -82,6 +89,7 @@ async def demo(check=False, dimensions=False, link=False, relation=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--uncertain", action="store_true", help="Simuler une conclusion incertaine")
     group.add_argument("--relation", action="store_true", help="Simuler une équivalence numérique")
     group.add_argument("--link", action="store_true", help="Simuler une généralisation implicite")
     group.add_argument("--dimensions", action="store_true", help="Tester les trois appréciations")

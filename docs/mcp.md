@@ -38,7 +38,7 @@ Pour la v0.6, proposer une délégation limitée aux sources et opérations expl
 |---|---|
 | ChatGPT sur le Web | Utilise des serveurs MCP distants via des plugins. Il ne lit pas le fichier de configuration du Mac. |
 | ChatGPT sur Mac en session locale, Codex CLI et extension IDE | Peuvent partager la configuration MCP du même hôte et lancer des serveurs locaux par `stdio`. Les outils disponibles dépendent du projet, des permissions et du fil. |
-| Codex lancé par Bridge v0.4.5 | Reçoit le texte transmis par la passerelle. Bridge désactive pour ce processus les serveurs MCP déclarés dans la configuration utilisateur. |
+| Codex lancé par Bridge v0.4.6 | Reçoit le texte transmis par la passerelle. Bridge désactive pour ce processus les serveurs MCP déclarés dans la configuration utilisateur. |
 
 Codex Bridge est lui-même un serveur MCP local. Il expose le dialogue et le débat via `codex_dialogue` et `codex_debat`, selon les serveurs activés. Les autres outils restent accessibles séparément à la session qui dispose des autorisations nécessaires. Installer Bridge ne rend pas les serveurs du Mac accessibles depuis le Web.
 

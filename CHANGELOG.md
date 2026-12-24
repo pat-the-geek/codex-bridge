@@ -1,5 +1,10 @@
 # Historique
 
+## v0.4.6 — relation et incertitude
+
+- Relecture en deux étapes dans le même appel. En cas de doute, la consigne demande une observation permettant de trancher.
+- Cinq champs conservés, trois scénarios simulés, trois nouveaux tests et démonstration MCP hors ligne avec `--uncertain`.
+
 ## v0.4.5 — nature de la relation
 
 - Ajout de `relation_type` à `review` sans nouvelle entrée ni appel supplémentaire. Les valeurs sont `reformulation`, `equivalence`, `inference` et `unassessed`.

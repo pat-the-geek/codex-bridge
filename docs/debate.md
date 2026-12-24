@@ -1,4 +1,4 @@
-# Débat contradictoire v0.4.5
+# Débat contradictoire v0.4.6
 
 Dans ChatGPT pour Mac, ouvrir un **nouveau fil dans le projet** après configuration. Pour tester le débat, envoyer cette consigne.
 
@@ -69,6 +69,32 @@ Pour tester le droit de rectification, le brouillon a volontairement transformé
 > La synthèse est fidèle, sauf sur un point. **Un seul import à la fois constitue une limite initiale, pas une règle définitive.** Je recommande d’ajuster ensuite le nombre d’imports simultanés en fonction des mesures de latence et de la capacité de la base de données.
 
 **Conclusion corrigée.** Conserver une application modulaire avec traitement asynchrone et ajuster la concurrence des imports après mesure. Il reste à déterminer le seuil acceptable. Un service distinct partageant la même base pourrait rencontrer la même saturation.
+
+## Débat v0.4.6 — Quelle preuve permettrait de trancher ?
+
+La v0.4.6 modifie la consigne de `review`. Codex identifie d’abord la relation principale suggérée par le brouillon, puis examine si les faits étayent la conclusion. Les cinq champs, les entrées MCP et la limite de trois appels restent identiques. Le commentaire précise les lectures possibles ou l’hypothèse manquante, puis propose une observation qui permettrait de trancher. La passerelle ne lance aucune vérification automatique.
+
+### Trois lectures du triangle
+
+Le dossier porte un triangle et la légende manque. Dans les trois scénarios simulés, la conclusion reste `uncertain`.
+
+| Brouillon résumé | relation_type | link_status | reasoning_status |
+|---|---|---|---|
+| Le dossier porte un triangle. Il est prioritaire. | `inference` | `implicit` | `missing` |
+| Deux lectures de même rang, un code de priorité ou un déclencheur du tri. | `unassessed` | `absent` | `missing` |
+| Tout dossier prioritaire porte un triangle. Celui-ci en porte un, donc il est prioritaire. | `inference` | `explicit` | `invalid` |
+
+Dans le premier cas, le triangle pourrait indiquer le type de dossier. Dans le deuxième, comparer la légende avec la règle de tri aiderait à départager les lectures. Dans le dernier, la règle ne garantit pas sa réciproque. Il faudrait vérifier si le symbole est réservé aux dossiers prioritaires.
+
+### Démonstration hors ligne
+
+```sh
+.venv/bin/python examples/debate_demo.py --uncertain
+```
+
+La démonstration reproduit le premier scénario en trois appels simulés. La suite locale compte 73 tests réussis. Le lecteur a restitué à l’identique les 1 800 valeurs des 360 réponses archivées de la v0.4.5. Ce contrôle vérifie la compatibilité du lecteur. La qualité des explications et des vérifications proposées par la nouvelle consigne reste à comparer sur modèles réels, sur des exemples inédits annotés indépendamment.
+
+Si le serveur MCP était déjà actif, le relancer et ouvrir un nouveau fil dans le projet pour charger la nouvelle consigne.
 
 ## Nature de la relation en v0.4.5
 

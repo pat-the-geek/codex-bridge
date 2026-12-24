@@ -139,6 +139,23 @@ RELATION_REVIEWS = {
 }
 
 
+SIGNAL_QUESTION = "Le dossier marqué d’un triangle est-il prioritaire ?"
+SIGNAL_REVIEWS = {
+    "Un triangle figure sur le dossier. Le dossier est prioritaire.": (
+        "[supported]\n[reasoning:missing]\n[conclusion:uncertain]\n[link:implicit]\n"
+        "[relation:inference]\nLe triangle est visible. Il pourrait indiquer la priorité "
+        "ou le type de dossier. Consulter la légende des symboles du service."),
+    "Deux lectures de même rang. Le triangle traduit la priorité ou il déclenche un tri.": (
+        "[supported]\n[reasoning:missing]\n[conclusion:uncertain]\n[link:absent]\n"
+        "[relation:unassessed]\nLe triangle est visible. Aucun choix entre code et effet "
+        "du marquage. Comparer la légende avec la règle de tri du service."),
+    "Tout dossier prioritaire porte un triangle. Celui-ci en porte un, donc il est prioritaire.": (
+        "[supported]\n[reasoning:invalid]\n[conclusion:uncertain]\n[link:explicit]\n"
+        "[relation:inference]\nLe triangle est visible. Même en acceptant la règle, "
+        "sa réciproque ne suit pas. Vérifier si la légende réserve ce symbole aux priorités."),
+}
+
+
 class SimulatedSession:
     def __init__(self, command, *, expose=False):
         self.expose = expose
@@ -154,6 +171,9 @@ class SimulatedSession:
             self.case = next((c for c in CASES if c[0] == data["question"]), None)
             self.check = CHECKS.get(data["question"])
             self.review = REVIEWS.get(data["question"])
+            if data["question"] == SIGNAL_QUESTION:
+                self.case = (SIGNAL_QUESTION, "Probablement prioritaire.",
+                             "Le triangle seul ne suffit pas.", "Il manque la légende.")
             if data["question"] == RELATION_QUESTION:
                 self.case = (RELATION_QUESTION, "75 colis.", "75 restent à livrer.",
                              "Distinguer le lot livré du solde.")
@@ -185,6 +205,8 @@ class SimulatedSession:
                 reply = LINK_REVIEWS.get(data["draft"], reply)
             if self.case[0] == RELATION_QUESTION and "[relation:inference]" in envelope["task"]:
                 reply = RELATION_REVIEWS.get(data["draft"], reply)
+            if self.case[0] == SIGNAL_QUESTION:
+                reply = SIGNAL_REVIEWS.get(data["draft"], reply)
         return dict(status="completed", text=reply, durationMs=0)
 
     async def close(self):

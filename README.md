@@ -2,7 +2,7 @@
 
 ![La session locale ChatGPT dialogue avec Codex via Codex Bridge et appelle séparément les autres serveurs MCP locaux.](docs/codex-bridge.svg)
 
-**Débat v0.4.5 · liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
+**Débat v0.4.6 · liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
 
 Tout a commencé avec **Dot**. D’après le témoignage du créateur du projet, dans sa configuration initiale, Dot devait passer par Codex pour consulter md Viewer. Ce premier parcours **Dot → Codex → md Viewer** a inspiré Codex Bridge et l’idée de faire dialoguer ChatGPT et Codex sans transmettre manuellement chaque message.
 
@@ -18,7 +18,9 @@ Tout a commencé avec **Dot**. D’après le témoignage du créateur du projet,
 
 [Comparer ChatGPT Web, ChatGPT sur Mac et Codex CLI](docs/chatgpt-codex.md). Python pilote les tours de Codex et contrôle le moment où chaque avis est révélé. Au troisième tour, Codex recherche une hypothèse qui pourrait fausser les deux avis.
 
-## Tester le débat contradictoire v0.4.5
+## Tester le débat contradictoire v0.4.6
+
+Lancer `.venv/bin/python examples/debate_demo.py --uncertain` pour observer une inférence implicite dont la conclusion reste incertaine. [Comparer trois lectures du triangle](docs/debate.md#trois-lectures-du-triangle).
 
 Lancer `.venv/bin/python examples/debate_demo.py --relation` pour voir pourquoi « un quart » et « 25 % » donnent `relation_type = equivalence`. [Lire les cinq champs de review](docs/debate.md#lire-les-cinq-champs).
 
@@ -36,7 +38,7 @@ Pour la démonstration hors ligne, lancer `.venv/bin/python examples/debate_demo
 
 ### Peut-on reconnaître une inférence sans accepter sa conclusion ?
 
-Lors de [360 relectures sur 60 scénarios](docs/evaluation-v045.md), les modèles ont identifié une inférence dans 77 lectures ambiguës où la grille attendait `unassessed`. Dans les 77 cas, ils ont aussi qualifié la conclusion d’incertaine. La proposition pour la v0.4.6 conserve les cinq champs et demande de préciser quelle preuve permettrait de trancher.
+Lors de [360 relectures sur 60 scénarios](docs/evaluation-v045.md), les modèles ont identifié une inférence dans 77 lectures ambiguës où la grille attendait `unassessed`. Dans les 77 cas, ils ont aussi qualifié la conclusion d’incertaine. La v0.4.6 conserve les cinq champs et demande de préciser quelle preuve permettrait de trancher.
 
 ### Le contexte change-t-il la lecture du lien ?
 

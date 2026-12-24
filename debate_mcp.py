@@ -32,6 +32,8 @@ TOOL = types.Tool(
         "Si implicit, suggère le lien au conditionnel sans attribuer d’intention. "
         "relation_type distingue reformulation, equivalence et inference dans le brouillon. "
         "Une inférence peut être invalide. Présente cette relation séparément du lien justificatif. "
+        "Une conclusion incertaine peut suivre une inférence identifiable. Explique les "
+        "lectures concurrentes ou l’hypothèse manquante et rapporte la vérification proposée. "
         "La forme ne détermine pas la validité. "
         "Ce sont des avis de Codex. Si unassessed, signale le classement "
         "indisponible sans conclure à l’absence d’erreur ni rappeler Codex. "
