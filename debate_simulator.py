@@ -116,6 +116,29 @@ LINK_REVIEWS = {
 }
 
 
+RELATION_QUESTION = "Que reste-t-il à livrer si un quart des 100 colis a été livré ?"
+RELATION_REVIEWS = {
+    "Un quart a été livré. La part livrée est d’un quart.": (
+        "[supported]\n[reasoning:missing]\n[conclusion:supported]\n[link:absent]\n"
+        "[relation:reformulation]\nLes mêmes mots changent de place sans déduction."),
+    "Un quart a été livré. Autrement dit, 25 % ont été livrés.": (
+        "[supported]\n[reasoning:missing]\n[conclusion:supported]\n[link:absent]\n"
+        "[relation:equivalence]\nLe pourcentage exprime la même part du stock."),
+    "25 colis sur 100 ont été livrés. Il en reste 75 à livrer.": (
+        "[supported]\n[reasoning:missing]\n[conclusion:supported]\n[link:implicit]\n"
+        "[relation:inference]\nLa soustraction pourrait expliquer le solde."),
+    "25 colis sur 100 ont été livrés, donc il reste 100 − 25 = 75 colis.": (
+        "[supported]\n[reasoning:valid]\n[conclusion:supported]\n[link:explicit]\n"
+        "[relation:inference]\nLa soustraction donne le solde."),
+    "25 colis sur 100 ont été livrés, donc il reste 25 colis.": (
+        "[supported]\n[reasoning:invalid]\n[conclusion:contradicted]\n[link:explicit]\n"
+        "[relation:inference]\nLe solde est de 75 colis et non de 25."),
+    "Il reste 75 colis.": (
+        "[supported]\n[reasoning:missing]\n[conclusion:supported]\n[link:absent]\n"
+        "[relation:unassessed]\nLe brouillon ne contient que la conclusion."),
+}
+
+
 class SimulatedSession:
     def __init__(self, command, *, expose=False):
         self.expose = expose
@@ -131,6 +154,9 @@ class SimulatedSession:
             self.case = next((c for c in CASES if c[0] == data["question"]), None)
             self.check = CHECKS.get(data["question"])
             self.review = REVIEWS.get(data["question"])
+            if data["question"] == RELATION_QUESTION:
+                self.case = (RELATION_QUESTION, "75 colis.", "75 restent à livrer.",
+                             "Distinguer le lot livré du solde.")
             if self.review:
                 self.case = (data["question"], *self.review[:3])
             if self.check:
@@ -157,6 +183,8 @@ class SimulatedSession:
                 reply = self.review[4]
             if self.case[0] == LINK_QUESTION and "[link:implicit]" in envelope["task"]:
                 reply = LINK_REVIEWS.get(data["draft"], reply)
+            if self.case[0] == RELATION_QUESTION and "[relation:inference]" in envelope["task"]:
+                reply = RELATION_REVIEWS.get(data["draft"], reply)
         return dict(status="completed", text=reply, durationMs=0)
 
     async def close(self):

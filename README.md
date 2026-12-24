@@ -2,7 +2,7 @@
 
 ![La session locale ChatGPT dialogue avec Codex via Codex Bridge et appelle séparément les autres serveurs MCP locaux.](docs/codex-bridge.svg)
 
-**Débat v0.4.4 · liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
+**Débat v0.4.5 · liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
 
 Tout a commencé avec **Dot**. D’après le témoignage du créateur du projet, dans sa configuration initiale, Dot devait passer par Codex pour consulter md Viewer. Ce premier parcours **Dot → Codex → md Viewer** a inspiré Codex Bridge et l’idée de faire dialoguer ChatGPT et Codex sans transmettre manuellement chaque message.
 
@@ -18,7 +18,9 @@ Tout a commencé avec **Dot**. D’après le témoignage du créateur du projet,
 
 [Comparer ChatGPT Web, ChatGPT sur Mac et Codex CLI](docs/chatgpt-codex.md). Python pilote les tours de Codex et contrôle le moment où chaque avis est révélé. Au troisième tour, Codex recherche une hypothèse qui pourrait fausser les deux avis.
 
-## Tester le débat contradictoire v0.4.4
+## Tester le débat contradictoire v0.4.5
+
+Lancer `.venv/bin/python examples/debate_demo.py --relation` pour voir pourquoi « un quart » et « 25 % » donnent `relation_type = equivalence`. [Lire les cinq champs de review](docs/debate.md#lire-les-cinq-champs).
 
 Lancer `.venv/bin/python examples/debate_demo.py --link` pour reproduire une généralisation implicite. [Lire les quatre champs](docs/debate.md#lire-les-quatre-champs) et comparer deux raisonnements explicites, l’un valide et l’autre invalide.
 
@@ -36,7 +38,7 @@ Pour la démonstration hors ligne, lancer `.venv/bin/python examples/debate_demo
 
 Sur 30 textes relus par deux modèles avec et sans faits, `link_status` concorde avec la grille dans 117 relectures sur 120. Les trois écarts concernent la conversion d’un quart en 25 %. [Lire les résultats, les 24 répétitions et la proposition pour la v0.4.5](docs/evaluation-v044.md).
 
-Le [pilote sur la nature du lien](docs/experimentation-relations.md) propose `relation_type` pour la v0.4.5. Sur 200 réponses, les 144 lectures principales donnent le même accord avec la grille dans les deux formats (94,4 %). La balise facilite l’extraction automatique (72/72 contre 59/72 en prose). La v0.4.4 conserve ses quatre champs.
+Le [pilote sur la nature du lien](docs/experimentation-relations.md) a motivé l’ajout de `relation_type` pour la v0.4.5. Sur 200 réponses, les 144 lectures principales donnent le même accord avec la grille dans les deux formats (94,4 %). La balise facilite l’extraction automatique (72/72 contre 59/72 en prose). La v0.4.4 conserve ses quatre champs.
 
 ### Résultats des 60 débats en v0.4.3
 

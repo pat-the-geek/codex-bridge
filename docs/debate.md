@@ -1,4 +1,4 @@
-# Débat contradictoire v0.4.4
+# Débat contradictoire v0.4.5
 
 Dans ChatGPT pour Mac, ouvrir un **nouveau fil dans le projet** après configuration. Pour tester le débat, envoyer cette consigne.
 
@@ -70,6 +70,62 @@ Pour tester le droit de rectification, le brouillon a volontairement transformé
 
 **Conclusion corrigée.** Conserver une application modulaire avec traitement asynchrone et ajuster la concurrence des imports après mesure. Il reste à déterminer le seuil acceptable. Un service distinct partageant la même base pourrait rencontrer la même saturation.
 
+## Nature de la relation en v0.4.5
+
+**Que fait la seconde phrase de la première ?** Dans « Un quart a été livré. Autrement dit, 25 % ont été livrés. », la proportion change d’écriture. Dans « 25 colis sur 100 ont été livrés. Il en reste 75 à livrer. », la seconde phrase calcule un solde. La v0.4.5 distingue ces deux opérations dans `relation_type`.
+
+### Lire les cinq champs
+
+Au troisième et dernier appel, `codex_debat` renvoie `relation_type` au premier niveau du résultat de `review`. Les entrées, le contexte commun et les deux premiers tours restent inchangés.
+
+| Champ | Question |
+|---|---|
+| `premise_status` | Les faits étayent-ils la prémisse commune ? |
+| `reasoning_status` | La déduction explicite tient-elle ? |
+| `conclusion_status` | Les faits étayent-ils la conclusion avant correction ? |
+| `link_status` | Le texte exprime-t-il le lien justificatif, le suggère-t-il ou le laisse-t-il absent ? |
+| `relation_type` | Quelle relation principale le brouillon établit-il avant correction ? |
+
+Codex place une cinquième balise avant le commentaire. Le serveur en extrait la valeur sans déduire un classement des autres.
+
+| Balise | Interprétation |
+|---|---|
+| `[relation:reformulation]` | Seuls les mots changent. |
+| `[relation:equivalence]` | La représentation change à contenu constant, comme un quart et 25 %. |
+| `[relation:inference]` | Le texte tire une conséquence nouvelle, même implicite ou invalide. Une conversion intermédiaire ne remplace pas cette relation finale. |
+| `[relation:unassessed]` | La relation principale est absente ou ambiguë. |
+
+Une déduction erronée peut ainsi donner `relation_type = inference`, `link_status = explicit` et `reasoning_status = invalid`. Une conclusion isolée ne suffit pas à reconstituer un raisonnement.
+
+### Compatibilité avec la v0.4.4
+
+Une ancienne relecture à quatre balises suivies d’un commentaire conserve les quatre valeurs. Seul `relation_type` vaut alors `unassessed`. Une balise de relation inconnue ou répétée produit le même repli. Une balise citée dans le commentaire ne fournit aucun classement. Sans commentaire, les cinq classements restent indisponibles. Le texte intégral reste dans `answer` et `record.codex_review`, sans appel de rattrapage.
+
+### Essayer la v0.4.5 hors ligne
+
+Depuis le dépôt avec l’environnement installé, lancer les tests puis la démonstration.
+
+```sh
+.venv/bin/python -m unittest discover -s tests
+.venv/bin/python examples/debate_demo.py --relation
+```
+
+Résultat vérifié sur le quart de stock en trois appels simulés.
+
+```text
+premise_status supported
+reasoning_status missing
+conclusion_status supported
+link_status absent
+relation_type equivalence
+```
+
+Le lecteur de la v0.4.5 a aussi retraité les 200 réponses archivées du pilote sans interroger les modèles. Il a conservé les 800 valeurs des quatre champs existants, retrouvé les 100 relations balisées et renvoyé `unassessed` pour les 100 réponses en prose sans balise de relation. Ce contrôle vérifie l’extraction, pas la justesse des avis.
+
+La suite compte 70 tests. Les six nouveaux scénarios du simulateur couvrent la reformulation, l’équivalence, une inférence implicite, deux inférences explicites de validités opposées et une conclusion isolée. Les réponses simulées sont prédéfinies. Les 200 réponses du pilote concernaient des consignes expérimentales à trois choix. La v0.4.5 complète reste à évaluer sur modèles réels et sur des exemples non numériques annotés indépendamment.
+
+Si un ancien serveur MCP est encore actif, le relancer puis ouvrir un nouveau fil dans le projet. Aucune modification de la configuration ni nouvelle entrée MCP n’est nécessaire.
+
 ## Forme du lien justificatif en v0.4.4
 
 **Le champ `link_status` décrit comment le brouillon relie un argument à sa conclusion.** La phrase « 45 répondants sur 50 sont satisfaits. 90 % des membres sont satisfaits. » suggère une généralisation sans la justifier. Codex peut donc renvoyer à la fois `link_status = implicit` et `reasoning_status = missing`. ChatGPT doit présenter ce rapprochement comme une hypothèse sans prêter d’intention à l’auteur.
@@ -83,7 +139,7 @@ Pour tester le droit de rectification, le brouillon a volontairement transformé
 | `conclusion_status` | Les faits justifient-ils sa conclusion avant correction ? | `supported`, `contradicted`, `uncertain` |
 | `link_status` | Comment le brouillon présente-t-il la justification ? | `absent` sans appui identifiable, `implicit` si le lien est suggéré, `explicit` si la déduction est formulée |
 
-Au troisième tour, `review` conserve les mêmes entrées et ajoute le quatrième champ au premier niveau de la réponse. Codex produit quatre lignes de classement, puis justifie son analyse et rectifie le brouillon. Le serveur extrait les valeurs sans déduire la validité de la forme. Exemple de début de réponse pour le sondage ci-dessus.
+En v0.4.4, au troisième tour, `review` conserve les mêmes entrées et ajoute le quatrième champ au premier niveau de la réponse. Codex produit quatre lignes de classement, puis justifie son analyse et rectifie le brouillon. Le serveur extrait les valeurs sans déduire la validité de la forme. Exemple de début de réponse pour le sondage ci-dessus.
 
 ```text
 [uncertain]
@@ -112,7 +168,7 @@ La population visée change dans le dernier brouillon. Le calcul est exact pour 
 
 Dans l’[évaluation comparative de la v0.4.4](evaluation-v044.md), les trois écarts au corrigé concernent une même reformulation numérique. Une balise `explicit` peut décrire la conversion d’une quantité sans établir que le texte apporte une preuve supplémentaire. Lire la justification de Codex avant de conclure. La distinction proposée pour la v0.4.5 reste expérimentale.
 
-Le [pilote sur les relations](experimentation-relations.md) distingue la nature du lien de son expression. Sur le cas du quart de stock, les huit lectures reconnaissent une équivalence, avec six verdicts `explicit` et deux `absent` pour `link_status`. Le champ proposé `relation_type` reste expérimental. Les clients v0.4.4 ne doivent pas l’attendre dans `review`.
+Le [pilote sur les relations](experimentation-relations.md) distingue la nature du lien de son expression. Sur le cas du quart de stock, les huit lectures reconnaissent une équivalence, avec six verdicts `explicit` et deux `absent` pour `link_status`. La v0.4.5 ajoute `relation_type`. Les clients v0.4.4 ne doivent pas l’attendre dans `review`.
 
 ### Essayer la v0.4.4
 

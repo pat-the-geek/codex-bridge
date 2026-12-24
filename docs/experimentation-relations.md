@@ -43,6 +43,8 @@ Proposer `relation_type` pour décrire ce que la seconde phrase apporte à la pr
 | `inference` | La seconde phrase tire une conséquence nouvelle. | Sur 100 colis, 25 ont été livrés → Il en reste 75 à livrer. |
 | `unassessed` | La relation reste indéterminée ou la réponse est inexploitable. | Deux lectures restent plausibles. |
 
-**La v0.4.4 conserve ses quatre champs.** Le pilote imposait trois choix. La valeur de repli `unassessed` pour `relation_type` reste à tester. Avant intégration, faire annoter indépendamment par plusieurs personnes des paires inédites avec et sans connecteur, des équivalences non numériques et des inférences invalides. Comparer ensuite les désaccords humains et ceux des modèles. Conserver le contexte factuel dans les débats.
+**La v0.4.4 conserve ses quatre champs.** Le pilote imposait trois choix. La valeur de repli `unassessed` pour `relation_type` reste à tester. Pour valider les résultats, faire annoter indépendamment par plusieurs personnes des paires inédites avec et sans connecteur, des équivalences non numériques et des inférences invalides. Comparer ensuite les désaccords humains et ceux des modèles. Conserver le contexte factuel dans les débats.
+
+La [v0.4.5 locale](debate.md#lire-les-cinq-champs) implémente depuis ce champ et son repli. Ses tests hors ligne restent distincts de ce pilote.
 
 [Évaluation de la v0.4.4](evaluation-v044.md) · [Protocole de débat](debate.md) · [Feuille de route](roadmap.md)

@@ -6,7 +6,7 @@ import secrets
 
 from dialogue import Session
 
-VERSION = "0.4.4"
+VERSION = "0.4.5"
 FACT_FIELDS = ("question", "domain", "objective", "constraints")
 FIELDS = {
     "prepare": set(FACT_FIELDS),
@@ -24,7 +24,7 @@ TASKS = {
                "Compare les deux avis initiaux, même si le brouillon les déforme. "
                "Quelle hypothèse commune, si elle était fausse, invaliderait nos deux raisonnements ? "
                "Évalue séparément la prémisse commune, le raisonnement explicite du brouillon "
-               "et sa conclusion principale AVANT correction. Commence par quatre lignes, "
+               "et sa conclusion principale AVANT correction. Commence par cinq lignes, "
                "un marqueur exact par ligne, sans titre. Ligne 1, prémisse commune : "
                "[contradicted] si les données réfutent cette hypothèse, [supported] si elles "
                "l’étayent, [uncertain] si les preuves manquent, [none] si aucune hypothèse "
@@ -38,7 +38,15 @@ TASKS = {
                "une justification sans formuler la déduction, [link:explicit] si l’inférence "
                "est exprimée. Une simple juxtaposition de faits sans rapport ne suffit pas. "
                "Si implicite, décris le lien possible comme hypothèse sans prêter d’intention "
-               "à l’auteur. Ne déduis aucun classement des autres. "
+               "à l’auteur. Un connecteur seul ne prouve pas une justification. "
+               "Ligne 5, relation principale dans le seul brouillon, avant correction : "
+               "[relation:reformulation] si seuls les mots changent, "
+               "[relation:equivalence] si la représentation change à contenu constant "
+               "(la moitié des 40 personnes est inscrite, soit 20 inscrits), "
+               "[relation:inference] si une conséquence nouvelle est tirée, même implicitement "
+               "ou à tort. Privilégie la relation finale sur une conversion intermédiaire. "
+               "[relation:unassessed] si aucune relation principale ne peut être identifiée "
+               "ou si plusieurs lectures restent plausibles. Ne déduis aucun classement des autres. "
                "Puis justifie chacun, indique si pertinent "
                "une explication concurrente et une vérification concrète. Ne force pas une "
                "objection et ne prétends pas avoir vérifié des données externes."),
@@ -51,12 +59,17 @@ ASSESSMENTS = {
     "reasoning": {"valid", "invalid", "uncertain", "missing"},
     "conclusion": {"supported", "contradicted", "uncertain"},
     "link": {"absent", "implicit", "explicit"},
+    "relation": {"reformulation", "equivalence", "inference", "unassessed"},
+}
+RESULT_FIELDS = {
+    axis: "relation_type" if axis == "relation" else axis + "_status"
+    for axis in ASSESSMENTS
 }
 
 
 def review_statuses(text):
     """Lire les marqueurs en tête uniquement. Une ambiguïté reste locale à son axe."""
-    result = {axis + "_status": "unassessed" for axis in ASSESSMENTS}
+    result = dict.fromkeys(RESULT_FIELDS.values(), "unassessed")
     seen = {axis: [] for axis in ASSESSMENTS}
     in_header = True
     for raw in text.splitlines():
@@ -79,7 +92,7 @@ def review_statuses(text):
     if not in_header:
         for axis, values in seen.items():
             if len(values) == 1 and values[0] in ASSESSMENTS[axis]:
-                result[axis + "_status"] = values[0]
+                result[RESULT_FIELDS[axis]] = values[0]
     return result
 
 

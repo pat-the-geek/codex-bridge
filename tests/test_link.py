@@ -9,7 +9,8 @@ from debate import Debates, DebateError, TASKS, review_statuses
 from debate_simulator import LINK_QUESTION, LINK_REVIEWS, SimulatedSession
 
 HEADER = "[supported]\n[reasoning:missing]\n[conclusion:uncertain]\n"
-OLD = dict(premise_status="supported", reasoning_status="missing", conclusion_status="uncertain")
+OLD = dict(premise_status="supported", reasoning_status="missing", conclusion_status="uncertain",
+           relation_type="unassessed")
 
 
 class LinkTests(unittest.TestCase):
@@ -30,7 +31,7 @@ class LinkTests(unittest.TestCase):
 
     def test_markers_alone_are_not_a_review(self):
         self.assertEqual(list(review_statuses(HEADER + "[link:explicit]").values()),
-                         ["unassessed"] * 4)
+                         ["unassessed"] * 5)
 
     def test_incomplete_legacy_labels_do_not_damage_link(self):
         for tag in ("reasoning", "conclusion", "premise"):
@@ -68,6 +69,7 @@ class LinkDebates(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual((r["link_status"], r["reasoning_status"],
                                   r["conclusion_status"]), scores)
                 self.assertEqual(r["premise_status"], "supported")
+                self.assertEqual(r["relation_type"], "unassessed")
                 self.assertEqual(r["record"]["codex_review"], LINK_REVIEWS[draft])
                 self.assertEqual(r["answer"], r["record"]["codex_review"])
                 self.assertEqual(session.messages[0], prep["brief"])

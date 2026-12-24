@@ -30,6 +30,8 @@ TOOL = types.Tool(
         "missing si absente) et conclusion_status (conclusion avant correction). "
         "link_status décrit le lien du brouillon : absent, implicit ou explicit. "
         "Si implicit, suggère le lien au conditionnel sans attribuer d’intention. "
+        "relation_type distingue reformulation, equivalence et inference dans le brouillon. "
+        "Une inférence peut être invalide. Présente cette relation séparément du lien justificatif. "
         "La forme ne détermine pas la validité. "
         "Ce sont des avis de Codex. Si unassessed, signale le classement "
         "indisponible sans conclure à l’absence d’erreur ni rappeler Codex. "

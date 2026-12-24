@@ -2,7 +2,7 @@
 
 **Décision du 22 décembre 2026.** La priorité retenue pour la v0.4 est le débat contradictoire. ChatGPT et Codex ont convenu des étapes v0.4 à v0.6. ChatGPT a proposé la suite jusqu’à la v1.0. Le responsable du projet a validé l’ensemble de la feuille de route.
 
-La [v0.4.0 locale](debate.md) a passé les contrôles simulés et un débat connecté. La comparaison sur les 20 scénarios est terminée. La v0.4.4 est disponible localement. La comparaison entre la v0.4.2 et la v0.4.1 ne départage pas les deux versions sur les erreurs introduites. Les critères ci-dessous décrivent les essais à réaliser avant de considérer chaque étape comme terminée. Aucune date de publication n’est fixée.
+La [v0.4.0 locale](debate.md) a passé les contrôles simulés et un débat connecté. La comparaison sur les 20 scénarios est terminée. La v0.4.5 est disponible localement. La comparaison entre la v0.4.2 et la v0.4.1 ne départage pas les deux versions sur les erreurs introduites. Les critères ci-dessous décrivent les essais à réaliser avant de considérer chaque étape comme terminée. Aucune date de publication n’est fixée.
 
 | Version | Objectif | Comment vérifier le résultat |
 |---|---|---|
@@ -36,7 +36,7 @@ La [comparaison des interfaces](chatgpt-codex.md) explique les choix techniques.
 
 **v0.4.4 disponible localement.** Le champ [`link_status`](debate.md#lire-les-quatre-champs) distingue la forme de la validité. Les essais couvrent un lien implicite, des phrases sans rapport et deux déductions explicites de validité différente. La [comparaison sur 30 brouillons](evaluation-v044.md) donne 117 classements conformes sur 120 et 23 réponses stables sur 24 répétitions. Les trois écarts concernent le même texte.
 
-**v0.4.5 proposée — ajouter `relation_type` indépendamment de `link_status`.** Le [pilote de 200 réponses](experimentation-relations.md) montre un avantage pour l’extraction automatique, sans gain observé sur le classement. Avant intégration, faire annoter indépendamment des paires avec et sans connecteur, des équivalences non numériques et des inférences invalides. Tester `unassessed` en complément des trois catégories et vérifier la conservation des quatre champs actuels. Garder le contexte factuel dans les débats.
+**v0.4.5 disponible localement.** [`relation_type`](debate.md#lire-les-cinq-champs) complète `link_status`. Le [pilote de 200 réponses](experimentation-relations.md) montre un avantage pour l’extraction automatique, sans gain observé sur le classement. Pour l’évaluation sur modèles réels, faire annoter indépendamment des paires avec et sans connecteur, des équivalences non numériques et des inférences invalides. Tester `unassessed` en complément des trois catégories et vérifier la conservation des quatre champs actuels. Garder le contexte factuel dans les débats.
 
 **v0.5 prévue — reprendre après une interruption.** Faire approuver le résumé de reprise par l’utilisateur. Simuler une coupure à chaque étape et vérifier que la reprise conserve les décisions sans répéter une action. Un nouveau processus doit pouvoir repartir du résumé autorisé.
 
@@ -110,5 +110,6 @@ Les trois appels à `codex_dialogue` ont abouti avec le statut `completed` dans 
 | v0.4.2 | Relecture des hypothèses communes | Quatre cas simulés et un essai connecté avec rectification d’une fausse garantie. |
 | v0.4.3 | Trois appréciations distinctes | Deux essais sur le transfert de données, puis 60 débats avec 56 classements du raisonnement et 60 classements de la conclusion conformes au corrigé. |
 | v0.4.4 | Forme du lien justificatif | Cinq débats connectés sur un sondage, compatibilité avec les réponses v0.4.3. |
+| v0.4.5 | Nature de la relation | Six scénarios simulés, compatibilité v0.4.4 et démonstration MCP hors ligne. |
 
 Le [dialogue local](dialogue.md) a passé les essais simulés et deux tours connectés sur un même fil éphémère. Le [dialogue réel en deux tours](mcp.md#dialogue-réel-en-deux-tours) a ensuite confirmé la continuité du contexte via la liaison native v0.3. La connexion distante est désormais prévue en v0.8.

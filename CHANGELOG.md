@@ -1,5 +1,11 @@
 # Historique
 
+## v0.4.5 — nature de la relation
+
+- Ajout de `relation_type` à `review` sans nouvelle entrée ni appel supplémentaire. Les valeurs sont `reformulation`, `equivalence`, `inference` et `unassessed`.
+- Conservation des quatre classements v0.4.4 quand la nouvelle balise manque ou reste ambiguë.
+- Six scénarios simulés, six nouveaux tests et [démonstration MCP hors ligne](docs/debate.md#essayer-la-v045-hors-ligne) avec `--relation`.
+
 ## v0.4.4 — forme du lien justificatif
 
 - Ajout de `link_status` au résultat de `review` sans nouvelle entrée ni quatrième appel à Codex.
