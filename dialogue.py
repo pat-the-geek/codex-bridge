@@ -14,8 +14,8 @@ DEMO = (sys.executable, str(Path(__file__).resolve().parent / "examples/dialogue
 LIMIT = 32 * 1024 * 1024
 
 
-def live_command():
-    command = ["codex"]
+def live_command(executable="codex"):
+    command = [executable]
     for feature in ("apps", "plugins", "hooks", "shell_tool", "unified_exec", "multi_agent"):
         command.extend(["--disable", feature])
     home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))

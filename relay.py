@@ -14,9 +14,9 @@ async def relay(text, mode):
     async with stdio_client(server) as streams, ClientSession(*streams) as client:
         await client.initialize()
         reply = await client.call_tool("codex_dialogue", {"text": text})
-        if reply.isError:
+        if reply.is_error:
             return None
-        return reply.structuredContent["text"]
+        return reply.structured_content["text"]
 
 
 if __name__ == "__main__":

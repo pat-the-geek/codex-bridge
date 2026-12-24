@@ -18,7 +18,7 @@ codex login
 codex login status
 ```
 
-Le couple de référence est Python 3.14.1 et Codex CLI 0.179.0. Pour actualiser le CLI autonome compatible, terminer les travaux en cours puis lancer `codex update`. Refaire les tests après chaque mise à jour. Aucun serveur MCP supplémentaire n’est requis.
+Le lecteur autonome a été testé avec Python 3.14.1 et Codex CLI 0.179.0. Les [serveurs MCP de la v0.4.7](migration-v047.md) utilisent leur propre CLI 0.180.0. Pour actualiser le CLI autonome compatible, terminer les travaux en cours puis lancer `codex update`. Refaire les tests après chaque mise à jour. Aucun serveur MCP supplémentaire n’est requis.
 
 ## Essai réel
 

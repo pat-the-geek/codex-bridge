@@ -1,4 +1,4 @@
-# Débat contradictoire v0.4.6
+# Débat contradictoire v0.4.7
 
 Dans ChatGPT pour Mac, ouvrir un **nouveau fil dans le projet** après configuration. Pour tester le débat, envoyer cette consigne.
 
@@ -8,7 +8,7 @@ ChatGPT conduit le débat et rédige la recommandation finale. Le serveur Python
 
 ## Installation et retour arrière
 
-La v0.4 utilise le même SDK MCP que la v0.3. Sur un nouveau Mac, depuis le projet complet avec Python 3.11 ou supérieur, préparer l’environnement puis tester hors ligne. Si l’environnement est déjà prêt, commencer à la commande de test.
+Les deux serveurs utilisent [MCP 2.4.1 et le CLI 0.180.0 du projet](migration-v047.md). Sur un nouveau Mac, depuis le projet complet avec Python 3.11 ou supérieur, préparer l’environnement puis tester hors ligne. Si l’environnement est déjà prêt, commencer à la commande de test.
 
 ```sh
 python3 -m venv .venv

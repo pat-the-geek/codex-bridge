@@ -16,9 +16,9 @@ async def demo(check=False, dimensions=False, link=False, relation=False, uncert
 
         async def ask(**args):
             response = await client.call_tool("codex_debat", args)
-            if response.isError:
+            if response.is_error:
                 raise RuntimeError(response.content[0].text)
-            return response.structuredContent
+            return response.structured_content
 
         if check or dimensions or link or relation or uncertain:
             if uncertain:

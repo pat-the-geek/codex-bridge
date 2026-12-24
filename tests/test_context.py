@@ -115,12 +115,12 @@ class ContextTransportTests(unittest.IsolatedAsyncioTestCase):
             await c.initialize()
             tool, = (await c.list_tools()).tools
             self.assertEqual(tool.name, "codex_debat")
-            self.assertTrue(FACTS.keys() <= tool.inputSchema["properties"].keys())
+            self.assertTrue(FACTS.keys() <= tool.input_schema["properties"].keys())
 
             async def ask(**args):
                 result = await c.call_tool(tool.name, args)
-                self.assertFalse(result.isError)
-                return result.structuredContent
+                self.assertFalse(result.is_error)
+                return result.structured_content
 
             prepared = await ask(phase="prepare", **FACTS)
             self.assertEqual(prepared["brief"], FACTS)

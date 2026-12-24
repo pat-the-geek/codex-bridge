@@ -33,38 +33,38 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
         async with client() as c:
             tools = (await c.list_tools()).tools
             self.assertEqual([t.name for t in tools], ["codex_dialogue"])
-            self.assertEqual(set(tools[0].inputSchema["properties"]), {"text", "conversation"})
+            self.assertEqual(set(tools[0].input_schema["properties"]), {"text", "conversation"})
 
     async def test_follow_up_and_isolation(self):
         async with client() as c:
-            first = (await ask(c, "alpha")).structuredContent
-            second = (await ask(c, "beta")).structuredContent
+            first = (await ask(c, "alpha")).structured_content
+            second = (await ask(c, "beta")).structured_content
             self.assertNotEqual(first["conversation"], second["conversation"])
             reply = await ask(c, "suite", conversation=first["conversation"])
-            self.assertEqual(reply.structuredContent["text"], "2 — suite")
-            self.assertEqual(reply.structuredContent["durationMs"], 0)
+            self.assertEqual(reply.structured_content["text"], "2 — suite")
+            self.assertEqual(reply.structured_content["durationMs"], 0)
             handle = first["conversation"]
         async with client() as other:
-            self.assertTrue((await ask(other, "suite", conversation=handle)).isError)
+            self.assertTrue((await ask(other, "suite", conversation=handle)).is_error)
 
     async def test_refuse_bad_arguments(self):
         async with client() as c:
             for args in [{"text": ""}, {"text": "x" * 16385}, {"text": "x", "threadId": "private"},
                          {"text": "x", "conversation": "private"}]:
-                self.assertTrue((await c.call_tool("codex_dialogue", args)).isError)
+                self.assertTrue((await c.call_tool("codex_dialogue", args)).is_error)
 
     async def test_no_server_details(self):
         async with client() as c:
             for text in ["/error", "/approval", "/disconnect"]:
                 result = await ask(c, text)
-                self.assertTrue(result.isError)
+                self.assertTrue(result.is_error)
                 self.assertNotIn("secret", str(result))
 
     async def test_parallel(self):
         async with client() as c:
             a, b = await asyncio.gather(ask(c, "/slow"), ask(c, "fast"))
-            self.assertEqual(a.structuredContent["text"], "1 — /slow")
-            self.assertEqual(b.structuredContent["text"], "1 — fast")
+            self.assertEqual(a.structured_content["text"], "1 — /slow")
+            self.assertEqual(b.structured_content["text"], "1 — fast")
 
     async def test_busy_and_expiry(self):
         from bridge_mcp import Conversations

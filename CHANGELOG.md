@@ -1,5 +1,11 @@
 # Historique
 
+## v0.4.7 — migration MCP et CLI local
+
+- Passage des deux serveurs, du relais et des clients de test au SDK MCP 2.4.1. Réponses textuelles et structurées conservées.
+- Sélection du CLI 0.180.0 fourni par le paquet officiel dans l’environnement du projet. Aucun changement du CLI global.
+- Deux nouveaux tests de migration et [procédure de retour à la v0.4.6](docs/migration-v047.md).
+
 ## v0.4.6 — relation et incertitude
 
 - Relecture en deux étapes dans le même appel. En cas de doute, la consigne demande une observation permettant de trancher.

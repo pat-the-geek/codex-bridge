@@ -24,15 +24,15 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
 
             question, proposal, alternative, objection = CASES[1]
             invalid = await call(phase="open", question=question, proposal=proposal, extra="privé")
-            self.assertTrue(invalid.isError)
+            self.assertTrue(invalid.is_error)
             self.assertNotIn("privé", str(invalid))
-            first = (await call(phase="open", question=question, proposal=proposal)).structuredContent
+            first = (await call(phase="open", question=question, proposal=proposal)).structured_content
             key = first["debate"]
             self.assertEqual(first["answer"], alternative)
-            second = (await call(phase="challenge", debate=key, critique="Coût ?")).structuredContent
+            second = (await call(phase="challenge", debate=key, critique="Coût ?")).structured_content
             self.assertEqual(second["answer"], objection)
             third = await call(phase="review", debate=key, draft="Consensus.")
-            self.assertEqual(third.structuredContent["calls"], 3)
+            self.assertEqual(third.structured_content["calls"], 3)
             self.assertNotIn(key, str(third))
-            self.assertIn(objection, third.structuredContent["answer"])
-            self.assertTrue((await call(phase="review", debate=key, draft="Encore")).isError)
+            self.assertIn(objection, third.structured_content["answer"])
+            self.assertTrue((await call(phase="review", debate=key, draft="Encore")).is_error)
