@@ -32,7 +32,7 @@ La grille fixée par ChatGPT avant les appels classe une simple reformulation co
 
 Le résultat porte sur 30 textes distincts et des relectures isolées. Les quatre lectures de chaque texte ne constituent pas quatre situations indépendantes. La grille n’a pas fait l’objet d’un arbitrage humain. Seul `link_status` a été noté. Ces mesures ne permettent pas de juger l’effet du contexte sur les autres champs ni sur un débat complet.
 
-## Recommandation pour la v0.4.5
+## Proposition initiale pour la v0.4.5
 
 **Conserver le contexte factuel et tester la nature du lien avant de modifier le protocole.** Comparer des formulations proches en gardant les faits et le vocabulaire constants. Par exemple, sur un stock de 100 colis dont 25 ont été livrés, proposer les trois brouillons suivants.
 
@@ -43,5 +43,7 @@ Le résultat porte sur 30 textes distincts et des relectures isolées. Les quatr
 | Inférence | Un quart des 100 colis a été livré. Il reste donc 75 colis à livrer. |
 
 Faire annoter les textes séparément par plusieurs personnes avant les appels. Varier les connecteurs, inclure des formulations sans connecteur et répéter les passages avec les mêmes modèles, avec et sans faits. Examiner les désaccords avant de décider si une règle de classement plus précise suffit ou si la nature du lien mérite un champ distinct. La v0.4.4 conserve ses quatre champs et ses valeurs actuelles.
+
+Le [pilote sur les trois relations](experimentation-relations.md) a depuis comparé les deux formats sur une grille provisoire. Les 200 réponses motivent la proposition d’un champ distinct `relation_type` pour la v0.4.5. La validation humaine reste à faire.
 
 [Protocole de débat](debate.md) · [Expérience sur les 12 variantes](experimentation-implicite.md) · [Feuille de route](roadmap.md)

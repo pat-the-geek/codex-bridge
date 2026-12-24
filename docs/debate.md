@@ -112,6 +112,8 @@ La population visée change dans le dernier brouillon. Le calcul est exact pour 
 
 Dans l’[évaluation comparative de la v0.4.4](evaluation-v044.md), les trois écarts au corrigé concernent une même reformulation numérique. Une balise `explicit` peut décrire la conversion d’une quantité sans établir que le texte apporte une preuve supplémentaire. Lire la justification de Codex avant de conclure. La distinction proposée pour la v0.4.5 reste expérimentale.
 
+Le [pilote sur les relations](experimentation-relations.md) distingue la nature du lien de son expression. Sur le cas du quart de stock, les huit lectures reconnaissent une équivalence, avec six verdicts `explicit` et deux `absent` pour `link_status`. Le champ proposé `relation_type` reste expérimental. Les clients v0.4.4 ne doivent pas l’attendre dans `review`.
+
 ### Essayer la v0.4.4
 
 Depuis la racine du projet, afficher la version, reproduire le cas implicite hors ligne et exécuter les tests.

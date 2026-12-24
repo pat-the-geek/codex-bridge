@@ -36,6 +36,8 @@ Pour la démonstration hors ligne, lancer `.venv/bin/python examples/debate_demo
 
 Sur 30 textes relus par deux modèles avec et sans faits, `link_status` concorde avec la grille dans 117 relectures sur 120. Les trois écarts concernent la conversion d’un quart en 25 %. [Lire les résultats, les 24 répétitions et la proposition pour la v0.4.5](docs/evaluation-v044.md).
 
+Le [pilote sur la nature du lien](docs/experimentation-relations.md) propose `relation_type` pour la v0.4.5. Sur 200 réponses, les 144 lectures principales donnent le même accord avec la grille dans les deux formats (94,4 %). La balise facilite l’extraction automatique (72/72 contre 59/72 en prose). La v0.4.4 conserve ses quatre champs.
+
 ### Résultats des 60 débats en v0.4.3
 
 Codex a proposé les 60 amorces via `codex_dialogue`. Les classements correspondent au corrigé pour 60 conclusions et 56 raisonnements. Les quatre écarts concernent un lien laissé implicite entre deux phrases. [Lire les résultats des 60 scénarios](docs/evaluation-v043.md).

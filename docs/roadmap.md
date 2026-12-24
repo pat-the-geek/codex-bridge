@@ -36,7 +36,7 @@ La [comparaison des interfaces](chatgpt-codex.md) explique les choix techniques.
 
 **v0.4.4 disponible localement.** Le champ [`link_status`](debate.md#lire-les-quatre-champs) distingue la forme de la validité. Les essais couvrent un lien implicite, des phrases sans rapport et deux déductions explicites de validité différente. La [comparaison sur 30 brouillons](evaluation-v044.md) donne 117 classements conformes sur 120 et 23 réponses stables sur 24 répétitions. Les trois écarts concernent le même texte.
 
-**v0.4.5 proposée — distinguer reformulation, équivalence et inférence.** Comparer des formulations voisines avec et sans connecteur. Recueillir plusieurs annotations humaines indépendantes, puis répéter les relectures avec et sans contexte. Décider à partir des désaccords si une clarification de la consigne suffit ou si la nature du lien justifie un champ distinct. Conserver le contexte factuel dans les débats.
+**v0.4.5 proposée — ajouter `relation_type` indépendamment de `link_status`.** Le [pilote de 200 réponses](experimentation-relations.md) montre un avantage pour l’extraction automatique, sans gain observé sur le classement. Avant intégration, faire annoter indépendamment des paires avec et sans connecteur, des équivalences non numériques et des inférences invalides. Tester `unassessed` en complément des trois catégories et vérifier la conservation des quatre champs actuels. Garder le contexte factuel dans les débats.
 
 **v0.5 prévue — reprendre après une interruption.** Faire approuver le résumé de reprise par l’utilisateur. Simuler une coupure à chaque étape et vérifier que la reprise conserve les décisions sans répéter une action. Un nouveau processus doit pouvoir repartir du résumé autorisé.
 
