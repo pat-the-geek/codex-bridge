@@ -1,5 +1,11 @@
 # Historique
 
+## v0.4.4 — forme du lien justificatif
+
+- Ajout de `link_status` au résultat de `review` sans nouvelle entrée ni quatrième appel à Codex.
+- Conservation des classements v0.4.3 quand la balise de lien manque. Une balise inexploitable donne `unassessed`.
+- Huit nouveaux tests, une démonstration hors ligne avec `--link` et [cinq débats connectés](docs/debate.md#cinq-débats-connectés-sur-un-sondage-fictif).
+
 ## v0.4.3 — prémisse, raisonnement et conclusion
 
 - Ajout de `reasoning_status` et `conclusion_status` à la relecture en trois appels maximum. Conservation de `premise_status` et de la réponse intégrale.

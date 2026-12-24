@@ -41,7 +41,7 @@ Sans contexte, le premier modèle a lu une reformulation. Le second savait que s
 | `explicit` | Le texte formule une déduction. Sa validité s’évalue séparément. |
 | `unassessed` | Balise manquante ou inexploitable. Préserver les autres champs et le texte sans appel supplémentaire. |
 
-Dans S09I, `link_status = implicit` et `reasoning_status = missing` peuvent coexister. On peut soupçonner une généralisation sans trouver de déduction explicite à vérifier. Les trois premières valeurs de forme ont été observées. Le traitement de `unassessed` reste à tester.
+Dans S09I, `link_status = implicit` et `reasoning_status = missing` peuvent coexister. On peut soupçonner une généralisation sans trouver de déduction explicite à vérifier. Les trois premières valeurs de forme ont été observées. Le traitement de `unassessed` est désormais testé en [v0.4.4](debate.md#lire-les-quatre-champs).
 
 **Avant de généraliser**, ajouter des inférences valides, des phrases voisines sans lien et des connecteurs autres que « donc ». Faire lire les mêmes textes à chaque modèle avec et sans contexte. Les quatre situations ont été choisies pour leurs difficultés antérieures et toutes les déductions explicites étaient invalides. Un lien explicite ne constitue donc pas en soi un signal d’erreur.
 

@@ -94,6 +94,28 @@ REVIEWS = {
 }
 
 
+# Même dossier, cinq formulations. Les réponses sont prédéfinies, sans analyse du texte.
+LINK_QUESTION = "Quel taux pour les 200 membres si 45 des 50 répondants sont satisfaits ?"
+LINK_REVIEWS = {
+    "90 % des membres sont satisfaits.": (
+        "[supported]\n[reasoning:missing]\n[conclusion:uncertain]\n[link:absent]\n"
+        "Aucune justification. Le taux global est inconnu."),
+    "45 répondants sur 50 sont satisfaits. 90 % des membres sont satisfaits.": (
+        "[supported]\n[reasoning:missing]\n[conclusion:uncertain]\n[link:implicit]\n"
+        "Le rapprochement pourrait suggérer que les répondants sont représentatifs. "
+        "La déduction reste absente. Vérifier les 150 autres réponses."),
+    "45 répondants sur 50 sont satisfaits, donc 90 % des membres sont satisfaits.": (
+        "[supported]\n[reasoning:invalid]\n[conclusion:uncertain]\n[link:explicit]\n"
+        "La généralisation à tous les membres est injustifiée."),
+    "Le logo est bleu. 90 % des membres sont satisfaits.": (
+        "[supported]\n[reasoning:missing]\n[conclusion:uncertain]\n[link:absent]\n"
+        "La couleur ne fournit aucune raison de retenir ce taux."),
+    "Puisque 45 personnes sur 50 ont répondu oui, 90 % des répondants sont satisfaits.": (
+        "[supported]\n[reasoning:valid]\n[conclusion:supported]\n[link:explicit]\n"
+        "Le calcul 45/50 est correct pour les répondants seuls."),
+}
+
+
 class SimulatedSession:
     def __init__(self, command, *, expose=False):
         self.expose = expose
@@ -113,6 +135,9 @@ class SimulatedSession:
                 self.case = (data["question"], *self.review[:3])
             if self.check:
                 self.case = (data["question"], *self.check[:3])
+            if data["question"] == LINK_QUESTION:
+                self.case = (LINK_QUESTION, "90 % des membres.", "Taux global inconnu.",
+                             "Il manque les avis des 150 autres membres.")
             if not self.case:
                 return dict(status="failed")
             _, initial, alternative, _ = self.case
@@ -130,6 +155,8 @@ class SimulatedSession:
                 reply = self.check[3]
             if self.review and "[reasoning:invalid]" in envelope["task"]:
                 reply = self.review[4]
+            if self.case[0] == LINK_QUESTION and "[link:implicit]" in envelope["task"]:
+                reply = LINK_REVIEWS.get(data["draft"], reply)
         return dict(status="completed", text=reply, durationMs=0)
 
     async def close(self):

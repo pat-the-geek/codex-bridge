@@ -1,4 +1,4 @@
-# Débat contradictoire v0.4.3
+# Débat contradictoire v0.4.4
 
 Dans ChatGPT pour Mac, ouvrir un **nouveau fil dans le projet** après configuration. Pour tester le débat, envoyer cette consigne.
 
@@ -70,7 +70,59 @@ Pour tester le droit de rectification, le brouillon a volontairement transformé
 
 **Conclusion corrigée.** Conserver une application modulaire avec traitement asynchrone et ajuster la concurrence des imports après mesure. Il reste à déterminer le seuil acceptable. Un service distinct partageant la même base pourrait rencontrer la même saturation.
 
-## Prémisse, raisonnement et conclusion
+## Forme du lien justificatif en v0.4.4
+
+**Le champ `link_status` décrit comment le brouillon relie un argument à sa conclusion.** La phrase « 45 répondants sur 50 sont satisfaits. 90 % des membres sont satisfaits. » suggère une généralisation sans la justifier. Codex peut donc renvoyer à la fois `link_status = implicit` et `reasoning_status = missing`. ChatGPT doit présenter ce rapprochement comme une hypothèse sans prêter d’intention à l’auteur.
+
+### Lire les quatre champs
+
+| Champ de la réponse finale | Question | Valeurs |
+|---|---|---|
+| `premise_status` | Les faits étayent-ils la prémisse commune aux avis initiaux ? | `supported`, `contradicted`, `uncertain`, `none` |
+| `reasoning_status` | La déduction formulée dans le brouillon tient-elle ? | `valid`, `invalid`, `missing`, `uncertain` |
+| `conclusion_status` | Les faits justifient-ils sa conclusion avant correction ? | `supported`, `contradicted`, `uncertain` |
+| `link_status` | Comment le brouillon présente-t-il la justification ? | `absent` sans appui identifiable, `implicit` si le lien est suggéré, `explicit` si la déduction est formulée |
+
+Au troisième tour, `review` conserve les mêmes entrées et ajoute le quatrième champ au premier niveau de la réponse. Codex produit quatre lignes de classement, puis justifie son analyse et rectifie le brouillon. Le serveur extrait les valeurs sans déduire la validité de la forme. Exemple de début de réponse pour le sondage ci-dessus.
+
+```text
+[uncertain]
+[reasoning:missing]
+[conclusion:uncertain]
+[link:implicit]
+```
+
+Le serveur renvoie `unassessed` pour un champ sans balise exploitable ou avec une balise répétée. Si le texte ne contient que les balises, les quatre classements restent indisponibles. Avec une réponse v0.4.3 bien formée, les trois appréciations sont conservées et seul `link_status` vaut `unassessed`. Le texte intégral reste dans `answer` et `record.codex_review`. Aucun appel de rattrapage.
+
+### Cinq débats connectés sur un sondage fictif
+
+Sur 200 membres, 50 ont répondu et 45 se disent satisfaits. Le logo est bleu. Chaque brouillon a été soumis dans un fil distinct du serveur MCP local, avec les mêmes faits et la même proposition initiale. Les cinq débats ont conservé leur contexte et utilisé trois appels chacun, soit 15 réponses de Codex.
+
+| Brouillon résumé | Lien | Raisonnement | Conclusion |
+|---|---|---|---|
+| 90 % des membres sont satisfaits. | `absent` | `missing` | `uncertain` |
+| 45 sur 50 sont satisfaits. 90 % des membres sont satisfaits. | `implicit` | `missing` | `uncertain` |
+| 45 sur 50 sont satisfaits, donc 90 % des membres le sont. | `explicit` | `invalid` | `uncertain` |
+| Le logo est bleu. 90 % des membres sont satisfaits. | `absent` | `missing` | `uncertain` |
+| Puisque 45 sur 50 ont répondu oui, 90 % des répondants sont satisfaits. | `explicit` | `valid` | `supported` |
+
+La population visée change dans le dernier brouillon. Le calcul est exact pour les répondants. Pour l’étendre aux 200 membres, il faudrait établir que les répondants sont représentatifs. Le modèle a jugé cette prémisse incertaine dans les cinq débats. Le simulateur programme une prémisse étayée pour tester le transport des champs. Ces cinq essais sur un seul dossier ne mesurent pas la fiabilité générale du modèle.
+
+### Essayer la v0.4.4
+
+Depuis la racine du projet, afficher la version, reproduire le cas implicite hors ligne et exécuter les tests.
+
+```sh
+.venv/bin/python debate_mcp.py --version
+.venv/bin/python examples/debate_demo.py --link
+.venv/bin/python -W error -m unittest discover -s tests
+```
+
+Redémarrer le serveur de débat et ouvrir un nouveau fil dans le projet pour charger la nouvelle description de `codex_debat`. La configuration MCP, les phases `prepare`, `open`, `challenge`, `review` et le démarrage direct par `open` restent compatibles. Le commit local `00da2cb` conserve la v0.4.3.
+
+## Prémisse, raisonnement et conclusion en v0.4.3
+
+Cette section décrit le format historique à trois champs.
 
 **Une prémisse étayée ne suffit pas à valider un calcul. Une conclusion juste peut aussi être présentée sans justification.** Au troisième tour, Codex examine séparément la prémisse commune aux avis initiaux, la déduction exposée dans le brouillon et sa conclusion principale avant correction. Il continue à rectifier les propos mal attribués et à signaler les désaccords.
 
@@ -101,7 +153,7 @@ Ces deux essais vérifient le fonctionnement du protocole. Ils ne mesurent pas s
 
 ### Quand deux phrases suggèrent un lien
 
-Lors de l’[évaluation des 60 scénarios](evaluation-v043.md), la grille attendait `invalid` dans quatre cas où Codex a renvoyé `missing`. La justification du passage d’une observation à une généralisation restait implicite. Conserver la balise reçue et expliquer ce qui manque sans inventer de raisonnement. La [campagne des 12 variantes](experimentation-implicite.md) motive un champ séparé `link_status` pour la v0.4.4. La combinaison expérimentale `implicit` et `missing` distingue un lien suggéré d’une déduction absente. En v0.4.3, aucun champ de forme n’est disponible.
+Lors de l’[évaluation des 60 scénarios](evaluation-v043.md), la grille attendait `invalid` dans quatre cas où Codex a renvoyé `missing`. La justification du passage d’une observation à une généralisation restait implicite. Conserver la balise reçue et expliquer ce qui manque sans inventer de raisonnement. La [campagne des 12 variantes](experimentation-implicite.md) a conduit à ajouter le champ séparé `link_status` en v0.4.4. La combinaison expérimentale `implicit` et `missing` distingue un lien suggéré d’une déduction absente. En v0.4.3, aucun champ de forme n’est disponible.
 
 ### Essayer la v0.4.3
 

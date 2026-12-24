@@ -6,7 +6,7 @@ import secrets
 
 from dialogue import Session
 
-VERSION = "0.4.3"
+VERSION = "0.4.4"
 FACT_FIELDS = ("question", "domain", "objective", "constraints")
 FIELDS = {
     "prepare": set(FACT_FIELDS),
@@ -24,7 +24,7 @@ TASKS = {
                "Compare les deux avis initiaux, même si le brouillon les déforme. "
                "Quelle hypothèse commune, si elle était fausse, invaliderait nos deux raisonnements ? "
                "Évalue séparément la prémisse commune, le raisonnement explicite du brouillon "
-               "et sa conclusion principale AVANT correction. Commence par trois lignes, "
+               "et sa conclusion principale AVANT correction. Commence par quatre lignes, "
                "un marqueur exact par ligne, sans titre. Ligne 1, prémisse commune : "
                "[contradicted] si les données réfutent cette hypothèse, [supported] si elles "
                "l’étayent, [uncertain] si les preuves manquent, [none] si aucune hypothèse "
@@ -33,7 +33,13 @@ TASKS = {
                "fausse, [reasoning:missing] si absent (ne l’invente pas), [reasoning:uncertain] "
                "si indécidable. Ligne 3, conclusion du brouillon au regard des faits : "
                "[conclusion:supported], [conclusion:contradicted] ou [conclusion:uncertain]. "
-               "Ne déduis aucun classement des deux autres. Puis justifie chacun, indique si pertinent "
+               "Ligne 4, forme du lien justificatif dans le seul brouillon : [link:absent] si "
+               "aucun élément ne vient à l’appui, [link:implicit] si un rapprochement suggère "
+               "une justification sans formuler la déduction, [link:explicit] si l’inférence "
+               "est exprimée. Une simple juxtaposition de faits sans rapport ne suffit pas. "
+               "Si implicite, décris le lien possible comme hypothèse sans prêter d’intention "
+               "à l’auteur. Ne déduis aucun classement des autres. "
+               "Puis justifie chacun, indique si pertinent "
                "une explication concurrente et une vérification concrète. Ne force pas une "
                "objection et ne prétends pas avoir vérifié des données externes."),
 }
@@ -44,6 +50,7 @@ ASSESSMENTS = {
     "premise": {"contradicted", "supported", "uncertain", "none"},
     "reasoning": {"valid", "invalid", "uncertain", "missing"},
     "conclusion": {"supported", "contradicted", "uncertain"},
+    "link": {"absent", "implicit", "explicit"},
 }
 
 
@@ -60,12 +67,12 @@ def review_statuses(text):
             in_header = False
             continue
         tag = line[1:-1]
-        if ":" not in tag:
+        axis, separator, value = tag.partition(":")
+        if not separator and axis not in ASSESSMENTS:
+            # La prémisse historique utilise [supported], sans préfixe.
             axis, value = "premise", tag
-        else:
-            axis, _, value = tag.partition(":")
-            if axis not in ("reasoning", "conclusion"):
-                continue
+        elif axis not in ASSESSMENTS or (axis == "premise" and separator):
+            continue
         # Un marqueur cité dans le texte ne fournit jamais un classement.
         if in_header or seen[axis]:
             seen[axis].append(value)

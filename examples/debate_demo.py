@@ -8,7 +8,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 
-async def demo(check=False, dimensions=False):
+async def demo(check=False, dimensions=False, link=False):
     script = Path(__file__).resolve().parents[1] / "debate_mcp.py"
     server = StdioServerParameters(command=sys.executable, args=[str(script), "--demo"])
     async with stdio_client(server) as streams, ClientSession(*streams) as client:
@@ -20,8 +20,14 @@ async def demo(check=False, dimensions=False):
                 raise RuntimeError(response.content[0].text)
             return response.structuredContent
 
-        if check or dimensions:
-            if dimensions:
+        if check or dimensions or link:
+            if link:
+                facts = dict(question="Quel taux pour les 200 membres si 45 des 50 répondants sont satisfaits ?",
+                             domain="Sondage", objective="Estimer la satisfaction",
+                             constraints="Logo bleu, pas d’autre réponse.")
+                proposal, critique = "90 % des membres.", "Est-ce représentatif ?"
+                draft = "45 répondants sur 50 sont satisfaits. 90 % des membres sont satisfaits."
+            elif dimensions:
                 facts = dict(question="Combien de temps pour 80 Mo à 8 Mbit/s constants ?",
                              domain="Réseau", objective="Calculer la durée",
                              constraints="Unités décimales sans surcoût")
@@ -41,9 +47,13 @@ async def demo(check=False, dimensions=False):
             print("Simulation —", last["calls"], "appels")
             for name in ("chatgpt_initial", "codex_initial", "codex_review"):
                 print(name, last["record"][name])
-            for field in ("premise_status", "reasoning_status", "conclusion_status"):
-                if dimensions or field == "premise_status":
-                    print(field, last[field])
+            fields = ["premise_status"]
+            if dimensions or link:
+                fields.extend(["reasoning_status", "conclusion_status"])
+            if link:
+                fields.append("link_status")
+            for field in fields:
+                print(field, last[field])
             return
 
         prepared = await ask(phase="prepare", question="Comment découper une petite application ?",
@@ -64,6 +74,7 @@ async def demo(check=False, dimensions=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--link", action="store_true", help="Simuler une généralisation implicite")
     group.add_argument("--dimensions", action="store_true", help="Tester les trois appréciations")
     group.add_argument("--check", action="store_true", help="Simuler une erreur commune")
     asyncio.run(demo(**vars(parser.parse_args())))

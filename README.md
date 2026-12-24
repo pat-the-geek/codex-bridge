@@ -2,7 +2,7 @@
 
 ![La session locale ChatGPT dialogue avec Codex via Codex Bridge et appelle séparément les autres serveurs MCP locaux.](docs/codex-bridge.svg)
 
-**Débat v0.4.3 · liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
+**Débat v0.4.4 · liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
 
 Tout a commencé avec **Dot**. D’après le témoignage du créateur du projet, dans sa configuration initiale, Dot devait passer par Codex pour consulter md Viewer. Ce premier parcours **Dot → Codex → md Viewer** a inspiré Codex Bridge et l’idée de faire dialoguer ChatGPT et Codex sans transmettre manuellement chaque message.
 
@@ -18,7 +18,9 @@ Tout a commencé avec **Dot**. D’après le témoignage du créateur du projet,
 
 [Comparer ChatGPT Web, ChatGPT sur Mac et Codex CLI](docs/chatgpt-codex.md). Python pilote les tours de Codex et contrôle le moment où chaque avis est révélé. Au troisième tour, Codex recherche une hypothèse qui pourrait fausser les deux avis.
 
-## Tester le débat contradictoire v0.4.3
+## Tester le débat contradictoire v0.4.4
+
+Lancer `.venv/bin/python examples/debate_demo.py --link` pour reproduire une généralisation implicite. [Lire les quatre champs](docs/debate.md#lire-les-quatre-champs) et comparer deux raisonnements explicites, l’un valide et l’autre invalide.
 
 Lancer `.venv/bin/python examples/debate_demo.py --dimensions` pour voir comment Codex distingue une prémisse étayée, un calcul invalide et une conclusion réfutée. [Interpréter les trois champs](docs/debate.md#interpréter-les-trois-champs-de-review).
 
@@ -34,7 +36,7 @@ Pour la démonstration hors ligne, lancer `.venv/bin/python examples/debate_demo
 
 Codex a proposé les 60 amorces via `codex_dialogue`. Les classements correspondent au corrigé pour 60 conclusions et 56 raisonnements. Les quatre écarts concernent un lien laissé implicite entre deux phrases. [Lire les résultats des 60 scénarios](docs/evaluation-v043.md).
 
-Sur les [12 variantes testées](docs/experimentation-implicite.md), la consigne expérimentale a produit un classement du raisonnement stable pour 12 textes sur 12, contre 9 sur 12 en v0.4.3. Pour la v0.4.4, nous proposons de distinguer la forme du lien (`link_status`) de la validité du raisonnement.
+Sur les [12 variantes testées](docs/experimentation-implicite.md), la consigne expérimentale a produit un classement du raisonnement stable pour 12 textes sur 12, contre 9 sur 12 en v0.4.3. La v0.4.4 distingue la forme du lien (`link_status`) de la validité du raisonnement.
 
 ### Une prémisse vraie peut mener à une conclusion fausse
 
