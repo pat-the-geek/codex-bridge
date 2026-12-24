@@ -40,9 +40,9 @@ La [comparaison des interfaces](chatgpt-codex.md) explique les choix techniques.
 
 **v0.4.6 — relation et incertitude.** La [relecture en deux étapes](debate.md#trois-lectures-du-triangle) conserve les cinq champs. La comparaison sur 192 relectures est terminée. Les commentaires restent à faire annoter indépendamment.
 
-**v0.4.7 disponible localement.** La [migration MCP 2.4.1 et CLI 0.180.0](migration-v047.md) conserve le pilotage direct d’App Server.
+**v0.4.7 — référence stable locale recommandée.** Après la [migration MCP 2.4.1 et CLI 0.180.0](migration-v047.md), les [dix appels réels](validation-v047.md) ont validé deux dialogues et deux débats. Les versions ont été contrôlées sur les serveurs neufs.
 
-**v0.4.8 proposée.** Comparer le SDK Python officiel au moteur actuel sur les interruptions, les limites de lecture, les durées absentes et l’isolation des outils avant de choisir le transport de la v0.5.
+**v0.4.8 proposée.** [Comparer le SDK Python officiel au pilotage direct d’App Server](validation-v047.md#recommandation-pour-la-v048) à versions MCP et CLI constantes. Rejouer les échanges de référence et mesurer la fidélité du contexte et des rectifications, les interruptions, les durées absentes, la lecture de lignes de 32 Mio, l’isolation des outils, les erreurs et la latence. Conserver le moteur actuel par défaut pendant les essais.
 
 **v0.5 prévue — reprendre après une interruption.** Faire approuver le résumé de reprise par l’utilisateur. Simuler une coupure à chaque étape et vérifier que la reprise conserve les décisions sans répéter une action. Un nouveau processus doit pouvoir repartir du résumé autorisé.
 
@@ -118,6 +118,6 @@ Les trois appels à `codex_dialogue` ont abouti avec le statut `completed` dans 
 | v0.4.4 | Forme du lien justificatif | Cinq débats connectés sur un sondage, compatibilité avec les réponses v0.4.3. |
 | v0.4.5 | Nature de la relation | Six scénarios simulés, compatibilité v0.4.4, démonstration MCP hors ligne et 360 relectures sur 60 scénarios. |
 | v0.4.6 | Relation et incertitude | Trois scénarios simulés et contrôle de compatibilité sur les réponses archivées. |
-| v0.4.7 | MCP 2.4.1 et CLI 0.180.0 | 75 tests et contrôle local des deux serveurs. |
+| v0.4.7 | MCP 2.4.1 et CLI 0.180.0 | 75 tests automatisés et dix appels réels sur deux parcours. |
 
 Le [dialogue local](dialogue.md) a passé les essais simulés et deux tours connectés sur un même fil éphémère. Le [dialogue réel en deux tours](mcp.md#dialogue-réel-en-deux-tours) a ensuite confirmé la continuité du contexte via la liaison native v0.3. La connexion distante est désormais prévue en v0.8.

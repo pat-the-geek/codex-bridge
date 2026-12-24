@@ -32,7 +32,7 @@ Les versions attendues sont 2.4.1, 0.180.0 et 0.4.7. Si le compte est déconnect
 | Client MCP 1.30.0 vers les deux serveurs 2.4.1 | Découverte, appel simple et rejet des entrées invalides vérifiés |
 | CLI 0.180.0 avec réponses simulées localement | Deux tours de dialogue et trois tours de débat, contexte conservé |
 
-Ces essais vérifient le transport avec les exécutables réels et un service de réponses local. La campagne n’a sollicité aucun modèle distant. Le chargement du nouveau serveur dans un fil natif de ChatGPT reste à confirmer après redémarrage.
+Ces contrôles de migration utilisaient un service de réponses local. La [validation réelle](validation-v047.md) a ensuite confirmé les deux outils dans le fil natif existant et les versions techniques sur des serveurs neufs lancés séparément.
 
 ### Revenir à la v0.4.6
 

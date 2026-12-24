@@ -29,6 +29,10 @@ Le configurateur ajoute la table `[mcp_servers.codex-debate]` dans `.codex/confi
 
 Pour revenir à la v0.3, ajouter `enabled = false` dans la table locale `[mcp_servers.codex-debate]`, puis ouvrir un nouveau fil. Le serveur v0.3 `codex-bridge` et son outil `codex_dialogue` restent indépendants.
 
+## Deux débats réels en trois appels
+
+Dans le débat sur la livraison, Codex a révisé sa préférence pour le justificatif du transporteur après l’objection de ChatGPT sur la signature d’un tiers. Dans celui sur la latence, Codex a contesté l’accord annoncé trop tôt dans le brouillon. Lire le commentaire avec les cinq champs avant de présenter une synthèse commune. [Consulter les échanges et les rectifications](validation-v047.md).
+
 ## Contexte commun et avis indépendants
 
 Pour démarrer, ouvrir un nouveau fil dans le projet après avoir redémarré le serveur de débat. La configuration MCP de la v0.4 reste valable. Vérifier la version avec `.venv/bin/python debate_mcp.py --version` et essayer le protocole hors ligne avec `.venv/bin/python examples/debate_demo.py`.

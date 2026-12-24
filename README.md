@@ -20,6 +20,8 @@ Tout a commencé avec **Dot**. D’après le témoignage du créateur du projet,
 
 ## Tester le débat contradictoire v0.4.7
 
+[Lire les échanges réels et les résultats des dix appels](docs/validation-v047.md). Codex a retrouvé les deux repères au second tour. Lors du débat sur la latence, il a contesté le consensus annoncé par ChatGPT tout en validant le raisonnement sur les mesures. La v0.4.7 sert de référence locale pour la comparaison avec le SDK Python officiel.
+
 Les deux serveurs utilisent MCP 2.4.1 et leur propre Codex CLI 0.180.0. [Installer les versions épinglées et vérifier la migration](docs/migration-v047.md).
 
 Lancer `.venv/bin/python examples/debate_demo.py --uncertain` pour observer une inférence implicite dont la conclusion reste incertaine. [Comparer trois lectures du triangle](docs/debate.md#trois-lectures-du-triangle).
