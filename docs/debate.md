@@ -122,7 +122,11 @@ relation_type equivalence
 
 Le lecteur de la v0.4.5 a aussi retraité les 200 réponses archivées du pilote sans interroger les modèles. Il a conservé les 800 valeurs des quatre champs existants, retrouvé les 100 relations balisées et renvoyé `unassessed` pour les 100 réponses en prose sans balise de relation. Ce contrôle vérifie l’extraction, pas la justesse des avis.
 
-La suite compte 70 tests. Les six nouveaux scénarios du simulateur couvrent la reformulation, l’équivalence, une inférence implicite, deux inférences explicites de validités opposées et une conclusion isolée. Les réponses simulées sont prédéfinies. Les 200 réponses du pilote concernaient des consignes expérimentales à trois choix. La v0.4.5 complète reste à évaluer sur modèles réels et sur des exemples non numériques annotés indépendamment.
+La suite compte 70 tests. Les six nouveaux scénarios du simulateur couvrent la reformulation, l’équivalence, une inférence implicite, deux inférences explicites de validités opposées et une conclusion isolée. Les réponses simulées sont prédéfinies. Les 200 réponses du pilote concernaient des consignes expérimentales à trois choix. L’[évaluation de la v0.4.5 sur 60 scénarios](evaluation-v045.md) porte sur 360 relectures isolées avec deux modèles réels. La validation humaine indépendante et l’évaluation de débats complets restent à réaliser.
+
+### Interpréter une inférence incertaine
+
+Sur les 77 lectures ambiguës classées `inference` au lieu de `unassessed`, Codex a signalé un lien implicite, une déduction manquante et une conclusion incertaine. Pour « Le dossier porte un triangle. Il est prioritaire. », le triangle pourrait indiquer la priorité. Consulter la légende permettrait de le vérifier. La [démarche proposée pour la v0.4.6](evaluation-v045.md#recommandation-pour-la-v046) explicite ces deux jugements.
 
 Si un ancien serveur MCP est encore actif, le relancer puis ouvrir un nouveau fil dans le projet. Aucune modification de la configuration ni nouvelle entrée MCP n’est nécessaire.
 
@@ -166,7 +170,7 @@ La population visée change dans le dernier brouillon. Le calcul est exact pour 
 
 ### Quand une équivalence ressemble à une déduction
 
-Dans l’[évaluation comparative de la v0.4.4](evaluation-v044.md), les trois écarts au corrigé concernent une même reformulation numérique. Une balise `explicit` peut décrire la conversion d’une quantité sans établir que le texte apporte une preuve supplémentaire. Lire la justification de Codex avant de conclure. La distinction proposée pour la v0.4.5 reste expérimentale.
+Dans l’[évaluation comparative de la v0.4.4](evaluation-v044.md), les trois écarts au corrigé concernent une même reformulation numérique. Une balise `explicit` peut décrire la conversion d’une quantité sans établir que le texte apporte une preuve supplémentaire. Lire la justification de Codex avant de conclure. La v0.4.5 distingue désormais la nature de la relation de la forme du lien.
 
 Le [pilote sur les relations](experimentation-relations.md) distingue la nature du lien de son expression. Sur le cas du quart de stock, les huit lectures reconnaissent une équivalence, avec six verdicts `explicit` et deux `absent` pour `link_status`. La v0.4.5 ajoute `relation_type`. Les clients v0.4.4 ne doivent pas l’attendre dans `review`.
 

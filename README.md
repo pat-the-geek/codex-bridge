@@ -34,6 +34,10 @@ Pour reproduire une [erreur commune](docs/debate.md#détection-des-erreurs-corr�
 
 Pour la démonstration hors ligne, lancer `.venv/bin/python examples/debate_demo.py`. Le [compte rendu du test connecté](docs/debate.md#essai-connecté-du-22-décembre-2026) montre comment Codex a corrigé une affirmation trop catégorique.
 
+### Peut-on reconnaître une inférence sans accepter sa conclusion ?
+
+Lors de [360 relectures sur 60 scénarios](docs/evaluation-v045.md), les modèles ont identifié une inférence dans 77 lectures ambiguës où la grille attendait `unassessed`. Dans les 77 cas, ils ont aussi qualifié la conclusion d’incertaine. La proposition pour la v0.4.6 conserve les cinq champs et demande de préciser quelle preuve permettrait de trancher.
+
 ### Le contexte change-t-il la lecture du lien ?
 
 Sur 30 textes relus par deux modèles avec et sans faits, `link_status` concorde avec la grille dans 117 relectures sur 120. Les trois écarts concernent la conversion d’un quart en 25 %. [Lire les résultats, les 24 répétitions et la proposition pour la v0.4.5](docs/evaluation-v044.md).
