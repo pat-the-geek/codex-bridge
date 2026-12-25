@@ -42,9 +42,9 @@ La [comparaison des interfaces](chatgpt-codex.md) explique les choix techniques.
 
 **v0.4.7 — référence stable locale recommandée.** Après la [migration MCP 2.4.1 et CLI 0.180.0](migration-v047.md), les [dix appels réels](validation-v047.md) ont validé deux dialogues et deux débats. Les versions ont été contrôlées sur les serveurs neufs.
 
-**v0.4.8 proposée.** [Comparer le SDK Python officiel au pilotage direct d’App Server](validation-v047.md#recommandation-pour-la-v048) à versions MCP et CLI constantes. Rejouer les échanges de référence et mesurer la fidélité du contexte et des rectifications, les interruptions, les durées absentes, la lecture de lignes de 32 Mio, l’isolation des outils, les erreurs et la latence. Conserver le moteur actuel par défaut pendant les essais.
+**v0.4.8 expérimentale.** Les deux moteurs ont réussi les 75 tests et les dix tours réels cumulés. Le SDK nécessite une adaptation interne pour plafonner la lecture à 32 Mio. La v0.5 garde le pilotage direct d’App Server.
 
-**v0.5 prévue — reprendre après une interruption.** Faire approuver le résumé de reprise par l’utilisateur. Simuler une coupure à chaque étape et vérifier que la reprise conserve les décisions sans répéter une action. Un nouveau processus doit pouvoir repartir du résumé autorisé.
+**v0.5 locale — [dialogue critique et reprise consentie](quality.md).** Le simulateur confronte une hypothèse à une nouvelle observation et conserve les décisions approuvées après une coupure. Prochaine évaluation avec des modèles réels en distinguant qualité de l’objection, révision justifiée et désaccord préservé.
 
 **v0.6 prévue — vérifier les sources.** Relier chaque affirmation documentaire à une source locale autorisée en lecture seule. Tester le refus des écritures et des accès hors périmètre. Une piste consiste à confier à Codex une source distincte de celle de ChatGPT et à lui faire signaler les preuves manquantes.
 

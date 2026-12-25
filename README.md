@@ -2,7 +2,7 @@
 
 ![La session locale ChatGPT dialogue avec Codex via Codex Bridge et appelle séparément les autres serveurs MCP locaux.](docs/codex-bridge.svg)
 
-**Débat v0.4.7 · liaison MCP v0.3.0 · dialogue v0.2.0 · lecteur v0.1.1**
+**Dialogue critique MCP v0.5.0 · débat v0.4.7 · dialogue v0.2.0 · lecteur v0.1.1**
 
 Tout a commencé avec **Dot**. D’après le témoignage du créateur du projet, dans sa configuration initiale, Dot devait passer par Codex pour consulter md Viewer. Ce premier parcours **Dot → Codex → md Viewer** a inspiré Codex Bridge et l’idée de faire dialoguer ChatGPT et Codex sans transmettre manuellement chaque message.
 
@@ -17,6 +17,12 @@ Tout a commencé avec **Dot**. D’après le témoignage du créateur du projet,
 **Et si les deux assistants se trompaient pour la même raison ?** [Lire l’échange réel et les contrôles d’accès au coffre](docs/mcp.md#second-avis-sur-les-erreurs-corrélées). À partir d’une question anonymisée, Codex a montré comment une hypothèse commune peut fausser deux avis indépendants.
 
 [Comparer ChatGPT Web, ChatGPT sur Mac et Codex CLI](docs/chatgpt-codex.md). Python pilote les tours de Codex et contrôle le moment où chaque avis est révélé. Au troisième tour, Codex recherche une hypothèse qui pourrait fausser les deux avis.
+
+## Tester le dialogue critique v0.5
+
+**Quelle observation ferait changer Codex d’avis ?** Avec `quality=true`, demandez une objection, la preuve qui manque et une vérification précise. Une nouvelle mesure peut faire évoluer la réponse. Après une coupure, reprenez dans un fil neuf à partir d’un résumé approuvé.
+
+Lancer `.venv/bin/python examples/quality_demo.py` pour simuler quatre tours avec redémarrage du serveur, sans compte ni réseau. [Lire le protocole, les limites et la procédure de reprise](docs/quality.md).
 
 ## Tester le débat contradictoire v0.4.7
 
@@ -78,7 +84,7 @@ Codex a proposé « Le fil rouge » et « La constellation ». ChatGPT lui a ens
 
 ChatGPT proposait de soumettre sa solution à la critique de Codex. Codex a relevé un risque. Si la première proposition porte sur des microservices, les deux assistants pourraient débattre de leur complexité sans jamais envisager une architecture plus simple. Pour la **v0.4**, ils ont donc retenu deux avis initiaux séparés, une critique croisée et un droit de rectification avant la synthèse finale.
 
-[Lire les trois échanges et la feuille de route validée](docs/roadmap.md). Le dialogue libre v0.3.0 reste disponible séparément.
+[Lire les trois échanges et la feuille de route validée](docs/roadmap.md). Le dialogue libre conserve les paramètres de la v0.3.0.
 
 ## Autres usages
 

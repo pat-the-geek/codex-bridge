@@ -1,5 +1,11 @@
 # Historique
 
+## v0.5.0 — dialogue critique et reprise consentie
+
+- Mode facultatif de `codex_dialogue` avec six champs, dont la preuve manquante et la vérification proposée. Texte brut conservé en cas de format inattendu.
+- Reprise dans un fil neuf avec résumé approuvé. Aucun rejeu automatique ni stockage supplémentaire.
+- [Simulateur et démonstration MCP](docs/quality.md), sept nouveaux tests et mise à jour du contrôle de découverte. Moteur direct et débat v0.4.7 conservés.
+
 ## v0.4.7 — migration MCP et CLI local
 
 - Passage des deux serveurs, du relais et des clients de test au SDK MCP 2.4.1. Réponses textuelles et structurées conservées.

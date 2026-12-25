@@ -1,4 +1,6 @@
-# Faire dialoguer ChatGPT et Codex avec la v0.3.0
+# Faire dialoguer ChatGPT et Codex
+
+La [v0.5 du serveur de dialogue](quality.md) ajoute les options `quality` et `resume`. Les exemples historiques de dialogue libre restent compatibles.
 
 Tout a commencé avec **Dot**. D’après le témoignage du créateur du projet, dans sa configuration initiale, Dot devait passer par Codex pour consulter md Viewer. Ce premier parcours **Dot → Codex → md Viewer** a inspiré Codex Bridge et l’idée de faire dialoguer ChatGPT et Codex sans transmettre manuellement chaque message.
 

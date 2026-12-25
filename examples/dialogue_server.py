@@ -63,6 +63,11 @@ for number, line in enumerate(sys.stdin, 1):
         time.sleep(0.15)
     item = dict(id="a", type="agentMessage", phase="final_answer",
                 text=f"{number} — {text}")
+    if text.startswith("CODEX_BRIDGE_QUALITY_V1\n"):
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from quality_simulator import simulate
+        item["text"] = simulate(text)
     noise = dict(item, id="b", text="secret")
     event("item/completed", turnId="old", item=noise)
     send(method="item/completed", params=dict(threadId="other", turnId=turn, item=noise))

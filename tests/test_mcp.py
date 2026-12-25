@@ -33,7 +33,8 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
         async with client() as c:
             tools = (await c.list_tools()).tools
             self.assertEqual([t.name for t in tools], ["codex_dialogue"])
-            self.assertEqual(set(tools[0].input_schema["properties"]), {"text", "conversation"})
+            self.assertEqual(tools[0].input_schema["required"], ["text"])
+            self.assertEqual(set(tools[0].input_schema["properties"]), {"text", "conversation", "quality", "resume"})
 
     async def test_follow_up_and_isolation(self):
         async with client() as c:
