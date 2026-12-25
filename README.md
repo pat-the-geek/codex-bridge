@@ -1,8 +1,20 @@
 # Codex Bridge
 
-![ChatGPT dialogue avec Codex via Codex Bridge v0.5.0. Dans le pilote v0.5.1, les deux classements concordent avec la grille corrigée sur 19 questions sur 20 avec revision_target contre 14 sans. Prochaine étape, préciser la portée de la cible. Les autres MCP restent séparés.](docs/codex-bridge.svg)
+![ChatGPT consulte Codex via Codex Bridge v0.5.0. Trois échanges réels sur un train, une invitation et une salle, dont deux tours dans le même fil. Quatre appels réussis. La v0.5.1 reste expérimentale. Les autres MCP sont accessibles séparément.](docs/codex-bridge.svg)
 
 **Dialogue critique MCP v0.5.0 · débat v0.4.7 · dialogue v0.2.0 · lecteur v0.1.1**
+
+## Découvrir Codex Bridge en trois échanges réels
+
+[Lire les questions et les réponses, puis essayer à votre tour](docs/au-quotidien.md).
+
+| Votre question | Ce que le second avis apporte |
+|---|---|
+| Ai-je le temps de prendre mon train ? | Penser au billet et au trajet jusqu’au quai. |
+| Mon invitation est-elle claire ? | Repérer ce qui manque à une personne qui vient pour la première fois. |
+| Trois invités s’ajoutent. La salle convient-elle encore ? | Refaire le calcul sans répéter le nombre de places. |
+
+## Comment le projet a commencé
 
 Tout a commencé avec **Dot**. D’après le témoignage du créateur du projet, dans sa configuration initiale, Dot devait passer par Codex pour consulter md Viewer. Ce premier parcours **Dot → Codex → md Viewer** a inspiré Codex Bridge et l’idée de faire dialoguer ChatGPT et Codex sans transmettre manuellement chaque message.
 

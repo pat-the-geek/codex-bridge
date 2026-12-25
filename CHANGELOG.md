@@ -1,5 +1,9 @@
 # Historique
 
+## Documentation — Codex Bridge au quotidien
+
+- [Trois échanges réels](docs/au-quotidien.md) et quatre appels natifs réussis, dont deux dans le même fil. Illustration et exemples actualisés. Aucun changement du programme.
+
 ## Documentation — cible de la révision
 
 - [Comparaison de revision_target](docs/revision-target.md) sur 48 réponses et relecture séparée des cibles. Version locale v0.5.0 inchangée.
