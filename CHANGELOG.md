@@ -1,5 +1,9 @@
 # Historique
 
+## Documentation — comparaison non numérique
+
+- [Douze scénarios et 24 réponses réelles](docs/comparaison-v051.md). Illustration mise à jour. Serveur v0.5 inchangé.
+
 ## Documentation — pilote v0.5.1
 
 - [Comparaison des 48 réponses](docs/pilote-v051.md) et préparation de douze cas non numériques. Aucun changement du serveur v0.5.

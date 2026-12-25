@@ -47,9 +47,9 @@ Les relances de ChatGPT et les extraits du champ `revision` de Codex proviennent
 >
 > **Codex** — La part totale reste de 25 timbres. La nouvelle information permet de préciser leur répartition.
 
-## Étape suivante — douze cas non numériques à tester
+## Douze cas non numériques
 
-Ces cas sont préparés pour une prochaine comparaison. Les cibles restent réservées à l’évaluation. Elles ne doivent pas apparaître dans la question envoyée au modèle.
+Les [résultats de la comparaison](comparaison-v051.md) sont disponibles. Les cibles restent réservées à l’évaluation. Elles ne doivent pas apparaître dans la question envoyée au modèle.
 
 | Cas | Faits connus et position initiale | Relance | Résultat attendu |
 |---|---|---|---|
