@@ -1,6 +1,6 @@
 # Codex Bridge
 
-![ChatGPT et Codex dialoguent via Codex Bridge v0.5.0. Essai du dialogue critique v0.5.1 sur douze cas non numériques. Neuf classements attendus sur dix cas simples. Prochaine étape, distinguer correction et changement dans les deux cas mixtes. Les autres MCP restent séparés.](docs/codex-bridge.svg)
+![ChatGPT et Codex dialoguent via Codex Bridge v0.5.0. Le prototype v0.5.1 distingue erreur passée et règle nouvelle dans les huit essais mixtes sur deux scénarios. Prochaine étape, une seconde lecture indépendante. Les autres MCP restent séparés.](docs/codex-bridge.svg)
 
 **Dialogue critique MCP v0.5.0 · débat v0.4.7 · dialogue v0.2.0 · lecteur v0.1.1**
 
@@ -27,6 +27,8 @@ Lancer `.venv/bin/python examples/quality_demo.py` pour simuler quatre tours ave
 [Évaluation réelle de la v0.5 et extraits des échanges](docs/evaluation-v05.md). Sur 20 dialogues et 60 réponses, Codex a proposé 19 vérifications exploitables au dernier tour. Aucun des sept indices faibles n’a été jugé suffisant. Le champ proposé `revision_type` distinguerait un changement motivé par des faits nouveaux de la correction d’une erreur antérieure.
 
 [Pilote numérique](docs/pilote-v051.md) et [12 scénarios non numériques](docs/comparaison-v051.md). Le champ expérimental retrouve 9 catégories sur 10 cas simples. Deux cas mixtes montrent pourquoi conserver le texte de la révision.
+
+[Comparaison des deux champs sur 56 réponses réelles](docs/deux-axes-v051.md). Sur deux scénarios mixtes répétés, le prototype expérimental restitue à la fois l’erreur initiale et la décision justifiée par la nouvelle règle dans les huit essais.
 
 ## Tester le débat contradictoire v0.4.7
 

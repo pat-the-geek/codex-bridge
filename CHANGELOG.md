@@ -1,5 +1,9 @@
 # Historique
 
+## Documentation — correction et changement de règle
+
+- [Résultats des 56 appels comparatifs](docs/deux-axes-v051.md) et schéma actualisé. Les deux variantes de la v0.5.1 restent expérimentales.
+
 ## Documentation — comparaison non numérique
 
 - [Douze scénarios et 24 réponses réelles](docs/comparaison-v051.md). Illustration mise à jour. Serveur v0.5 inchangé.
