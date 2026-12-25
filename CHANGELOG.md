@@ -1,5 +1,9 @@
 # Historique
 
+## Documentation — seconde lecture indépendante
+
+- [Relecture des 56 réponses et 40 nouvelles réponses](docs/relecture-v051.md). Schéma actualisé et limites sur l’autocorrection spontanée. La v0.5 reste inchangée.
+
 ## Documentation — correction et changement de règle
 
 - [Résultats des 56 appels comparatifs](docs/deux-axes-v051.md) et schéma actualisé. Les deux variantes de la v0.5.1 restent expérimentales.
