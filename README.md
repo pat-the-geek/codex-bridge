@@ -1,6 +1,6 @@
 # Codex Bridge
 
-![La session locale ChatGPT dialogue avec Codex via Codex Bridge et appelle séparément les autres serveurs MCP locaux.](docs/codex-bridge.svg)
+![ChatGPT et Codex dialoguent via le serveur Python MCP de Codex Bridge v0.5.0. Le pilote v0.5.1 sur revision_type est terminé. Prochaine étape, douze cas non numériques. Les autres MCP restent accessibles séparément depuis ChatGPT.](docs/codex-bridge.svg)
 
 **Dialogue critique MCP v0.5.0 · débat v0.4.7 · dialogue v0.2.0 · lecteur v0.1.1**
 

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 404" width="1080" height="404" role="img" aria-labelledby="title desc">
-  <title id="title">Codex Bridge — dialogue et outils locaux</title>
-  <desc id="desc">La session locale ChatGPT envoie une question à Codex Bridge qui la transmet à Codex App Server. La réponse revient en sens inverse. La session peut aussi consulter séparément les autres serveurs MCP locaux.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 610" width="1080" height="610" role="img" aria-labelledby="title desc">
+  <title id="title">Codex Bridge — dialogue critique · pilote v0.5.1</title>
+  <desc id="desc">ChatGPT et Codex dialoguent via le serveur Python MCP de Codex Bridge v0.5.0. Le pilote v0.5.1 sur revision_type est terminé. Prochaine étape, douze cas non numériques. Les autres MCP restent accessibles séparément depuis ChatGPT.</desc>
   <defs>
     <linearGradient id="bg" x2="1" y2="1">
       <stop stop-color="#10273a"/><stop offset="1" stop-color="#0c1124"/>
@@ -37,8 +37,14 @@
       @media (prefers-reduced-motion: reduce) { .pulse { animation: none } }
     </style>
   </defs>
-  <rect width="1080" height="404" rx="24" fill="url(#bg)"/>
-  <rect width="1080" height="404" rx="24" fill="url(#grid)"/>
+  <rect width="1080" height="610" rx="24" fill="url(#bg)"/>
+  <rect width="1080" height="610" rx="24" fill="url(#grid)"/>
+  <text x="35" y="58" font-size="32" font-weight="700">Codex Bridge</text>
+  <text x="270" y="57" font-size="22" style="fill:#bed0e4">Dialogue entre ChatGPT et Codex</text>
+  <rect x="789" y="24" width="256" height="46" rx="23" fill="#123839" stroke="#57e3c3"/>
+  <circle cx="814" cy="47" r="6" fill="#57e3c3"/>
+  <text x="834" y="54" font-size="19" font-weight="600" style="fill:#80efd6">v0.5.0 disponible</text>
+  <g transform="translate(0 86)">
   <g text-anchor="middle">
     <g transform="translate(35 34)">
       <rect width="221" height="166" rx="18" fill="#172c42" stroke="#496681" stroke-width="1.6"/>
@@ -79,19 +85,29 @@
       <path class="pulse third" pathLength="100" d="M821 143H684"/>
     </g>
   </g>
+  <path d="M540 201V235" stroke="#fabb70" stroke-width="3"/>
+  <circle cx="540" cy="201" r="5" fill="#fabb70"/>
+  <rect x="405" y="233" width="640" height="153" rx="18" fill="#302939" stroke="#fabb70" stroke-width="2"/>
+  <text x="432" y="267" font-size="17" font-weight="700" letter-spacing="1.3" style="fill:#ffca87">DIALOGUE CRITIQUE  ·  PILOTE v0.5.1 TERMINÉ</text>
+  <text x="432" y="307" font-size="28" font-weight="700">Pourquoi Codex change-t-il d’avis ?</text>
+  <text x="432" y="341" font-size="20">revision_type  ·  20 classements sur 20 concordants</text>
+  <text x="432" y="369" font-size="19" style="fill:#ffce94">À tester ensuite  →  12 cas non numériques</text>
   <g class="tool">
-    <path class="line" d="M161 201V272Q161 295 184 295H396M396 326H156Q130 326 130 300V210"/>
-    <path d="M405 295l-12-7v14zM130 201l-7 12h14z"/>
-    <path class="pulse branch" pathLength="100" d="M161 203V272Q161 295 184 295H395"/>
-    <path class="pulse branch return" pathLength="100" d="M395 326H156Q130 326 130 300V212"/>
-    <text class="label tool" x="194" y="276">Appel direct</text>
-    <text class="label tool" x="194" y="357">Résultat</text>
+    <path class="line" d="M161 201V426Q161 449 184 449H396M396 480H156Q130 480 130 454V210"/>
+    <path d="M405 449l-12-7v14zM130 201l-7 12h14z"/>
+    <path class="pulse branch" pathLength="100" d="M161 203V426Q161 449 184 449H395"/>
+    <path class="pulse branch return" pathLength="100" d="M395 480H156Q130 480 130 454V212"/>
+    <text class="label tool" x="194" y="432">Appel direct</text>
+    <text class="label tool" x="194" y="506">Résultat</text>
   </g>
-  <rect x="405" y="248" width="640" height="122" rx="18" fill="#242640" stroke="#897cc9" stroke-width="1.6"/>
+  <g transform="translate(0 154)">
+  <rect x="405" y="258" width="640" height="102" rx="18" fill="#242640" stroke="#897cc9" stroke-width="1.6"/>
   <g transform="translate(450 283)" stroke="#c1b4ff" fill="none" stroke-width="3">
     <rect width="48" height="21" rx="5"/><rect y="30" width="48" height="21" rx="5"/>
     <path d="M9 11h6m-6 30h6" stroke-linecap="round"/>
   </g>
   <text class="name" x="531" y="303">Autres serveurs MCP locaux</text>
   <text class="sub" x="531" y="336">Accès indépendant de Codex Bridge</text>
+  </g>
+  </g>
 </svg>
