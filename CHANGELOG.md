@@ -1,5 +1,10 @@
 # Historique
 
+## Documentation — cible de la révision
+
+- [Comparaison de revision_target](docs/revision-target.md) sur 48 réponses et relecture séparée des cibles. Version locale v0.5.0 inchangée.
+- Les identifiants historiques cités dans les rapports correspondent aux révisions locales. La copie publiée emploie une identité de projet pour préserver les coordonnées personnelles.
+
 ## Documentation — seconde lecture indépendante
 
 - [Relecture des 56 réponses et 40 nouvelles réponses](docs/relecture-v051.md). Schéma actualisé et limites sur l’autocorrection spontanée. La v0.5 reste inchangée.

@@ -1,6 +1,6 @@
 # Codex Bridge
 
-![ChatGPT et Codex dialoguent via Codex Bridge v0.5.0. Le prototype v0.5.1 classe correctement 12 cas inédits sur 12. La seconde lecture relève cinq écarts sur les droits des invités. Prochaine étape, préciser la décision comparée. Autres MCP accessibles séparément.](docs/codex-bridge.svg)
+![ChatGPT dialogue avec Codex via Codex Bridge v0.5.0. Dans le pilote v0.5.1, les deux classements concordent avec la grille corrigée sur 19 questions sur 20 avec revision_target contre 14 sans. Prochaine étape, préciser la portée de la cible. Les autres MCP restent séparés.](docs/codex-bridge.svg)
 
 **Dialogue critique MCP v0.5.0 · débat v0.4.7 · dialogue v0.2.0 · lecteur v0.1.1**
 
@@ -31,6 +31,8 @@ Lancer `.venv/bin/python examples/quality_demo.py` pour simuler quatre tours ave
 [Comparaison des deux champs sur 56 réponses réelles](docs/deux-axes-v051.md). Sur deux scénarios mixtes répétés, le prototype expérimental restitue à la fois l’erreur initiale et la décision justifiée par la nouvelle règle dans les huit essais.
 
 [Seconde lecture et douze cas inédits](docs/relecture-v051.md). Le second lecteur retrouve 51 des 56 classements d’évolution attendus. Les cinq écarts concernent le droit de commenter. Le prototype à deux champs retrouve les deux cibles sur les douze nouvelles situations.
+
+[Essai de `revision_target`](docs/revision-target.md). Sur 20 questions explicites, les deux classements concordent avec la grille corrigée dans 19 cas avec la cible et 14 sans elle. Le champ reste expérimental.
 
 ## Tester le débat contradictoire v0.4.7
 

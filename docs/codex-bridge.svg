@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 610" width="1080" height="610" role="img" aria-labelledby="title desc">
   <title id="title">Codex Bridge — dialogue critique · pilote v0.5.1</title>
-  <desc id="desc">ChatGPT et Codex dialoguent via Codex Bridge v0.5.0. Le prototype v0.5.1 classe correctement 12 cas inédits sur 12. La seconde lecture relève cinq écarts sur les droits des invités. Prochaine étape, préciser la décision comparée. Autres MCP accessibles séparément.</desc>
+  <desc id="desc">ChatGPT dialogue avec Codex via Codex Bridge v0.5.0. Dans le pilote v0.5.1, les deux classements concordent avec la grille corrigée sur 19 questions sur 20 avec revision_target contre 14 sans. Prochaine étape, préciser la portée de la cible. Les autres MCP restent séparés.</desc>
   <defs>
     <linearGradient id="bg" x2="1" y2="1">
       <stop stop-color="#10273a"/><stop offset="1" stop-color="#0c1124"/>
@@ -89,9 +89,9 @@
   <circle cx="540" cy="201" r="5" fill="#fabb70"/>
   <rect x="405" y="233" width="640" height="153" rx="18" fill="#302939" stroke="#fabb70" stroke-width="2"/>
   <text x="432" y="267" font-size="17" font-weight="700" letter-spacing="1.3" style="fill:#ffca87">DIALOGUE CRITIQUE  ·  v0.5.1 EXPÉRIMENTALE</text>
-  <text x="432" y="307" font-size="28" font-weight="700">Quelle décision a changé ?</text>
-  <text x="432" y="341" font-size="20">Deux champs  ·  12 cas inédits sur 12 classés comme prévu</text>
-  <text x="432" y="369" font-size="19" style="fill:#ffce94">Suite  →  préciser quel droit ou résultat est comparé</text>
+  <text x="432" y="307" font-size="28" font-weight="700">Quelle proposition est réévaluée ?</text>
+  <text x="432" y="341" font-size="20">Accord avec la grille corrigée  ·  19/20 avec cible, 14/20 sans</text>
+  <text x="432" y="369" font-size="19" style="fill:#ffce94">Suite  →  préciser la portée de revision_target</text>
   <g class="tool">
     <path class="line" d="M161 201V426Q161 449 184 449H396M396 480H156Q130 480 130 454V210"/>
     <path d="M405 449l-12-7v14zM130 201l-7 12h14z"/>
