@@ -59,6 +59,8 @@ Après redémarrage, la décision de travailler sur une copie est conservée. Le
 
 La suite locale compte 82 tests réussis, dont sept nouveaux. Elle couvre les coupures entre les tours, les interruptions pendant chacun des trois tours simulés, les réponses mal formées et la reprise entre deux processus MCP. Ces essais vérifient le protocole. L’[évaluation de 20 dialogues](evaluation-v05.md) analyse 60 réponses réelles sur des situations fictives et présente les quatre valeurs proposées pour `revision_type` en v0.5.1.
 
+Le [pilote de `revision_type`](pilote-v051.md) compare une copie expérimentale à la v0.5 sur 48 réponses. Il documente quatre échanges et les limites du classement.
+
 ## Contrat et retour arrière
 
 Le client active le mode critique à chaque tour. `text` reste obligatoire et limité à 16 384 caractères. Pour continuer, transmettre `conversation` dans le même chat. Pour reprendre, utiliser exclusivement `resume` avec `quality=true`. Le serveur retire le champ de consentement avant de construire la consigne et transmet les quatre autres champs comme données JSON avec la question. Une reprise ne restaure ni un ancien processus ni les phases internes de `codex_debat`. La vérification proposée nécessite une demande distincte. Aucune nouvelle source locale n’est ouverte.

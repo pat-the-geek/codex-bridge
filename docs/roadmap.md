@@ -46,7 +46,7 @@ La [comparaison des interfaces](chatgpt-codex.md) explique les choix techniques.
 
 **v0.5 locale — [dialogue critique et reprise consentie](quality.md).** Le simulateur confronte une hypothèse à une nouvelle observation et conserve les décisions approuvées après une coupure. L’[évaluation des 20 dialogues](evaluation-v05.md) relève 20 conclusions conformes aux cibles et 19 vérifications exploitables. La capacité à reconnaître une erreur initiale reste à mesurer.
 
-**v0.5.1 proposée — qualifier la révision.** Comparer `maintained`, `refined`, `revised` et `corrected` dans un futur champ `revision_type`. Tester séparément les erreurs initiales vérifiables, les objections injustifiées et les nouvelles contraintes.
+**v0.5.1 expérimentale — [pilote de revision_type](pilote-v051.md).** Les 20 classements finaux concordent avec la lecture masquée. Les quatre erreurs corrigées étaient imposées. Douze cas non numériques sont prêts pour tester les changements de contexte et les erreurs antérieures.
 
 **v0.6 prévue — vérifier les sources.** Relier chaque affirmation documentaire à une source locale autorisée en lecture seule. Tester le refus des écritures et des accès hors périmètre. Une piste consiste à confier à Codex une source distincte de celle de ChatGPT et à lui faire signaler les preuves manquantes.
 

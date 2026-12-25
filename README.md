@@ -26,6 +26,8 @@ Lancer `.venv/bin/python examples/quality_demo.py` pour simuler quatre tours ave
 
 [Évaluation réelle de la v0.5 et extraits des échanges](docs/evaluation-v05.md). Sur 20 dialogues et 60 réponses, Codex a proposé 19 vérifications exploitables au dernier tour. Aucun des sept indices faibles n’a été jugé suffisant. Le champ proposé `revision_type` distinguerait un changement motivé par des faits nouveaux de la correction d’une erreur antérieure.
 
+[Pilote v0.5.1 et douze prochains cas](docs/pilote-v051.md). Le prototype classe les 20 révisions comme le lecteur. Les deux versions réussissent les mêmes 20 calculs. Le champ reste expérimental.
+
 ## Tester le débat contradictoire v0.4.7
 
 [Lire les échanges réels et les résultats des dix appels](docs/validation-v047.md). Codex a retrouvé les deux repères au second tour. Lors du débat sur la latence, il a contesté le consensus annoncé par ChatGPT tout en validant le raisonnement sur les mesures. La v0.4.7 sert de référence locale pour la comparaison avec le SDK Python officiel.

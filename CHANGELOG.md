@@ -1,5 +1,9 @@
 # Historique
 
+## Documentation — pilote v0.5.1
+
+- [Comparaison des 48 réponses](docs/pilote-v051.md) et préparation de douze cas non numériques. Aucun changement du serveur v0.5.
+
 ## Documentation — évaluation du 25 décembre 2026
 
 - [Résultats des 20 dialogues réels](docs/evaluation-v05.md), extraits des échanges et proposition de champ `revision_type` pour la v0.5.1. Le contrat de la v0.5 reste inchangé.
