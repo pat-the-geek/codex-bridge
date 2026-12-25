@@ -34,7 +34,9 @@ Dans la v0.4.7, le processus enfant reçoit une consigne de réponse textuelle. 
 
 **v0.4.2 évaluée.** Les deux versions ont corrigé les 10 erreurs introduites sans rejeter aucun des 10 témoins. La [v0.4.3](debate.md) distingue désormais prémisse, raisonnement et conclusion lors du troisième tour. [Résultats et protocole proposé](evaluation-v042.md).
 
-**v0.5 locale — [dialogue critique et reprise consentie](quality.md).** Le simulateur confronte une hypothèse à une nouvelle observation et conserve les décisions approuvées après une coupure. Prochaine évaluation avec des modèles réels en distinguant qualité de l’objection, révision justifiée et désaccord préservé.
+**v0.5 locale — [dialogue critique et reprise consentie](quality.md).** Le simulateur confronte une hypothèse à une nouvelle observation et conserve les décisions approuvées après une coupure. L’[évaluation des 20 dialogues](evaluation-v05.md) relève 20 conclusions conformes aux cibles et 19 vérifications exploitables. La capacité à reconnaître une erreur initiale reste à mesurer.
+
+**v0.5.1 proposée — qualifier la révision.** Comparer `maintained`, `refined`, `revised` et `corrected` dans un futur champ `revision_type`. Tester séparément les erreurs initiales vérifiables, les objections injustifiées et les nouvelles contraintes.
 
 **v0.6 prévue — vérifier les sources.** Relier chaque affirmation documentaire à une source locale autorisée en lecture seule. Tester le refus des écritures et des accès hors périmètre. Une piste consiste à confier à Codex une source distincte de celle de ChatGPT et à lui faire signaler les preuves manquantes.
 

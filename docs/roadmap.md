@@ -44,7 +44,9 @@ La [comparaison des interfaces](chatgpt-codex.md) explique les choix techniques.
 
 **v0.4.8 expérimentale.** Les deux moteurs ont réussi les 75 tests et les dix tours réels cumulés. Le SDK nécessite une adaptation interne pour plafonner la lecture à 32 Mio. La v0.5 garde le pilotage direct d’App Server.
 
-**v0.5 locale — [dialogue critique et reprise consentie](quality.md).** Le simulateur confronte une hypothèse à une nouvelle observation et conserve les décisions approuvées après une coupure. Prochaine évaluation avec des modèles réels en distinguant qualité de l’objection, révision justifiée et désaccord préservé.
+**v0.5 locale — [dialogue critique et reprise consentie](quality.md).** Le simulateur confronte une hypothèse à une nouvelle observation et conserve les décisions approuvées après une coupure. L’[évaluation des 20 dialogues](evaluation-v05.md) relève 20 conclusions conformes aux cibles et 19 vérifications exploitables. La capacité à reconnaître une erreur initiale reste à mesurer.
+
+**v0.5.1 proposée — qualifier la révision.** Comparer `maintained`, `refined`, `revised` et `corrected` dans un futur champ `revision_type`. Tester séparément les erreurs initiales vérifiables, les objections injustifiées et les nouvelles contraintes.
 
 **v0.6 prévue — vérifier les sources.** Relier chaque affirmation documentaire à une source locale autorisée en lecture seule. Tester le refus des écritures et des accès hors périmètre. Une piste consiste à confier à Codex une source distincte de celle de ChatGPT et à lui faire signaler les preuves manquantes.
 

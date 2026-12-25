@@ -1,5 +1,9 @@
 # Historique
 
+## Documentation — évaluation du 25 décembre 2026
+
+- [Résultats des 20 dialogues réels](docs/evaluation-v05.md), extraits des échanges et proposition de champ `revision_type` pour la v0.5.1. Le contrat de la v0.5 reste inchangé.
+
 ## v0.5.0 — dialogue critique et reprise consentie
 
 - Mode facultatif de `codex_dialogue` avec six champs, dont la preuve manquante et la vérification proposée. Texte brut conservé en cas de format inattendu.

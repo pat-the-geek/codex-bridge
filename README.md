@@ -24,6 +24,8 @@ Tout a commencé avec **Dot**. D’après le témoignage du créateur du projet,
 
 Lancer `.venv/bin/python examples/quality_demo.py` pour simuler quatre tours avec redémarrage du serveur, sans compte ni réseau. [Lire le protocole, les limites et la procédure de reprise](docs/quality.md).
 
+[Évaluation réelle de la v0.5 et extraits des échanges](docs/evaluation-v05.md). Sur 20 dialogues et 60 réponses, Codex a proposé 19 vérifications exploitables au dernier tour. Aucun des sept indices faibles n’a été jugé suffisant. Le champ proposé `revision_type` distinguerait un changement motivé par des faits nouveaux de la correction d’une erreur antérieure.
+
 ## Tester le débat contradictoire v0.4.7
 
 [Lire les échanges réels et les résultats des dix appels](docs/validation-v047.md). Codex a retrouvé les deux repères au second tour. Lors du débat sur la latence, il a contesté le consensus annoncé par ChatGPT tout en validant le raisonnement sur les mesures. La v0.4.7 sert de référence locale pour la comparaison avec le SDK Python officiel.

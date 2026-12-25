@@ -57,7 +57,7 @@ Le serveur exige les cinq champs. Chaque texte du résumé est limité à 2 048 
 
 Après redémarrage, la décision de travailler sur une copie est conservée. Le changement de charge rend les médianes difficiles à comparer. Quand un essai contrôlé confirme un effet de la purge sur la copie, le simulateur passe de `insufficient` à `partial`. Il reste à établir si la charge reproduit celle de la production. Cette distinction évite de transformer un résultat local en explication générale.
 
-La suite locale compte 82 tests réussis, dont sept nouveaux. Elle couvre les coupures entre les tours, les interruptions pendant chacun des trois tours simulés, les réponses mal formées et la reprise entre deux processus MCP. Ces essais vérifient le protocole. La qualité des avis de la v0.5 reste à évaluer avec des modèles réels.
+La suite locale compte 82 tests réussis, dont sept nouveaux. Elle couvre les coupures entre les tours, les interruptions pendant chacun des trois tours simulés, les réponses mal formées et la reprise entre deux processus MCP. Ces essais vérifient le protocole. L’[évaluation de 20 dialogues](evaluation-v05.md) analyse 60 réponses réelles sur des situations fictives et présente les quatre valeurs proposées pour `revision_type` en v0.5.1.
 
 ## Contrat et retour arrière
 
